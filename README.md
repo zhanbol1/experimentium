@@ -22,8 +22,8 @@ The platform should allow instructors to:
 ## Recommended technology
 
 - Current stable WordPress release
-- PHP 8.3 or newer
-- MySQL 8.0+ or MariaDB 10.11+
+- PHP 8.5
+- MySQL 8.4 (LTS)
 - Nginx or Apache
 - HTTPS
 - Composer for PHP dependencies

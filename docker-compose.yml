@@ -10,7 +10,7 @@ services:
       - db_data:/var/lib/mysql
 
   wordpress:
-    image: wordpress:php8.3-apache
+    image: wordpress:php8.5-apache
     ports:
       - "8080:80"
     environment:
