@@ -23,5 +23,16 @@ services:
     depends_on:
       - db
 
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: wp
+      PMA_PASSWORD: wp
+    depends_on:
+      - db
+
 volumes:
   db_data:
