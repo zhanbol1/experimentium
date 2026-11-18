@@ -1,0 +1,14 @@
+# WordPress core is installed automatically by the Docker image.
+# Only our own themes and plugins are tracked.
+/wordpress/*
+!/wordpress/wp-content/
+/wordpress/wp-content/*
+!/wordpress/wp-content/themes/
+!/wordpress/wp-content/plugins/
+
+# Default themes/plugins that ship with WordPress
+/wordpress/wp-content/themes/twenty*/
+/wordpress/wp-content/themes/index.php
+/wordpress/wp-content/plugins/akismet/
+/wordpress/wp-content/plugins/hello.php
+/wordpress/wp-content/plugins/index.php
