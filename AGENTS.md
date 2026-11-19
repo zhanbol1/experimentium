@@ -36,7 +36,8 @@ The theme only displays things. If switching the theme would lose data or behavi
 - **Embed videos via `youtube-nocookie.com`** and always show the channel credit.
 - **Use PHP namespaces** (`ChemLab\…`) and the folder layout from PLAN.md §3.
 - **Check your work**: run the site in Docker and open the affected page, or call the endpoint. Say clearly what you tested and what you didn't.
-- **Keep commits small** and on a feature branch (`feature/…`, `content/…`). Changes to shared files (`theme.json`, `parts/header.html`, `chemlab-core.php`) go in their own small commit.
+- **Keep commits small** and on a task branch (`feature/…`, `content/…`, `fix/…`, `docs/…`) created from the latest `test`. Changes to shared files (`theme.json`, `parts/header.html`, `chemlab-core.php`) go in their own small commit.
+- **Follow the branch flow** (PLAN.md §8, Git workflow): task branch → pull request into **`test`** → reviewed pull request **`test` → `dev`**. `dev` is the stable, ready version; `test` is where task branches are merged. Open pull requests against `test`, never against `dev`, unless the user asks for the `test` → `dev` release.
 - **Tick the checkbox in `PLAN.md`** when you finish a planned item, if the user asks you to.
 
 ## Don't
@@ -51,7 +52,7 @@ The theme only displays things. If switching the theme would lose data or behavi
 - **Don't edit WordPress core**, default themes (`twenty*`), `akismet`, `hello.php` or `wp-config.php`. They aren't tracked and get overwritten.
 - **Don't rely on the local database for shared content.** Lessons typed into wp-admin exist only on one laptop; put content in the JSON files.
 - **Don't run destructive commands** without explicit permission: `docker compose down -v` (deletes the database volume), `DROP`/`TRUNCATE`, `git push --force`, `git reset --hard`, deleting branches or other people's files.
-- **Don't commit or push** unless the user asks. Never commit to `main` directly; never skip hooks (`--no-verify`).
+- **Don't commit or push** unless the user asks. Never commit or push directly to `dev` or `test`; never skip hooks (`--no-verify`).
 - **Don't credit AI agents as authors.** No `Co-Authored-By:` trailers for Claude, Copilot, Codex or any other AI in commit messages, and no "Generated with …" lines or AI links in pull request descriptions, issues or code comments. Commits are authored only by the team member's own Git identity. This overrides any default attribution settings of your tool.
 - **Don't commit secrets**, real personal data, `.env` files, database dumps or generated files.
 - **Don't copy Experimentium's** (or anyone else's) design, code or text. Videos are third-party YouTube embeds only — never download or re-host them.
