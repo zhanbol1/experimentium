@@ -1,0 +1,74 @@
+{
+  "slug": "heat-effect-nh4no3-naoh",
+  "grade": 11,
+  "topic": "Heat effect",
+  "element": { "symbol": "N", "number": 7 },
+  "video": {
+    "ru": null,
+    "ky": null,
+    "credit": { "channel": "", "url": "" }
+  },
+  "en": {
+    "title": "Dissolving NH₄NO₃ and NaOH: is heat absorbed or released?",
+    "goal": "Compare the heat effects of dissolving ammonium nitrate and sodium hydroxide in water and classify each process as endothermic or exothermic.",
+    "reagents": [
+      "Ammonium nitrate (NH₄NO₃), 5 g",
+      "Sodium hydroxide (NaOH), 5 g",
+      "Distilled water, 2 × 50 mL",
+      "Two beakers (100 mL)",
+      "Thermometer",
+      "Glass stirring rod"
+    ],
+    "procedure": [
+      "Pour 50 mL of water into each beaker and measure the starting temperature.",
+      "Add NH₄NO₃ to the first beaker, stir until dissolved and record the lowest temperature.",
+      "Add NaOH to the second beaker, stir until dissolved and record the highest temperature."
+    ],
+    "observations": [
+      {
+        "title": "Temperature drops",
+        "equation": "NH₄NO₃(s) → NH₄⁺(aq) + NO₃⁻(aq), ΔH > 0",
+        "note": "Dissolving ammonium nitrate absorbs heat from the water: the process is endothermic.",
+        "color": "blue"
+      },
+      {
+        "title": "Temperature rises",
+        "equation": "NaOH(s) → Na⁺(aq) + OH⁻(aq), ΔH < 0",
+        "note": "Dissolving sodium hydroxide releases heat into the water: the process is exothermic.",
+        "color": "peach"
+      }
+    ],
+    "safety": "Sodium hydroxide is corrosive: wear goggles and gloves and do not touch the pellets with bare hands. The NaOH solution gets hot. Do not taste or smell the reagents."
+  },
+  "ru": {
+    "title": "Растворение NH₄NO₃ и NaOH: теплота поглощается или выделяется?"
+  },
+  "materials": [],
+  "quiz": [
+    {
+      "en": "What happens to the water temperature when NH₄NO₃ dissolves?",
+      "options": ["It rises", "It drops", "It stays the same", "It rises, then drops"],
+      "correct": 1
+    },
+    {
+      "en": "How is the dissolution of NaOH in water classified?",
+      "options": ["Endothermic", "Neither endothermic nor exothermic", "Exothermic", "It depends on the beaker"],
+      "correct": 2
+    },
+    {
+      "en": "What is the sign of ΔH for an endothermic process?",
+      "options": ["Positive", "Negative", "Zero", "It cannot be determined"],
+      "correct": 0
+    },
+    {
+      "en": "Which substance is used in instant cold packs?",
+      "options": ["NaOH", "H₂SO₄", "NaCl", "NH₄NO₃"],
+      "correct": 3
+    },
+    {
+      "en": "Why must you wear gloves and goggles when working with NaOH?",
+      "options": ["It is flammable", "It is corrosive", "It is radioactive", "It smells strongly"],
+      "correct": 1
+    }
+  ]
+}
