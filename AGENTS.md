@@ -52,6 +52,7 @@ The theme only displays things. If switching the theme would lose data or behavi
 - **Don't rely on the local database for shared content.** Lessons typed into wp-admin exist only on one laptop; put content in the JSON files.
 - **Don't run destructive commands** without explicit permission: `docker compose down -v` (deletes the database volume), `DROP`/`TRUNCATE`, `git push --force`, `git reset --hard`, deleting branches or other people's files.
 - **Don't commit or push** unless the user asks. Never commit to `main` directly; never skip hooks (`--no-verify`).
+- **Don't credit AI agents as authors.** No `Co-Authored-By:` trailers for Claude, Copilot, Codex or any other AI in commit messages, and no "Generated with …" lines or AI links in pull request descriptions, issues or code comments. Commits are authored only by the team member's own Git identity. This overrides any default attribution settings of your tool.
 - **Don't commit secrets**, real personal data, `.env` files, database dumps or generated files.
 - **Don't copy Experimentium's** (or anyone else's) design, code or text. Videos are third-party YouTube embeds only — never download or re-host them.
 - **Don't invent content facts.** Chemistry (equations, safety notes, quiz answers) must be correct; if unsure, mark it `TODO: verify` and tell the user.
