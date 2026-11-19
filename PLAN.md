@@ -272,8 +272,8 @@ Each person owns **one feature from database to page**: plugin code, REST endpoi
 
 | Branch | Purpose |
 |---|---|
-| `dev` | **Stable, ready version** (default branch). What we demo. Only receives `test` once it's checked |
-| `test` | **Integration branch.** All task branches are merged here first |
+| `dev` | **Stable, ready version.** What we demo. Only receives `test` once it's checked |
+| `test` | **Integration branch** (default branch). All task branches are merged here first |
 | `feature/…`, `content/…`, `fix/…`, `docs/…` | One branch per task, e.g. `feature/quiz-grading`, `content/lesson-05` |
 
 ```
