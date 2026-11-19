@@ -269,8 +269,21 @@ Each person owns **one feature from database to page**: plugin code, REST endpoi
 **Shared files** (`theme.json`, `parts/header.html`, `chemlab-core.php`): change them only in small, separate commits, and tell the team in chat first.
 
 ### Git workflow
-- One branch per task, e.g. `feature/quiz-grading`, `content/lesson-05`
-- Small pull requests into `main`; someone else on the team gives a quick review before merging
+
+| Branch | Purpose |
+|---|---|
+| `dev` | **Stable, ready version** (default branch). What we demo. Only receives `test` once it's checked |
+| `test` | **Integration branch.** All task branches are merged here first |
+| `feature/…`, `content/…`, `fix/…`, `docs/…` | One branch per task, e.g. `feature/quiz-grading`, `content/lesson-05` |
+
+```
+feature/… ──PR──▶ test ──PR (when stable)──▶ dev
+```
+
+- Start every task branch from the latest `test`: `git checkout test && git pull && git checkout -b feature/…`
+- Open small pull requests **into `test`**; someone else on the team reviews and approves before merging
+- When `test` works (import runs, main pages open, the demo script passes), open a pull request **`test` → `dev`**, also reviewed by someone else
+- Nobody pushes directly to `dev` or `test`; urgent fixes also go through a `fix/…` branch → `test` → `dev`
 - `git pull` every morning; after pulling, click "Import" so your local database matches
 
 ---
