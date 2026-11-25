@@ -37,32 +37,21 @@ function chemlab_render_lesson_card(?int $post_id = null): void
 		return;
 	}
 
-	$element   = chemlab_lesson_element($post_id);
+	$preview   = chemlab_lesson_preview($post_id);
 	$grade     = chemlab_term_name('grade', $post_id);
-	$topic     = chemlab_term_name('topic', $post_id);
 	$materials = chemlab_lesson_materials_labels($post_id);
-	$tones     = ['blue', 'peach', 'yellow', 'pink'];
-	$tone      = $tones[$element['number'] % count($tones)];
 	?>
 	<article class="chemlab-card">
 		<a class="chemlab-card__link" href="<?php echo esc_url(get_permalink($post_id)); ?>">
 			<div class="chemlab-card__media">
+				<?php if ($preview !== '') : ?>
+					<img class="chemlab-card__img" src="<?php echo esc_url($preview); ?>" alt="" loading="lazy" decoding="async">
+				<?php endif; ?>
 				<?php if ($grade !== '') : ?>
 					<span class="chemlab-card__grade"><?php echo esc_html(sprintf(__('Grade %s', 'chemlab'), $grade)); ?></span>
 				<?php endif; ?>
-				<?php
-				chemlab_render_element_tile(
-					$element['symbol'] !== '' ? $element['symbol'] : '?',
-					$element['number'] > 0 ? $element['number'] : 0,
-					'',
-					$tone
-				);
-				?>
 			</div>
 			<div class="chemlab-card__body">
-				<?php if ($topic !== '') : ?>
-					<p class="chemlab-card__topic"><?php echo esc_html($topic); ?></p>
-				<?php endif; ?>
 				<h3 class="chemlab-card__title"><?php echo esc_html(get_the_title($post_id)); ?></h3>
 				<p class="chemlab-card__materials"><?php echo esc_html(implode(' · ', $materials)); ?></p>
 			</div>
@@ -126,87 +115,109 @@ function chemlab_render_lesson_video(?int $post_id = null): void
 	<?php
 }
 
+function chemlab_is_pdf(string $url): bool
+{
+	return strtolower((string) pathinfo((string) wp_parse_url($url, PHP_URL_PATH), PATHINFO_EXTENSION)) === 'pdf';
+}
+
+/**
+ * Slide viewer for a PDF material; assets/js/pdf-viewer.js turns it into one page at a time.
+ */
+function chemlab_render_pdf_viewer(string $url, string $title): void
+{
+	?>
+	<div class="chemlab-pdf" data-chemlab-pdf data-src="<?php echo esc_url($url); ?>" data-error="<?php esc_attr_e('The file could not be shown. Use the download button instead.', 'chemlab'); ?>" role="region" aria-label="<?php echo esc_attr($title); ?>" tabindex="0">
+		<div class="chemlab-pdf__bar">
+			<div class="chemlab-pdf__group">
+				<button type="button" class="chemlab-pdf__btn" data-act="fullscreen" aria-label="<?php esc_attr_e('Full screen', 'chemlab'); ?>" title="<?php esc_attr_e('Full screen', 'chemlab'); ?>">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+				</button>
+				<a class="chemlab-pdf__btn" href="<?php echo esc_url($url); ?>" download aria-label="<?php esc_attr_e('Download', 'chemlab'); ?>" title="<?php esc_attr_e('Download', 'chemlab'); ?>">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+				</a>
+			</div>
+			<div class="chemlab-pdf__group">
+				<button type="button" class="chemlab-pdf__btn" data-act="prev" aria-label="<?php esc_attr_e('Previous slide', 'chemlab'); ?>" disabled>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+				</button>
+				<span class="chemlab-pdf__count" aria-live="polite"><span data-page>1</span> / <span data-pages>–</span></span>
+				<button type="button" class="chemlab-pdf__btn" data-act="next" aria-label="<?php esc_attr_e('Next slide', 'chemlab'); ?>" disabled>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+				</button>
+			</div>
+			<div class="chemlab-pdf__group chemlab-pdf__group--zoom">
+				<button type="button" class="chemlab-pdf__btn" data-act="zoom-out" aria-label="<?php esc_attr_e('Zoom out', 'chemlab'); ?>">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
+				</button>
+				<span class="chemlab-pdf__zoom" data-zoom>100%</span>
+				<button type="button" class="chemlab-pdf__btn" data-act="zoom-in" aria-label="<?php esc_attr_e('Zoom in', 'chemlab'); ?>">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="chemlab-pdf__stage">
+			<canvas aria-hidden="true"></canvas>
+			<p class="chemlab-pdf__status"><?php esc_html_e('Loading…', 'chemlab'); ?></p>
+		</div>
+	</div>
+	<?php
+}
+
+/**
+ * True when the lesson has at least one PDF material, so the viewer script is only loaded where needed.
+ */
+function chemlab_lesson_has_pdf(int $post_id): bool
+{
+	foreach ((array) get_post_meta($post_id, 'materials', true) as $item) {
+		if (is_array($item) && chemlab_is_pdf((string) ($item['url'] ?? ''))) {
+			return true;
+		}
+	}
+	return false;
+}
+
 function chemlab_render_lesson_about(?int $post_id = null): void
 {
-	$post_id      = $post_id ?: get_the_ID();
-	$goal         = (string) get_post_meta($post_id, 'goal', true);
-	$reagents     = get_post_meta($post_id, 'reagents', true);
-	$procedure    = get_post_meta($post_id, 'procedure', true);
-	$observations = get_post_meta($post_id, 'observations', true);
-	$safety       = (string) get_post_meta($post_id, 'safety', true);
-	$materials    = get_post_meta($post_id, 'materials', true);
+	$post_id   = $post_id ?: get_the_ID();
+	$materials = get_post_meta($post_id, 'materials', true);
 	?>
 	<div class="chemlab-about">
-		<?php if ($goal !== '') : ?>
-			<section class="chemlab-about__block">
-				<h2><?php esc_html_e('Goal', 'chemlab'); ?></h2>
-				<p><?php echo esc_html($goal); ?></p>
-			</section>
-		<?php endif; ?>
-
-		<?php if (is_array($reagents) && $reagents !== []) : ?>
-			<section class="chemlab-about__block">
-				<h2><?php esc_html_e('Reagents & equipment', 'chemlab'); ?></h2>
-				<ul>
-					<?php foreach ($reagents as $item) : ?>
-						<li><?php echo esc_html((string) $item); ?></li>
-					<?php endforeach; ?>
-				</ul>
-			</section>
-		<?php endif; ?>
-
-		<?php if (is_array($procedure) && $procedure !== []) : ?>
-			<section class="chemlab-about__block">
-				<h2><?php esc_html_e('Procedure', 'chemlab'); ?></h2>
-				<ol>
-					<?php foreach ($procedure as $step) : ?>
-						<li><?php echo esc_html((string) $step); ?></li>
-					<?php endforeach; ?>
-				</ol>
-			</section>
-		<?php endif; ?>
-
-		<?php if (is_array($observations) && $observations !== []) : ?>
-			<section class="chemlab-about__block">
-				<h2><?php esc_html_e('Observations', 'chemlab'); ?></h2>
-				<div class="chemlab-observations">
-					<?php foreach ($observations as $obs) : ?>
-						<?php
-						if (! is_array($obs)) {
-							continue;
-						}
-						$tone = sanitize_html_class((string) ($obs['color'] ?? 'blue'));
-						?>
-						<article class="chemlab-obs chemlab-obs--<?php echo esc_attr($tone); ?>">
-							<h3><?php echo esc_html((string) ($obs['title'] ?? '')); ?></h3>
-							<?php if (! empty($obs['equation'])) : ?>
-								<p class="chemlab-obs__eq"><code><?php echo esc_html((string) $obs['equation']); ?></code></p>
-							<?php endif; ?>
-							<?php if (! empty($obs['note'])) : ?>
-								<p><?php echo esc_html((string) $obs['note']); ?></p>
-							<?php endif; ?>
-						</article>
-					<?php endforeach; ?>
-				</div>
-			</section>
-		<?php endif; ?>
-
-		<?php if ($safety !== '') : ?>
-			<section class="chemlab-about__block chemlab-about__safety">
-				<h2><?php esc_html_e('Safety', 'chemlab'); ?></h2>
-				<p><?php echo esc_html($safety); ?></p>
-			</section>
-		<?php endif; ?>
-
-		<?php if (is_array($materials) && $materials !== []) : ?>
+		<?php if (! is_array($materials) || $materials === []) : ?>
+			<p><?php esc_html_e('This lesson has no extra materials. Watch the video and take the quiz.', 'chemlab'); ?></p>
+		<?php else : ?>
 			<section class="chemlab-about__block">
 				<h2><?php esc_html_e('Materials', 'chemlab'); ?></h2>
 				<ul class="chemlab-materials">
 					<?php foreach ($materials as $item) : ?>
-						<?php if (! is_array($item)) { continue; } ?>
+						<?php
+						if (! is_array($item)) {
+							continue;
+						}
+						$type  = (string) ($item['type'] ?? '');
+						$title = (string) ($item['title'] ?? '');
+						$url   = (string) ($item['url'] ?? '');
+						// Only PhET simulations are embedded; the plugin accepts no other simulator links.
+						$is_sim = $type === 'simulator' && str_starts_with($url, 'https://phet.colorado.edu/sims/html/');
+						?>
 						<li>
-							<span class="chemlab-materials__type"><?php echo esc_html((string) ($item['type'] ?? '')); ?></span>
-							<?php echo esc_html((string) ($item['title'] ?? '')); ?>
+							<span class="chemlab-materials__type"><?php echo esc_html($type); ?></span>
+							<?php if ($is_sim) : ?>
+								<?php echo esc_html($title); ?>
+								<div class="chemlab-materials__sim">
+									<iframe src="<?php echo esc_url($url); ?>" title="<?php echo esc_attr($title); ?>" loading="lazy" allowfullscreen></iframe>
+								</div>
+								<small class="chemlab-materials__credit">
+									<?php esc_html_e('Simulation:', 'chemlab'); ?>
+									<a href="https://phet.colorado.edu" rel="noopener noreferrer" target="_blank">PhET Interactive Simulations</a>, University of Colorado Boulder, CC-BY 4.0
+								</small>
+							<?php elseif (chemlab_is_pdf($url)) : ?>
+								<?php echo esc_html($title); ?>
+								<?php chemlab_render_pdf_viewer($url, $title); ?>
+							<?php elseif ($url !== '') : ?>
+								<a href="<?php echo esc_url($url); ?>" download><?php echo esc_html($title); ?></a>
+							<?php else : ?>
+								<?php echo esc_html($title); ?>
+							<?php endif; ?>
 						</li>
 					<?php endforeach; ?>
 				</ul>
