@@ -5,19 +5,27 @@ declare(strict_types=1);
 namespace ChemLab;
 
 use ChemLab\Content\ImportPage;
+use ChemLab\Content\LessonEditor;
+use ChemLab\Content\LessonExport;
 use ChemLab\Content\PostTypes;
+use ChemLab\Content\Slugs;
+use ChemLab\Users\Capabilities;
 
 final class Plugin
 {
     public static function boot(): void
     {
         add_action('init', [PostTypes::class, 'register']);
+        Slugs::register();
         add_action('init', static function (): void {
             load_plugin_textdomain('chemlab', false, dirname(plugin_basename(CHEMLAB_CORE_FILE)) . '/languages');
         });
 
         if (is_admin()) {
+            Capabilities::register();
             ImportPage::register();
+            LessonEditor::register();
+            LessonExport::register();
         }
     }
 
@@ -25,6 +33,7 @@ final class Plugin
     {
         // Post types must exist before rewrite rules are rebuilt, or /experiments/ returns 404.
         PostTypes::register();
+        Capabilities::grant();
         flush_rewrite_rules();
     }
 
