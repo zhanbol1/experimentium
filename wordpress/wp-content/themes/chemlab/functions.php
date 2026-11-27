@@ -46,6 +46,15 @@ add_action('wp_enqueue_scripts', static function (): void {
 			CHEMLAB_THEME_VERSION,
 			true
 		);
+
+		if (chemlab_lesson_has_pdf((int) get_queried_object_id())) {
+			wp_enqueue_script_module(
+				'chemlab-pdf-viewer',
+				get_template_directory_uri() . '/assets/js/pdf-viewer.js',
+				[],
+				CHEMLAB_THEME_VERSION
+			);
+		}
 	}
 });
 
@@ -56,16 +65,29 @@ add_action('init', static function (): void {
 });
 
 /**
- * @param int|null $post_id
- * @return array{symbol:string,number:int}
+ * Preview picture for a lesson card: the YouTube thumbnail of its video, or else the
+ * first page of its first PDF (WordPress makes that picture when the PDF is uploaded).
  */
-function chemlab_lesson_element(?int $post_id = null): array
+function chemlab_lesson_preview(?int $post_id = null): string
 {
 	$post_id = $post_id ?: get_the_ID();
-	return [
-		'symbol' => (string) get_post_meta($post_id, 'element_symbol', true),
-		'number' => (int) get_post_meta($post_id, 'element_number', true),
-	];
+
+	foreach (['youtube_id_ru', 'youtube_id_ky'] as $key) {
+		$video = (string) get_post_meta($post_id, $key, true);
+		if ($video !== '') {
+			return 'https://i.ytimg.com/vi/' . rawurlencode($video) . '/hqdefault.jpg';
+		}
+	}
+
+	foreach ((array) get_post_meta($post_id, 'materials', true) as $item) {
+		$attachment = is_array($item) ? (int) ($item['attachment_id'] ?? 0) : 0;
+		$url        = $attachment ? wp_get_attachment_image_url($attachment, 'large') : false;
+		if ($url) {
+			return $url;
+		}
+	}
+
+	return '';
 }
 
 /**

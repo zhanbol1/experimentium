@@ -1,6 +1,6 @@
 <?php
 /**
- * Single lesson — video, About / Quiz tabs, materials & safety.
+ * Single lesson — video, About (extra materials) / Quiz tabs.
  */
 
 declare(strict_types=1);
@@ -12,8 +12,6 @@ chemlab_document_start();
 the_post();
 
 $grade = chemlab_term_name('grade');
-$topic = chemlab_term_name('topic');
-$element = chemlab_lesson_element();
 ?>
 
 <main class="chemlab-lesson">
@@ -24,9 +22,6 @@ $element = chemlab_lesson_element();
 					<?php if ($grade !== '') : ?>
 						<span class="chemlab-chip"><?php echo esc_html(sprintf(__('Grade %s', 'chemlab'), $grade)); ?></span>
 					<?php endif; ?>
-					<?php if ($topic !== '') : ?>
-						<span class="chemlab-chip"><?php echo esc_html($topic); ?></span>
-					<?php endif; ?>
 				</div>
 
 				<h1><?php the_title(); ?></h1>
@@ -34,17 +29,8 @@ $element = chemlab_lesson_element();
 			</div>
 
 			<aside class="chemlab-side-card">
-				<h2><?php esc_html_e('Element', 'chemlab'); ?></h2>
-				<?php
-				chemlab_render_element_tile(
-					$element['symbol'] !== '' ? $element['symbol'] : '?',
-					$element['number'] > 0 ? $element['number'] : 0,
-					'',
-					'yellow'
-				);
-				?>
-				<p style="margin:1rem 0 0;color:var(--chemlab-muted);font-size:0.92rem">
-					<?php esc_html_e('Materials:', 'chemlab'); ?>
+				<h2><?php esc_html_e('In this lesson', 'chemlab'); ?></h2>
+				<p style="margin:0;color:var(--chemlab-muted);font-size:0.92rem">
 					<?php echo esc_html(implode(' · ', chemlab_lesson_materials_labels())); ?>
 				</p>
 			</aside>
