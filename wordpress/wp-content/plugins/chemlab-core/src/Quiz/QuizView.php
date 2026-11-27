@@ -43,7 +43,7 @@ final class QuizView
             <?php if (! $userId) : ?>
                 <p class="chemlab-quiz__note">
                     <?php esc_html_e('You can take the quiz as a guest, but your result won\'t be saved.', 'chemlab'); ?>
-                    <a href="<?php echo esc_url(wp_login_url((string) get_permalink($lessonId))); ?>"><?php esc_html_e('Sign in', 'chemlab'); ?></a>
+                    <a href="<?php echo esc_url(\ChemLab\Users\Auth::url('sign-in', (string) get_permalink($lessonId))); ?>"><?php esc_html_e('Sign in', 'chemlab'); ?></a>
                 </p>
             <?php elseif ($first) : ?>
                 <p class="chemlab-quiz__note">
