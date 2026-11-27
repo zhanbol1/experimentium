@@ -9,6 +9,8 @@ use ChemLab\Content\LessonEditor;
 use ChemLab\Content\LessonExport;
 use ChemLab\Content\PostTypes;
 use ChemLab\Content\Slugs;
+use ChemLab\Install\Schema;
+use ChemLab\Rest\QuizController;
 use ChemLab\Users\Capabilities;
 
 final class Plugin
@@ -17,6 +19,8 @@ final class Plugin
     {
         add_action('init', [PostTypes::class, 'register']);
         Slugs::register();
+        Schema::register();
+        QuizController::register();
         add_action('init', static function (): void {
             load_plugin_textdomain('chemlab', false, dirname(plugin_basename(CHEMLAB_CORE_FILE)) . '/languages');
         });
@@ -33,6 +37,7 @@ final class Plugin
     {
         // Post types must exist before rewrite rules are rebuilt, or /experiments/ returns 404.
         PostTypes::register();
+        Schema::install();
         Capabilities::grant();
         flush_rewrite_rules();
     }
