@@ -1037,3 +1037,234 @@ img {
     align-items: flex-start;
   }
 }
+
+/* Header account: name + Sign out when signed in */
+.chemlab-header__user {
+  color: var(--chemlab-white);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Sign in / Sign up page (auth.php + chemlab-core AuthView) */
+.chemlab-auth-page {
+  padding: 2.5rem 0 4rem;
+}
+
+.chemlab-auth-page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.chemlab-auth-page__intro {
+  padding: 2rem;
+  border-radius: 20px;
+  color: var(--chemlab-white);
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(255, 255, 255, 0.05) 23px, rgba(255, 255, 255, 0.05) 24px),
+    repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(255, 255, 255, 0.05) 23px, rgba(255, 255, 255, 0.05) 24px),
+    var(--chemlab-navy);
+}
+
+.chemlab-auth-page__intro h1 {
+  color: var(--chemlab-white);
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.15;
+}
+
+.chemlab-auth-page__benefits {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.chemlab-auth-page__benefits li::before {
+  content: "✓";
+  margin-right: 0.6rem;
+  color: var(--chemlab-yellow);
+  font-weight: 700;
+}
+
+.chemlab-auth-page__card {
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: var(--chemlab-white);
+  box-shadow: var(--chemlab-shadow);
+}
+
+.chemlab-auth__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  margin-bottom: 1.25rem;
+  border-radius: 999px;
+  background: var(--chemlab-surface);
+}
+
+.chemlab-auth__tabs a {
+  padding: 0.55rem;
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--chemlab-muted);
+  text-decoration: none;
+}
+
+.chemlab-auth__tabs a.is-active {
+  background: var(--chemlab-white);
+  color: var(--chemlab-navy);
+  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.1);
+}
+
+.chemlab-auth__errors {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: #fdecea;
+  color: #8c1d18;
+}
+
+.chemlab-auth__errors ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.chemlab-auth__form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.chemlab-auth__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.chemlab-auth__field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.chemlab-auth__field[hidden] {
+  display: none;
+}
+
+.chemlab-auth__field input,
+.chemlab-auth__field select {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #d6dde6;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.chemlab-auth__field input:focus-visible,
+.chemlab-auth__field select:focus-visible,
+.chemlab-auth__role input:focus-visible + span,
+.chemlab-auth__submit:focus-visible,
+.chemlab-auth__tabs a:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 2px;
+}
+
+.chemlab-auth__roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chemlab-auth__roles legend {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.chemlab-auth__role {
+  position: relative;
+  cursor: pointer;
+}
+
+.chemlab-auth__role input {
+  position: absolute;
+  opacity: 0;
+}
+
+.chemlab-auth__role span {
+  display: grid;
+  gap: 0.2rem;
+  height: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid #d6dde6;
+  border-radius: 14px;
+}
+
+.chemlab-auth__role small {
+  color: var(--chemlab-muted);
+}
+
+.chemlab-auth__role input:checked + span {
+  border-color: var(--chemlab-green);
+  background: #eef8f2;
+}
+
+.chemlab-auth__check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.chemlab-auth__submit {
+  padding: 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--chemlab-green);
+  color: var(--chemlab-white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chemlab-auth__submit:hover {
+  background: var(--chemlab-green-dark);
+}
+
+.chemlab-auth__hint {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--chemlab-muted);
+}
+
+@media (max-width: 860px) {
+  .chemlab-auth-page__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On phones the form comes first; the intro panel follows it. */
+  .chemlab-auth-page__card {
+    order: -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .chemlab-auth__row,
+  .chemlab-auth__roles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chemlab-auth-page__card,
+  .chemlab-auth-page__intro {
+    padding: 1.1rem;
+  }
+}

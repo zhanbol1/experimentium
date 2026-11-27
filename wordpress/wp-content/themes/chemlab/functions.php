@@ -58,6 +58,29 @@ add_action('wp_enqueue_scripts', static function (): void {
 	}
 });
 
+/**
+ * The header is a static block part; this fills its "chemlab:account" spot with
+ * Sign in for guests, or the user's name and Sign out.
+ */
+add_filter('render_block_core/html', static function (string $html): string {
+	if (! str_contains($html, '<!-- chemlab:account -->')) {
+		return $html;
+	}
+	if (is_user_logged_in()) {
+		$account = sprintf(
+			'<span class="chemlab-header__user">%s</span> <a class="chemlab-btn chemlab-btn--ghost" href="%s">%s</a>',
+			esc_html(wp_get_current_user()->display_name),
+			esc_url(wp_logout_url(home_url('/'))),
+			esc_html__('Sign out', 'chemlab')
+		);
+	} else {
+		$sign_in = class_exists(\ChemLab\Users\Auth::class) ? \ChemLab\Users\Auth::url('sign-in') : wp_login_url();
+		$account = sprintf('<a class="chemlab-btn chemlab-btn--yellow" href="%s">%s</a>', esc_url($sign_in), esc_html__('Sign in', 'chemlab'));
+	}
+
+	return str_replace('<!-- chemlab:account -->', $account, $html);
+});
+
 add_action('init', static function (): void {
 	register_block_pattern_category('chemlab', [
 		'label' => __('ChemLab', 'chemlab'),
