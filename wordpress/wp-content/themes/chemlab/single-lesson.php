@@ -47,10 +47,11 @@ $grade = chemlab_term_name('grade');
 			</div>
 
 			<div class="chemlab-panel" data-panel="quiz" role="tabpanel" hidden>
-				<div class="chemlab-quiz-placeholder">
-					<p><?php esc_html_e('Quiz tab is ready for the quiz UI (Person B / backend).', 'chemlab'); ?></p>
-					<p><?php esc_html_e('This lesson already has 5 imported questions in ChemLab Core.', 'chemlab'); ?></p>
-				</div>
+				<?php if (class_exists(\ChemLab\Quiz\QuizView::class)) : ?>
+					<?php \ChemLab\Quiz\QuizView::render(get_the_ID()); ?>
+				<?php else : ?>
+					<p class="chemlab-quiz-placeholder"><?php esc_html_e('The quiz needs the ChemLab Core plugin.', 'chemlab'); ?></p>
+				<?php endif; ?>
 			</div>
 		</div>
 	</div>
