@@ -11,7 +11,7 @@ namespace ChemLab\Users;
 final class Roles
 {
     // Bump when a role's capabilities change, so existing sites update them.
-    private const VERSION = 1;
+    private const VERSION = 2;
     private const OPTION  = 'chemlab_roles_version';
 
     public const SIGN_UP_ROLES = ['student', 'teacher'];
@@ -29,7 +29,7 @@ final class Roles
     {
         remove_role('student');
         remove_role('teacher');
-        add_role('student', __('Student', 'chemlab'), ['read' => true]);
+        add_role('student', __('Student', 'chemlab'), ['read' => true, 'chemlab_join_groups' => true]);
         add_role('teacher', __('Teacher', 'chemlab'), ['read' => true, 'chemlab_manage_groups' => true]);
 
         update_option(self::OPTION, self::VERSION);
