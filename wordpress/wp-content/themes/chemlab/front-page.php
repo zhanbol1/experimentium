@@ -32,7 +32,7 @@ if (! $popular->have_posts()) {
 		<div class="chemlab-wrap chemlab-hero__inner">
 			<div>
 				<h1><?php esc_html_e('Learn chemistry with real experiments', 'chemlab'); ?></h1>
-				<p><?php esc_html_e('Watch lab videos, take short quizzes, and join your teacher’s group. Built for grades 9–11.', 'chemlab'); ?></p>
+				<p><?php esc_html_e('Watch lab videos, take short quizzes, and join your teacher’s group. Built for grades 10–12.', 'chemlab'); ?></p>
 				<div class="chemlab-hero__actions">
 					<a class="chemlab-btn chemlab-btn--green" href="<?php echo esc_url(get_post_type_archive_link('lesson') ?: home_url('/experiments/')); ?>">
 						<?php esc_html_e('Watch experiments', 'chemlab'); ?>

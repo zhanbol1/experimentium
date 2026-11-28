@@ -64,7 +64,39 @@ add_action('wp_enqueue_scripts', static function (): void {
 			CHEMLAB_THEME_VERSION,
 			true
 		);
+
+		if (chemlab_lesson_has_pdf((int) get_queried_object_id())) {
+			wp_enqueue_script_module(
+				'chemlab-pdf-viewer',
+				get_template_directory_uri() . '/assets/js/pdf-viewer.js',
+				[],
+				CHEMLAB_THEME_VERSION
+			);
+		}
 	}
+});
+
+/**
+ * The header is a static block part; this fills its "chemlab:account" spot with
+ * Sign in for guests, or the user's name and Sign out.
+ */
+add_filter('render_block_core/html', static function (string $html): string {
+	if (! str_contains($html, '<!-- chemlab:account -->')) {
+		return $html;
+	}
+	if (is_user_logged_in()) {
+		$account = sprintf(
+			'<span class="chemlab-header__user">%s</span> <a class="chemlab-btn chemlab-btn--ghost" href="%s">%s</a>',
+			esc_html(wp_get_current_user()->display_name),
+			esc_url(wp_logout_url(home_url('/'))),
+			esc_html__('Sign out', 'chemlab')
+		);
+	} else {
+		$sign_in = class_exists(\ChemLab\Users\Auth::class) ? \ChemLab\Users\Auth::url('sign-in') : wp_login_url();
+		$account = sprintf('<a class="chemlab-btn chemlab-btn--yellow" href="%s">%s</a>', esc_url($sign_in), esc_html__('Sign in', 'chemlab'));
+	}
+
+	return str_replace('<!-- chemlab:account -->', $account, $html);
 });
 
 add_action('init', static function (): void {
@@ -74,16 +106,29 @@ add_action('init', static function (): void {
 });
 
 /**
- * @param int|null $post_id
- * @return array{symbol:string,number:int}
+ * Preview picture for a lesson card: the YouTube thumbnail of its video, or else the
+ * first page of its first PDF (WordPress makes that picture when the PDF is uploaded).
  */
-function chemlab_lesson_element(?int $post_id = null): array
+function chemlab_lesson_preview(?int $post_id = null): string
 {
 	$post_id = $post_id ?: get_the_ID();
-	return [
-		'symbol' => (string) get_post_meta($post_id, 'element_symbol', true),
-		'number' => (int) get_post_meta($post_id, 'element_number', true),
-	];
+
+	foreach (['youtube_id_ru', 'youtube_id_ky'] as $key) {
+		$video = (string) get_post_meta($post_id, $key, true);
+		if ($video !== '') {
+			return 'https://i.ytimg.com/vi/' . rawurlencode($video) . '/hqdefault.jpg';
+		}
+	}
+
+	foreach ((array) get_post_meta($post_id, 'materials', true) as $item) {
+		$attachment = is_array($item) ? (int) ($item['attachment_id'] ?? 0) : 0;
+		$url        = $attachment ? wp_get_attachment_image_url($attachment, 'large') : false;
+		if ($url) {
+			return $url;
+		}
+	}
+
+	return '';
 }
 
 /**
@@ -102,8 +147,6 @@ function chemlab_lesson_materials_labels(?int $post_id = null): array
 				$labels[] = 'Simulator';
 			} elseif ($type === 'presentation') {
 				$labels[] = 'Presentation';
-			} elseif ($type === 'model') {
-				$labels[] = '3D Model';
 			} elseif ($type === 'document') {
 				$labels[] = 'Document';
 			}

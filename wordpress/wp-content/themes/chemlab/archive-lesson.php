@@ -9,7 +9,10 @@ require get_template_directory() . '/inc/layout.php';
 
 chemlab_document_start();
 
-$grades = [9, 10, 11];
+$grades = get_terms([
+	'taxonomy'   => 'grade',
+	'hide_empty' => false,
+]);
 $topics = get_terms([
 	'taxonomy'   => 'topic',
 	'hide_empty' => false,
@@ -35,12 +38,18 @@ $materials = get_terms([
 
 				<div class="chemlab-filters__group">
 					<h3><?php esc_html_e('Grade', 'chemlab'); ?></h3>
-					<?php foreach ($grades as $grade) : ?>
-						<label>
-							<input type="checkbox" disabled>
-							<?php echo esc_html((string) $grade); ?>
-						</label>
-					<?php endforeach; ?>
+					<?php if (! is_wp_error($grades) && $grades) : ?>
+						<?php foreach ($grades as $term) : ?>
+							<label>
+								<input type="checkbox" disabled>
+								<?php echo esc_html($term->name); ?>
+							</label>
+						<?php endforeach; ?>
+					<?php else : ?>
+						<label><input type="checkbox" disabled> 10</label>
+						<label><input type="checkbox" disabled> 11</label>
+						<label><input type="checkbox" disabled> 12</label>
+					<?php endif; ?>
 					<p style="margin:0.5rem 0 0;font-size:0.8rem;color:var(--chemlab-muted)">
 						<?php esc_html_e('Interactive filters come next (JS + query).', 'chemlab'); ?>
 					</p>

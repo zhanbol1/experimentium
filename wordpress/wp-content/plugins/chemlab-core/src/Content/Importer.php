@@ -10,7 +10,7 @@ use TypeError;
 /**
  * Imports demo lessons and their quizzes from content/lessons/*.json.
  *
- * Lessons are matched by slug, quizzes by "{slug}-quiz", so running the
+ * Lessons are matched by slug and keep their quiz, so running the
  * import again updates existing posts instead of creating duplicates.
  * File format: content/README.md.
  */
@@ -51,80 +51,98 @@ final class Importer
         if (empty($data['slug']) || sanitize_title($data['slug']) !== $data['slug']) {
             throw new RuntimeException('"slug" is missing or is not a valid slug');
         }
-        if (empty($data[self::LANG]['title'])) {
-            throw new RuntimeException('"' . self::LANG . '.title" is missing');
-        }
-
         return $data;
     }
 
     private function importLesson(array $data): void
     {
-        $text = $data[self::LANG];
-
         // Validate everything before writing, so a bad file never leaves a half-imported lesson.
+        // (Attached files are the exception: they are added to the media library while checking.)
         $questions = $this->cleanQuiz($data['quiz'] ?? []);
+        $ru        = LessonData::youtubeId($data['video']['ru'] ?? null);
+        $ky        = LessonData::youtubeId($data['video']['ky'] ?? null);
+        $credit    = [
+            'channel' => sanitize_text_field($data['video']['credit']['channel'] ?? ''),
+            'url'     => esc_url_raw($data['video']['credit']['url'] ?? ''),
+        ];
+        if ($credit['channel'] === '') {
+            $credit = LessonData::videoCredit($ru !== '' ? $ru : $ky);
+        }
         $meta = [
-            'element_symbol' => sanitize_text_field($data['element']['symbol'] ?? ''),
-            'element_number' => absint($data['element']['number'] ?? 0),
-            'youtube_id_ru'  => $this->youtubeId($data['video']['ru'] ?? null),
-            'youtube_id_ky'  => $this->youtubeId($data['video']['ky'] ?? null),
-            'video_credit'   => [
-                'channel' => sanitize_text_field($data['video']['credit']['channel'] ?? ''),
-                'url'     => esc_url_raw($data['video']['credit']['url'] ?? ''),
-            ],
-            'goal'         => sanitize_textarea_field($text['goal'] ?? ''),
-            'reagents'     => array_map('sanitize_text_field', $text['reagents'] ?? []),
-            'procedure'    => array_map('sanitize_textarea_field', $text['procedure'] ?? []),
-            'observations' => array_map([$this, 'observation'], $text['observations'] ?? []),
-            'safety'       => sanitize_textarea_field($text['safety'] ?? ''),
-            'materials'    => array_map([$this, 'material'], $data['materials'] ?? []),
+            'youtube_id_ru'  => $ru,
+            'youtube_id_ky'  => $ky,
+            'video_credit'   => $credit,
+            'materials'      => array_map(fn (array $m): array => LessonData::material($this->withAttachment($m)), $data['materials'] ?? []),
         ];
         $grade = absint($data['grade'] ?? 0);
-        if (! in_array($grade, [9, 10, 11], true)) {
-            throw new RuntimeException('"grade" must be 9, 10 or 11');
+        if (! in_array($grade, LessonData::GRADES, true)) {
+            throw new RuntimeException('"grade" must be 10, 11 or 12');
         }
         $topic = sanitize_text_field($data['topic'] ?? '');
         if ($topic === '') {
             throw new RuntimeException('"topic" is missing');
         }
 
-        $title    = sanitize_text_field($text['title']);
-        $lessonId = $this->upsert('lesson', $data['slug'], $title);
+        // The topic is also the lesson's name.
+        $lessonId = $this->upsert('lesson', $data['slug'], $topic);
+        LessonStore::save($lessonId, $meta, $grade, $topic, $questions);
+    }
 
-        foreach ($meta as $key => $value) {
-            update_post_meta($lessonId, $key, $value);
-        }
-        // Never reset the view counter on re-import.
-        add_post_meta($lessonId, 'views', 0, true);
-
-        wp_set_object_terms($lessonId, (string) $grade, 'grade');
-        wp_set_object_terms($lessonId, $topic, 'topic');
-
-        $materials = [];
-        if ($meta['youtube_id_ru'] !== '' || $meta['youtube_id_ky'] !== '') {
-            $materials[] = 'Video';
+    /**
+     * A material with "file": "files/{slug}/name.pptx" is added to the media library
+     * (once: the same file is reused on the next import) and gets its attachment_id.
+     */
+    private function withAttachment(array $m): array
+    {
+        if (empty($m['file'])) {
+            return $m;
         }
 
-        if ($questions) {
-            /* translators: %s: lesson title */
-            $quizId = $this->upsert('quiz', $data['slug'] . '-quiz', sprintf(__('Quiz: %s', 'chemlab'), $title));
-            update_post_meta($quizId, 'questions', $questions);
-            update_post_meta($quizId, 'lesson_id', $lessonId);
-            update_post_meta($lessonId, 'quiz_id', $quizId);
-            $materials[] = 'Quiz';
-        } else {
-            delete_post_meta($lessonId, 'quiz_id');
+        $base = realpath(CHEMLAB_CORE_DIR . 'content/lessons');
+        $path = realpath(CHEMLAB_CORE_DIR . 'content/lessons/' . $m['file']);
+        if ($path === false || $base === false || ! str_starts_with($path, $base . DIRECTORY_SEPARATOR . 'files' . DIRECTORY_SEPARATOR)) {
+            throw new RuntimeException('file "' . $m['file'] . '" was not found in content/lessons/files/');
         }
 
-        foreach ($meta['materials'] as $item) {
-            $materials[] = ucfirst($item['type']);
+        $source   = $m['file'] . ':' . sha1_file($path);
+        $existing = get_posts([
+            'post_type'   => 'attachment',
+            'post_status' => 'inherit',
+            'meta_key'    => '_chemlab_source',
+            'meta_value'  => $source,
+            'numberposts' => 1,
+            'fields'      => 'ids',
+        ]);
+
+        if ($existing) {
+            $m['attachment_id'] = (int) $existing[0];
+            return $m;
         }
-        wp_set_object_terms($lessonId, array_values(array_unique($materials)), 'material');
+
+        $upload = wp_upload_bits(wp_basename($path), null, (string) file_get_contents($path));
+        if (! empty($upload['error'])) {
+            throw new RuntimeException('file "' . $m['file'] . '": ' . $upload['error']);
+        }
+        $type = wp_check_filetype($upload['file']);
+        $id   = wp_insert_attachment([
+            'post_title'     => sanitize_text_field($m['title'] ?? pathinfo($path, PATHINFO_FILENAME)),
+            'post_mime_type' => $type['type'] ?: 'application/octet-stream',
+            'post_status'    => 'inherit',
+        ], $upload['file'], 0, true);
+        if (is_wp_error($id)) {
+            throw new RuntimeException($id->get_error_message());
+        }
+        update_post_meta($id, '_chemlab_source', $source);
+
+        $m['attachment_id'] = $id;
+        return $m;
     }
 
     private function cleanQuiz(array $questions): array
     {
+        if (count($questions) > LessonData::MAX_QUESTIONS) {
+            throw new RuntimeException('a quiz can have at most ' . LessonData::MAX_QUESTIONS . ' questions');
+        }
         $clean = [];
         foreach (array_values($questions) as $i => $q) {
             $n       = $i + 1;
@@ -185,41 +203,5 @@ final class Importer
         ]);
 
         return $ids ? (int) $ids[0] : null;
-    }
-
-    private function youtubeId(?string $id): string
-    {
-        if ($id === null || $id === '') {
-            return '';
-        }
-        if (! preg_match('/^[A-Za-z0-9_-]{11}$/', $id)) {
-            throw new RuntimeException("\"$id\" is not a YouTube video ID (11 characters, not a full link)");
-        }
-
-        return $id;
-    }
-
-    private function observation(array $o): array
-    {
-        return [
-            'title'    => sanitize_text_field($o['title'] ?? ''),
-            'equation' => sanitize_text_field($o['equation'] ?? ''),
-            'note'     => sanitize_text_field($o['note'] ?? ''),
-            'color'    => sanitize_key($o['color'] ?? ''),
-        ];
-    }
-
-    private function material(array $m): array
-    {
-        $type = sanitize_key($m['type'] ?? '');
-        if (! in_array($type, ['presentation', 'document', 'simulator', 'model'], true)) {
-            throw new RuntimeException("material type \"$type\" must be presentation, document, simulator or model");
-        }
-
-        return [
-            'type'  => $type,
-            'title' => sanitize_text_field($m['title'] ?? ''),
-            'url'   => esc_url_raw($m['url'] ?? ''),
-        ];
     }
 }

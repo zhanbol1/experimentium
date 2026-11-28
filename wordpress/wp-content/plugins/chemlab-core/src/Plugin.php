@@ -5,21 +5,39 @@ declare(strict_types=1);
 namespace ChemLab;
 
 use ChemLab\Content\ImportPage;
+use ChemLab\Content\LessonEditor;
+use ChemLab\Content\LessonExport;
 use ChemLab\Content\PostTypes;
-use ChemLab\Rest\QuizRoutes;
+use ChemLab\Content\Slugs;
+use ChemLab\Groups\Join;
+use ChemLab\Install\Schema;
+use ChemLab\Rest\GroupsController;
+use ChemLab\Rest\QuizController;
+use ChemLab\Users\Auth;
+use ChemLab\Users\Capabilities;
+use ChemLab\Users\Roles;
 
 final class Plugin
 {
     public static function boot(): void
     {
         add_action('init', [PostTypes::class, 'register']);
+        Slugs::register();
+        Schema::register();
+        Roles::register();
+        Auth::register();
+        Join::register();
+        QuizController::register();
+        GroupsController::register();
         add_action('init', static function (): void {
             load_plugin_textdomain('chemlab', false, dirname(plugin_basename(CHEMLAB_CORE_FILE)) . '/languages');
         });
-        add_action('rest_api_init', [QuizRoutes::class, 'register']);
 
         if (is_admin()) {
+            Capabilities::register();
             ImportPage::register();
+            LessonEditor::register();
+            LessonExport::register();
         }
     }
 
@@ -27,6 +45,11 @@ final class Plugin
     {
         // Post types must exist before rewrite rules are rebuilt, or /experiments/ returns 404.
         PostTypes::register();
+        Schema::install();
+        Roles::install();
+        Capabilities::grant();
+        Join::addRewriteRule();
+        Auth::addRewriteRules();
         flush_rewrite_rules();
     }
 

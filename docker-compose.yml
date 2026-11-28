@@ -25,6 +25,7 @@ services:
       - wp_data:/var/www/html
       - ./wordpress/wp-content/plugins/chemlab-core:/var/www/html/wp-content/plugins/chemlab-core
       - ./wordpress/wp-content/themes/chemlab:/var/www/html/wp-content/themes/chemlab
+      - ./docker/php-uploads.ini:/usr/local/etc/php/conf.d/chemlab-uploads.ini:ro
     depends_on:
       - db
 
