@@ -6,6 +6,7 @@ namespace ChemLab;
 
 use ChemLab\Content\FeaturedLesson;
 use ChemLab\Content\ImportPage;
+use ChemLab\Content\Library;
 use ChemLab\Content\LessonEditor;
 use ChemLab\Content\LessonExport;
 use ChemLab\Content\PostTypes;
@@ -34,6 +35,7 @@ final class Plugin
         GroupsController::register();
         LessonsController::register();
         Views::register();
+        Library::register();
         add_action('init', static function (): void {
             load_plugin_textdomain('chemlab', false, dirname(plugin_basename(CHEMLAB_CORE_FILE)) . '/languages');
         });

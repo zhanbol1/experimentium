@@ -466,3 +466,28 @@ function chemlab_render_hero_tiles(): void
 	</div>
 	<?php
 }
+
+/**
+ * One group of library filter checkboxes (Grade / Materials / Topic).
+ * Named name[] so the form works without JS; assets/js/library.js shortens it to name=a,b.
+ *
+ * @param array<string, string> $options Term slug => label.
+ * @param list<string>          $checked Slugs that are ticked.
+ */
+function chemlab_render_filter_group(string $name, string $legend, array $options, array $checked): void
+{
+	if ($options === []) {
+		return;
+	}
+	?>
+	<fieldset class="chemlab-filters__group">
+		<legend><?php echo esc_html($legend); ?></legend>
+		<?php foreach ($options as $slug => $label) : ?>
+			<label class="chemlab-check">
+				<input type="checkbox" name="<?php echo esc_attr($name); ?>[]" value="<?php echo esc_attr((string) $slug); ?>" <?php checked(in_array((string) $slug, $checked, true)); ?>>
+				<span><?php echo esc_html($label); ?></span>
+			</label>
+		<?php endforeach; ?>
+	</fieldset>
+	<?php
+}

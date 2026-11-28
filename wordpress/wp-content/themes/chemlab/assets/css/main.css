@@ -640,79 +640,419 @@ img {
   color: var(--chemlab-muted);
 }
 
-/* ——— Library ——— */
+/* ——— Library (design p.3) ——— */
 .chemlab-library {
-  padding: 2rem 0 3rem;
+  padding: 2.25rem 0 3rem;
 }
 
-.chemlab-library__layout {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 1.5rem;
-  align-items: start;
-}
-
-.chemlab-filters {
-  background: var(--chemlab-white);
-  border-radius: var(--chemlab-radius);
-  box-shadow: var(--chemlab-shadow);
-  padding: 1.1rem;
-  position: sticky;
-  top: 5rem;
-}
-
-.chemlab-filters h2 {
-  margin: 0 0 0.9rem;
-  font-size: 1.05rem;
-}
-
-.chemlab-filters__group {
-  margin-bottom: 1rem;
-}
-
-.chemlab-filters__group h3 {
-  margin: 0 0 0.45rem;
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--chemlab-muted);
-}
-
-.chemlab-filters label {
+.chemlab-library__head {
   display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0.3rem 0;
-  font-size: 0.95rem;
-  color: var(--chemlab-ink);
-}
-
-.chemlab-library__toolbar {
-  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
-  align-items: center;
-  margin-bottom: 1rem;
+  gap: 1.25rem 2rem;
+  margin-bottom: 1.75rem;
 }
 
-.chemlab-library__toolbar p {
+.chemlab-library__head h1 {
   margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1.1;
+  color: var(--chemlab-navy);
+}
+
+.chemlab-library__head p {
+  margin: 0.4rem 0 0;
   color: var(--chemlab-muted);
 }
 
 .chemlab-search {
+  position: relative;
   display: flex;
-  gap: 0.5rem;
-  width: min(100%, 360px);
+  gap: 0.6rem;
+  width: min(100%, 30rem);
+}
+
+.chemlab-search__icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  width: 1.15rem;
+  height: 1.15rem;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--chemlab-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
 }
 
 .chemlab-search input {
   flex: 1;
+  min-width: 0;
+  height: 3rem;
+  padding: 0 1rem 0 2.75rem;
   border: 1px solid #d5dde8;
-  border-radius: 999px;
-  padding: 0.65rem 1rem;
-  font: inherit;
+  border-radius: 12px;
   background: var(--chemlab-white);
+  color: var(--chemlab-ink);
+  font: inherit;
+}
+
+.chemlab-search input:focus-visible,
+.chemlab-sort select:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 1px;
+  border-color: var(--chemlab-navy);
+}
+
+.chemlab-search .chemlab-btn {
+  border-radius: 12px;
+  padding-inline: 1.4rem;
+}
+
+.chemlab-library__layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Filters sidebar */
+.chemlab-filters {
+  position: sticky;
+  top: 5.25rem;
+  border: 1px solid #e3e9f1;
+  border-radius: var(--chemlab-radius);
+  background: var(--chemlab-white);
+  box-shadow: 0 4px 14px rgba(11, 31, 58, 0.05);
+}
+
+/* On wide screens the filters are always open; the toggle is only for phones. */
+.chemlab-filters__toggle {
+  display: none;
+}
+
+.chemlab-filters__body {
+  padding: 1.35rem 1.25rem 1.25rem;
+}
+
+.chemlab-filters__group {
+  margin: 0 0 1.35rem;
+  padding: 0;
+  border: 0;
+}
+
+.chemlab-filters__group legend {
+  margin-bottom: 0.45rem;
+  padding: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chemlab-muted);
+}
+
+.chemlab-check {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.38rem 0.4rem;
+  margin-inline: -0.4rem;
+  border-radius: 8px;
+  color: var(--chemlab-ink);
+  cursor: pointer;
+}
+
+.chemlab-check:hover {
+  background: var(--chemlab-surface);
+}
+
+.chemlab-check input {
+  appearance: none;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  border: 2px solid #aab6c5;
+  border-radius: 5px;
+  background: var(--chemlab-white);
+  cursor: pointer;
+}
+
+.chemlab-check input:checked {
+  border-color: var(--chemlab-green);
+  background: var(--chemlab-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 0.85rem no-repeat;
+}
+
+.chemlab-check input:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 2px;
+}
+
+.chemlab-check input:checked + span {
+  font-weight: 600;
+}
+
+.chemlab-filters__actions {
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* With JS, filters apply right away, so the Apply button is only needed without it. */
+.is-enhanced .chemlab-filters__apply {
+  display: none;
+}
+
+.chemlab-filters__reset {
+  display: block;
+  padding: 0.7rem 1rem;
+  border: 1px solid #d5dde8;
+  border-radius: 12px;
+  color: var(--chemlab-navy);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.chemlab-filters__reset:hover {
+  background: var(--chemlab-surface);
+}
+
+.chemlab-filters__reset:focus-visible,
+.chemlab-chips__chip:focus-visible,
+.chemlab-filters__toggle:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 2px;
+}
+
+/* Results toolbar: count, active filter chips, sort */
+.chemlab-library__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.chemlab-library__found {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.chemlab-library__found p {
+  margin: 0;
+  color: var(--chemlab-muted);
+}
+
+.chemlab-library__found strong {
+  color: var(--chemlab-ink);
+}
+
+.chemlab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chemlab-chips__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.6rem 0.38rem 0.85rem;
+  border-radius: 999px;
+  background: var(--chemlab-navy);
+  color: var(--chemlab-white);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.chemlab-chips__chip:hover {
+  background: var(--chemlab-yellow);
+  color: var(--chemlab-navy);
+}
+
+.chemlab-chips__chip svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.chemlab-sort {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--chemlab-muted);
+  font-size: 0.92rem;
+}
+
+.chemlab-sort select {
+  height: 2.6rem;
+  padding: 0 2.2rem 0 0.9rem;
+  border: 1px solid #d5dde8;
+  border-radius: 10px;
+  background: var(--chemlab-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23142033' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 0.7rem center / 1rem no-repeat;
+  color: var(--chemlab-ink);
+  font: inherit;
+  font-weight: 600;
+  appearance: none;
+  cursor: pointer;
+}
+
+.chemlab-library__grid {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+/* No results */
+.chemlab-library__empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  padding: 3rem 1.5rem;
+  border: 2px dashed #d5dde8;
+  border-radius: var(--chemlab-radius);
+  background: var(--chemlab-white);
+  text-align: center;
+}
+
+.chemlab-library__empty svg {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.5rem;
+  fill: none;
+  stroke: var(--chemlab-muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chemlab-library__empty h2 {
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.3rem;
+  color: var(--chemlab-navy);
+}
+
+.chemlab-library__empty p {
+  margin: 0 0 0.9rem;
+  color: var(--chemlab-muted);
+}
+
+/* Pagination */
+.chemlab-library__pages {
+  margin-top: 2rem;
+}
+
+.chemlab-library__pages .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.chemlab-library__pages .page-numbers {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.8rem;
+  border-radius: 10px;
+  background: var(--chemlab-white);
+  color: var(--chemlab-navy);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.06);
+}
+
+.chemlab-library__pages .page-numbers.current {
+  background: var(--chemlab-navy);
+  color: var(--chemlab-white);
+}
+
+.chemlab-library__pages a.page-numbers:hover {
+  background: var(--chemlab-yellow);
+}
+
+@media (max-width: 900px) {
+  .chemlab-library {
+    padding-top: 1.5rem;
+  }
+
+  .chemlab-search {
+    width: 100%;
+  }
+
+  .chemlab-filters {
+    position: static;
+  }
+
+  .chemlab-filters__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.2rem;
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    font-weight: 700;
+    color: var(--chemlab-navy);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .chemlab-filters__toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .chemlab-filters__toggle::after {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-left: auto;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+  }
+
+  .chemlab-filters[open] .chemlab-filters__toggle::after {
+    transform: rotate(-135deg);
+  }
+
+  .chemlab-filters__badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background: var(--chemlab-green);
+    color: var(--chemlab-white);
+    font-size: 0.78rem;
+  }
+
+  .chemlab-filters__body {
+    padding-top: 0.25rem;
+    border-top: 1px solid #e3e9f1;
+  }
+
+  .chemlab-filters__group {
+    margin-top: 1rem;
+  }
 }
 
 /* ——— Lesson page ——— */
