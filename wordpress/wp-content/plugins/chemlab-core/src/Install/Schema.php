@@ -11,7 +11,7 @@ namespace ChemLab\Install;
 final class Schema
 {
     // Bump when a table changes; dbDelta then updates existing tables.
-    private const VERSION = 1;
+    private const VERSION = 2;
     private const OPTION  = 'chemlab_db_version';
 
     public static function register(): void
@@ -44,6 +44,42 @@ final class Schema
             PRIMARY KEY  (id),
             UNIQUE KEY user_quiz (user_id,quiz_id),
             KEY quiz_id (quiz_id)
+        ) $charset;");
+
+        dbDelta("CREATE TABLE {$wpdb->prefix}chemlab_groups (
+            id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+            teacher_id bigint(20) unsigned NOT NULL,
+            name varchar(100) NOT NULL,
+            invite_code varchar(10) NOT NULL,
+            invite_active tinyint(1) unsigned NOT NULL DEFAULT 1,
+            created_at datetime NOT NULL,
+            PRIMARY KEY  (id),
+            UNIQUE KEY invite_code (invite_code),
+            KEY teacher_id (teacher_id)
+        ) $charset;");
+
+        // One row per student and group; a declined student can ask again (status back to pending).
+        dbDelta("CREATE TABLE {$wpdb->prefix}chemlab_group_members (
+            id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+            group_id bigint(20) unsigned NOT NULL,
+            user_id bigint(20) unsigned NOT NULL,
+            status varchar(10) NOT NULL DEFAULT 'pending',
+            requested_at datetime NOT NULL,
+            decided_at datetime DEFAULT NULL,
+            PRIMARY KEY  (id),
+            UNIQUE KEY group_user (group_id,user_id),
+            KEY user_id (user_id)
+        ) $charset;");
+
+        dbDelta("CREATE TABLE {$wpdb->prefix}chemlab_group_items (
+            id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+            group_id bigint(20) unsigned NOT NULL,
+            lesson_id bigint(20) unsigned NOT NULL,
+            added_by bigint(20) unsigned NOT NULL,
+            position int(10) unsigned NOT NULL DEFAULT 0,
+            added_at datetime NOT NULL,
+            PRIMARY KEY  (id),
+            UNIQUE KEY group_lesson (group_id,lesson_id)
         ) $charset;");
 
         update_option(self::OPTION, self::VERSION);

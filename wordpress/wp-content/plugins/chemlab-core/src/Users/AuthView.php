@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace ChemLab\Users;
 
 use ChemLab\Content\LessonData;
+use ChemLab\Groups\Groups;
+use ChemLab\Groups\Join;
 
 /**
  * The sign-in / sign-up card (design p.6). Rendered by the theme's auth.php; Auth handles the forms.
@@ -25,6 +27,8 @@ final class AuthView
                 <a href="<?php echo esc_url(Auth::url('sign-up', $back)); ?>" <?php echo $page === 'sign-up' ? 'class="is-active" aria-current="page"' : ''; ?>><?php esc_html_e('Sign up', 'chemlab'); ?></a>
             </nav>
 
+            <?php self::inviteBanner($back); ?>
+
             <?php if ($state['errors']) : ?>
                 <div class="chemlab-auth__errors" role="alert">
                     <ul>
@@ -44,6 +48,23 @@ final class AuthView
                 <?php esc_html_e('Without an account you can still watch lessons and take quizzes; your results just won\'t be saved.', 'chemlab'); ?>
             </p>
         </div>
+        <?php
+    }
+
+    /**
+     * Coming from an invite link (/join/{code}/): name the group, as in the design (p.6).
+     */
+    private static function inviteBanner(string $back): void
+    {
+        $code  = $back !== '' ? Join::codeFromUrl($back) : '';
+        $group = $code !== '' ? Groups::findByCode($code) : null;
+        if (! $group || ! $group['invite_active']) {
+            return;
+        }
+        ?>
+        <p class="chemlab-auth__invite">
+            <?php /* translators: %s: group name */ echo esc_html(sprintf(__('You\'re invited to the group "%s". Sign in or sign up as a student, then send your request to the teacher.', 'chemlab'), $group['name'])); ?>
+        </p>
         <?php
     }
 

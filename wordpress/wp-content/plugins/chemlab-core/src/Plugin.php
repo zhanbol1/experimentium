@@ -9,7 +9,9 @@ use ChemLab\Content\LessonEditor;
 use ChemLab\Content\LessonExport;
 use ChemLab\Content\PostTypes;
 use ChemLab\Content\Slugs;
+use ChemLab\Groups\Join;
 use ChemLab\Install\Schema;
+use ChemLab\Rest\GroupsController;
 use ChemLab\Rest\QuizController;
 use ChemLab\Users\Auth;
 use ChemLab\Users\Capabilities;
@@ -24,7 +26,9 @@ final class Plugin
         Schema::register();
         Roles::register();
         Auth::register();
+        Join::register();
         QuizController::register();
+        GroupsController::register();
         add_action('init', static function (): void {
             load_plugin_textdomain('chemlab', false, dirname(plugin_basename(CHEMLAB_CORE_FILE)) . '/languages');
         });
@@ -44,6 +48,7 @@ final class Plugin
         Schema::install();
         Roles::install();
         Capabilities::grant();
+        Join::addRewriteRule();
         Auth::addRewriteRules();
         flush_rewrite_rules();
     }
