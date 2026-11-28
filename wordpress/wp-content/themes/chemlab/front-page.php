@@ -1,6 +1,6 @@
 <?php
 /**
- * Home page — hero, element tiles, popular lessons, how-to, teacher promo.
+ * Home page — hero (element tiles + experiment of the week), popular lessons, how-to, teacher promo.
  */
 
 declare(strict_types=1);
@@ -9,22 +9,14 @@ require get_template_directory() . '/inc/layout.php';
 
 chemlab_document_start();
 
-$popular = new WP_Query([
-	'post_type'      => 'lesson',
-	'posts_per_page' => 6,
-	'meta_key'       => 'views',
-	'orderby'        => 'meta_value_num',
-	'order'          => 'DESC',
-]);
+// Most-viewed first (chemlab-core counts views); newest first if the plugin is off.
+$popular = new WP_Query(
+	class_exists(\ChemLab\Content\Views::class)
+		? \ChemLab\Content\Views::popularQueryArgs(6)
+		: ['post_type' => 'lesson', 'posts_per_page' => 6, 'orderby' => 'date', 'order' => 'DESC']
+);
 
-if (! $popular->have_posts()) {
-	$popular = new WP_Query([
-		'post_type'      => 'lesson',
-		'posts_per_page' => 6,
-		'orderby'        => 'date',
-		'order'          => 'DESC',
-	]);
-}
+$featured = class_exists(\ChemLab\Content\FeaturedLesson::class) ? \ChemLab\Content\FeaturedLesson::current() : 0;
 ?>
 
 <main>
@@ -42,8 +34,11 @@ if (! $popular->have_posts()) {
 					</a>
 				</div>
 			</div>
-			<div aria-hidden="true">
-				<?php echo do_blocks('<!-- wp:pattern {"slug":"chemlab/element-tiles"} /-->'); ?>
+			<div class="chemlab-hero__board<?php echo $featured ? ' has-featured' : ''; ?>">
+				<?php if ($featured) : ?>
+					<?php chemlab_render_featured_lesson($featured); ?>
+				<?php endif; ?>
+				<?php chemlab_render_hero_tiles(); ?>
 			</div>
 		</div>
 	</section>

@@ -412,3 +412,57 @@ function chemlab_render_lesson_simulators(array $items): void
 		<?php
 	}
 }
+
+/**
+ * Home hero: the "Experiment of the week" card (design p.1). The lesson comes from
+ * chemlab-core (FeaturedLesson::current(): the admin's pick, else the most-viewed lesson).
+ */
+function chemlab_render_featured_lesson(int $post_id): void
+{
+	$preview   = chemlab_lesson_preview($post_id);
+	$grade     = chemlab_term_name('grade', $post_id);
+	?>
+	<a class="chemlab-featured" href="<?php echo esc_url(get_permalink($post_id)); ?>">
+		<?php if ($preview !== '') : ?>
+			<img class="chemlab-featured__img" src="<?php echo esc_url($preview); ?>" alt="" decoding="async">
+		<?php endif; ?>
+		<span class="chemlab-featured__badge"><?php esc_html_e('Experiment of the week', 'chemlab'); ?></span>
+		<span class="chemlab-featured__bottom">
+			<span class="chemlab-featured__text">
+				<span class="chemlab-featured__title"><?php echo esc_html(get_the_title($post_id)); ?></span>
+				<?php if ($grade !== '') : ?>
+					<span class="chemlab-featured__grade"><?php /* translators: %s: grade number */ echo esc_html(sprintf(__('Grade %s', 'chemlab'), $grade)); ?></span>
+				<?php endif; ?>
+			</span>
+			<span class="chemlab-featured__play" aria-hidden="true">
+				<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+			</span>
+		</span>
+	</a>
+	<?php
+}
+
+/**
+ * Decorative element tiles around the featured card. Colours follow the element type, as in
+ * the design: blue non-metals, peach alkali metals, yellow transition metals, pink halogens.
+ */
+function chemlab_render_hero_tiles(): void
+{
+	$tiles = [
+		['H', 1, __('Hydrogen', 'chemlab'), 'blue'],
+		['C', 6, __('Carbon', 'chemlab'), 'blue'],
+		['N', 7, __('Nitrogen', 'chemlab'), 'blue'],
+		['O', 8, __('Oxygen', 'chemlab'), 'blue'],
+		['Na', 11, __('Sodium', 'chemlab'), 'peach'],
+		['Cl', 17, __('Chlorine', 'chemlab'), 'pink'],
+		['Fe', 26, __('Iron', 'chemlab'), 'yellow'],
+		['Ag', 47, __('Silver', 'chemlab'), 'yellow'],
+	];
+	?>
+	<div class="chemlab-hero__tiles" aria-hidden="true">
+		<?php foreach ($tiles as [$symbol, $number, $name, $tone]) : ?>
+			<?php chemlab_render_element_tile($symbol, $number, $name, $tone); ?>
+		<?php endforeach; ?>
+	</div>
+	<?php
+}
