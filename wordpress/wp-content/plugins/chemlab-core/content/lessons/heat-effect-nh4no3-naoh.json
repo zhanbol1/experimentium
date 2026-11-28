@@ -43,7 +43,23 @@
   "ru": {
     "title": "Растворение NH₄NO₃ и NaOH: теплота поглощается или выделяется?"
   },
-  "materials": [],
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Heat effect slides (demo)",
+      "url": "https://docs.google.com/presentation/"
+    },
+    {
+      "type": "model",
+      "title": "NH₄NO₃ molecule (demo 3D link)",
+      "url": "https://molview.org/"
+    },
+    {
+      "type": "simulator",
+      "title": "Calorimeter simulator (link)",
+      "url": "https://phet.colorado.edu/"
+    }
+  ],
   "quiz": [
     {
       "en": "What happens to the water temperature when NH₄NO₃ dissolves?",

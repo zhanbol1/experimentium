@@ -81,8 +81,8 @@ final class Importer
             'materials'    => array_map([$this, 'material'], $data['materials'] ?? []),
         ];
         $grade = absint($data['grade'] ?? 0);
-        if (! in_array($grade, [10, 11, 12], true)) {
-            throw new RuntimeException('"grade" must be 10, 11 or 12');
+        if (! in_array($grade, [9, 10, 11], true)) {
+            throw new RuntimeException('"grade" must be 9, 10 or 11');
         }
         $topic = sanitize_text_field($data['topic'] ?? '');
         if ($topic === '') {
@@ -212,8 +212,8 @@ final class Importer
     private function material(array $m): array
     {
         $type = sanitize_key($m['type'] ?? '');
-        if (! in_array($type, ['presentation', 'document', 'simulator'], true)) {
-            throw new RuntimeException("material type \"$type\" must be presentation, document or simulator");
+        if (! in_array($type, ['presentation', 'document', 'simulator', 'model'], true)) {
+            throw new RuntimeException("material type \"$type\" must be presentation, document, simulator or model");
         }
 
         return [

@@ -10,7 +10,7 @@ if (! defined('ABSPATH')) {
 	exit;
 }
 
-define('CHEMLAB_THEME_VERSION', '0.1.0');
+define('CHEMLAB_THEME_VERSION', '0.2.1');
 
 add_action('after_setup_theme', static function (): void {
 	add_theme_support('wp-block-styles');
@@ -22,6 +22,24 @@ add_action('after_setup_theme', static function (): void {
 		'primary' => __('Primary', 'chemlab'),
 	]);
 });
+
+/**
+ * Ensure the About Us page exists at /about/.
+ */
+add_action('init', static function (): void {
+	$existing = get_page_by_path('about');
+	if ($existing instanceof WP_Post) {
+		return;
+	}
+
+	wp_insert_post([
+		'post_type'    => 'page',
+		'post_name'    => 'about',
+		'post_title'   => __('About us', 'chemlab'),
+		'post_status'  => 'publish',
+		'post_content' => '',
+	]);
+}, 20);
 
 add_action('wp_enqueue_scripts', static function (): void {
 	wp_enqueue_style(
@@ -84,6 +102,8 @@ function chemlab_lesson_materials_labels(?int $post_id = null): array
 				$labels[] = 'Simulator';
 			} elseif ($type === 'presentation') {
 				$labels[] = 'Presentation';
+			} elseif ($type === 'model') {
+				$labels[] = '3D Model';
 			} elseif ($type === 'document') {
 				$labels[] = 'Document';
 			}

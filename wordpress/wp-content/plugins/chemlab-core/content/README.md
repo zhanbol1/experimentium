@@ -8,7 +8,7 @@ Load it into your local database with **wp-admin → Tools → ChemLab import**.
 | Field | Required | Notes |
 |---|---|---|
 | `slug` | yes | lowercase, hyphens only; used in the URL `/experiments/{slug}/`. **Never change it** after other people have imported the lesson |
-| `grade` | yes | `10`, `11` or `12` |
+| `grade` | yes | `9`, `10` or `11` |
 | `topic` | yes | e.g. `"Heat effect"`; becomes a `topic` term |
 | `element.symbol`, `element.number` | | shown on the element tile |
 | `video.ru`, `video.ky` | | **YouTube video ID only** (11 characters, the part after `watch?v=`), not the full link. `null` if there's no video in that language |
