@@ -93,8 +93,8 @@ function chemlab_render_lesson_video(?int $post_id = null): void
 
 		<?php if ($youtube_ru !== '' && $youtube_ky !== '') : ?>
 			<div class="chemlab-video__langs" role="group" aria-label="<?php esc_attr_e('Video language', 'chemlab'); ?>">
-				<button type="button" class="is-active" data-lang="ru">RU</button>
-				<button type="button" data-lang="ky">KY</button>
+				<button type="button" class="is-active" aria-pressed="true" data-lang="ru">RU</button>
+				<button type="button" aria-pressed="false" data-lang="ky">KY</button>
 			</div>
 		<?php endif; ?>
 
@@ -176,53 +176,239 @@ function chemlab_lesson_has_pdf(int $post_id): bool
 	return false;
 }
 
-function chemlab_render_lesson_about(?int $post_id = null): void
+/**
+ * Breadcrumb above the lesson title: Home / Experiments / Grade N / lesson.
+ * The grade crumb opens the library filtered by that grade (/experiments/?grade=N).
+ */
+function chemlab_render_lesson_breadcrumb(int $post_id): void
 {
-	$post_id   = $post_id ?: get_the_ID();
-	$materials = get_post_meta($post_id, 'materials', true);
+	$library = (string) (get_post_type_archive_link('lesson') ?: home_url('/experiments/'));
+	$terms   = get_the_terms($post_id, 'grade');
+	$grade   = is_array($terms) && $terms !== [] ? $terms[0] : null;
 	?>
-	<div class="chemlab-about">
-		<?php if (! is_array($materials) || $materials === []) : ?>
-			<p><?php esc_html_e('This lesson has no extra materials. Watch the video and take the quiz.', 'chemlab'); ?></p>
-		<?php else : ?>
-			<section class="chemlab-about__block">
-				<h2><?php esc_html_e('Materials', 'chemlab'); ?></h2>
-				<ul class="chemlab-materials">
-					<?php foreach ($materials as $item) : ?>
-						<?php
-						if (! is_array($item)) {
-							continue;
-						}
-						$type  = (string) ($item['type'] ?? '');
-						$title = (string) ($item['title'] ?? '');
-						$url   = (string) ($item['url'] ?? '');
-						// Only PhET simulations are embedded; the plugin accepts no other simulator links.
-						$is_sim = $type === 'simulator' && str_starts_with($url, 'https://phet.colorado.edu/sims/html/');
+	<nav class="chemlab-breadcrumb" aria-label="<?php esc_attr_e('Breadcrumb', 'chemlab'); ?>">
+		<ol>
+			<li><a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Home', 'chemlab'); ?></a></li>
+			<li><a href="<?php echo esc_url($library); ?>"><?php esc_html_e('Experiments', 'chemlab'); ?></a></li>
+			<?php if ($grade) : ?>
+				<li>
+					<a href="<?php echo esc_url(add_query_arg('grade', $grade->slug, $library)); ?>">
+						<?php /* translators: %s: grade number */ echo esc_html(sprintf(__('Grade %s', 'chemlab'), $grade->name)); ?>
+					</a>
+				</li>
+			<?php endif; ?>
+			<li><span aria-current="page"><?php echo esc_html(get_the_title($post_id)); ?></span></li>
+		</ol>
+	</nav>
+	<?php
+}
+
+/**
+ * Round previous / next buttons beside the title, moving through lessons of the same grade.
+ * Must run inside the loop (uses the global post).
+ */
+function chemlab_render_lesson_pager(): void
+{
+	$links = [
+		'prev' => get_adjacent_post(true, '', true, 'grade'),
+		'next' => get_adjacent_post(true, '', false, 'grade'),
+	];
+	if (! $links['prev'] && ! $links['next']) {
+		return;
+	}
+	$labels = [
+		/* translators: %s: lesson title */
+		'prev' => __('Previous lesson: %s', 'chemlab'),
+		/* translators: %s: lesson title */
+		'next' => __('Next lesson: %s', 'chemlab'),
+	];
+	$paths = ['prev' => 'M15 6l-6 6 6 6', 'next' => 'M9 6l6 6-6 6'];
+	?>
+	<nav class="chemlab-pager" aria-label="<?php esc_attr_e('More lessons in this grade', 'chemlab'); ?>">
+		<?php foreach ($links as $dir => $post) : ?>
+			<?php if ($post instanceof WP_Post) : ?>
+				<?php $label = sprintf($labels[$dir], get_the_title($post)); ?>
+				<a class="chemlab-pager__btn" href="<?php echo esc_url(get_permalink($post)); ?>" rel="<?php echo esc_attr($dir); ?>" aria-label="<?php echo esc_attr($label); ?>" title="<?php echo esc_attr($label); ?>">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="<?php echo esc_attr($paths[$dir]); ?>"/></svg>
+				</a>
+			<?php else : ?>
+				<span class="chemlab-pager__btn is-disabled" aria-hidden="true">
+					<svg viewBox="0 0 24 24"><path d="<?php echo esc_attr($paths[$dir]); ?>"/></svg>
+				</span>
+			<?php endif; ?>
+		<?php endforeach; ?>
+	</nav>
+	<?php
+}
+
+/**
+ * The lesson's tabs, in display order. A tab is listed only when the lesson has that content;
+ * the video tab is always kept so a lesson without anything still shows its placeholder.
+ *
+ * @return array<string, array{label: string, icon: string, count: int, items: list<array>}>
+ */
+function chemlab_lesson_tabs(int $post_id): array
+{
+	$files = [];
+	$sims  = [];
+	foreach ((array) get_post_meta($post_id, 'materials', true) as $item) {
+		if (! is_array($item)) {
+			continue;
+		}
+		$type = (string) ($item['type'] ?? '');
+		if ($type === 'presentation' || $type === 'document') {
+			$files[] = $item;
+		} elseif ($type === 'simulator' && str_starts_with((string) ($item['url'] ?? ''), 'https://phet.colorado.edu/sims/html/')) {
+			// Only PhET simulations are embedded; the plugin accepts no other simulator links.
+			$sims[] = $item;
+		}
+	}
+	$has_quiz = class_exists(\ChemLab\Quiz\Quiz::class) && \ChemLab\Quiz\Quiz::forLesson($post_id) > 0;
+
+	$tabs = [
+		'video' => [
+			'label' => __('Video', 'chemlab'),
+			'icon'  => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
+			'count' => 0,
+			'items' => [],
+		],
+	];
+	if ($files !== []) {
+		$tabs['slides'] = [
+			'label' => __('Presentations', 'chemlab'),
+			'icon'  => '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M8 12V9M12 12V7M16 12v-2"/>',
+			'count' => count($files),
+			'items' => $files,
+		];
+	}
+	if ($sims !== []) {
+		$tabs['simulators'] = [
+			'label' => __('Simulators', 'chemlab'),
+			'icon'  => '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/>',
+			'count' => count($sims),
+			'items' => $sims,
+		];
+	}
+	if ($has_quiz) {
+		$tabs['quiz'] = [
+			'label' => __('Quiz', 'chemlab'),
+			'icon'  => '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 11l1.5 1.5L13 10M9 16h6"/>',
+			'count' => 0,
+			'items' => [],
+		];
+	}
+
+	return $tabs;
+}
+
+/**
+ * Big tab buttons (Video / Presentations / Simulators / Quiz) and their panels.
+ * assets/js/lesson-tabs.js switches them; without JS only the first panel is shown.
+ */
+function chemlab_render_lesson_tabs(int $post_id): void
+{
+	$tabs  = chemlab_lesson_tabs($post_id);
+	$first = array_key_first($tabs);
+	?>
+	<div class="chemlab-lesson-tabs" data-chemlab-tabs>
+		<div class="chemlab-lesson-tabs__list" role="tablist" aria-label="<?php esc_attr_e('Lesson materials', 'chemlab'); ?>">
+			<?php foreach ($tabs as $key => $tab) : ?>
+				<?php $on = $key === $first; ?>
+				<button type="button" role="tab" class="chemlab-lesson-tab<?php echo $on ? ' is-active' : ''; ?>"
+					id="chemlab-tab-<?php echo esc_attr($key); ?>"
+					aria-controls="chemlab-panel-<?php echo esc_attr($key); ?>"
+					aria-selected="<?php echo $on ? 'true' : 'false'; ?>"
+					tabindex="<?php echo $on ? '0' : '-1'; ?>"
+					data-tab="<?php echo esc_attr($key); ?>">
+					<svg class="chemlab-lesson-tab__icon" viewBox="0 0 24 24" aria-hidden="true"><?php echo $tab['icon']; // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG markup above. ?></svg>
+					<span><?php echo esc_html($tab['label']); ?></span>
+					<?php if ($tab['count'] > 1) : ?>
+						<span class="chemlab-lesson-tab__count"><?php echo esc_html((string) $tab['count']); ?></span>
+					<?php endif; ?>
+				</button>
+			<?php endforeach; ?>
+		</div>
+
+		<?php foreach ($tabs as $key => $tab) : ?>
+			<section class="chemlab-lesson-panel chemlab-lesson-panel--<?php echo esc_attr($key); ?>"
+				id="chemlab-panel-<?php echo esc_attr($key); ?>"
+				role="tabpanel"
+				aria-labelledby="chemlab-tab-<?php echo esc_attr($key); ?>"
+				tabindex="0"
+				data-panel="<?php echo esc_attr($key); ?>"
+				<?php echo $key === $first ? '' : 'hidden'; ?>>
+				<?php
+				if ($key === 'video') {
+					chemlab_render_lesson_video($post_id);
+					if (isset($tabs['quiz'])) {
 						?>
-						<li>
-							<span class="chemlab-materials__type"><?php echo esc_html($type); ?></span>
-							<?php if ($is_sim) : ?>
-								<?php echo esc_html($title); ?>
-								<div class="chemlab-materials__sim">
-									<iframe src="<?php echo esc_url($url); ?>" title="<?php echo esc_attr($title); ?>" loading="lazy" allowfullscreen></iframe>
-								</div>
-								<small class="chemlab-materials__credit">
-									<?php esc_html_e('Simulation:', 'chemlab'); ?>
-									<a href="https://phet.colorado.edu" rel="noopener noreferrer" target="_blank">PhET Interactive Simulations</a>, University of Colorado Boulder, CC-BY 4.0
-								</small>
-							<?php elseif (chemlab_is_pdf($url)) : ?>
-								<?php echo esc_html($title); ?>
-								<?php chemlab_render_pdf_viewer($url, $title); ?>
-							<?php elseif ($url !== '') : ?>
-								<a href="<?php echo esc_url($url); ?>" download><?php echo esc_html($title); ?></a>
-							<?php else : ?>
-								<?php echo esc_html($title); ?>
-							<?php endif; ?>
-						</li>
-					<?php endforeach; ?>
-				</ul>
+						<div class="chemlab-lesson-next">
+							<p><?php esc_html_e('Watched the experiment? Check what you learned.', 'chemlab'); ?></p>
+							<a class="chemlab-btn chemlab-btn--green" href="#quiz" data-goto="quiz"><?php esc_html_e('Take the quiz', 'chemlab'); ?></a>
+						</div>
+						<?php
+					}
+				} elseif ($key === 'slides') {
+					chemlab_render_lesson_files($tab['items']);
+				} elseif ($key === 'simulators') {
+					chemlab_render_lesson_simulators($tab['items']);
+				} elseif ($key === 'quiz') {
+					\ChemLab\Quiz\QuizView::render($post_id);
+				}
+				?>
 			</section>
-		<?php endif; ?>
+		<?php endforeach; ?>
 	</div>
 	<?php
+}
+
+/**
+ * Presentations and documents: PDFs open in the slide viewer, anything else is a download link.
+ *
+ * @param list<array{title?: string, url?: string}> $items
+ */
+function chemlab_render_lesson_files(array $items): void
+{
+	foreach ($items as $item) {
+		$title = (string) ($item['title'] ?? '');
+		$url   = (string) ($item['url'] ?? '');
+		?>
+		<div class="chemlab-lesson-item">
+			<?php if (count($items) > 1 && $title !== '') : ?>
+				<h2 class="chemlab-lesson-item__title"><?php echo esc_html($title); ?></h2>
+			<?php endif; ?>
+			<?php if (chemlab_is_pdf($url)) : ?>
+				<?php chemlab_render_pdf_viewer($url, $title); ?>
+			<?php elseif ($url !== '') : ?>
+				<a class="chemlab-btn chemlab-btn--green" href="<?php echo esc_url($url); ?>" download><?php echo esc_html($title !== '' ? $title : __('Download', 'chemlab')); ?></a>
+			<?php endif; ?>
+		</div>
+		<?php
+	}
+}
+
+/**
+ * Embedded PhET simulations with their required credit.
+ *
+ * @param list<array{title?: string, url?: string}> $items
+ */
+function chemlab_render_lesson_simulators(array $items): void
+{
+	foreach ($items as $item) {
+		$title = (string) ($item['title'] ?? '');
+		?>
+		<div class="chemlab-lesson-item">
+			<?php if ($title !== '') : ?>
+				<h2 class="chemlab-lesson-item__title"><?php echo esc_html($title); ?></h2>
+			<?php endif; ?>
+			<div class="chemlab-sim">
+				<iframe src="<?php echo esc_url((string) ($item['url'] ?? '')); ?>" title="<?php echo esc_attr($title); ?>" loading="lazy" allowfullscreen></iframe>
+			</div>
+			<p class="chemlab-sim__credit">
+				<?php esc_html_e('Simulation:', 'chemlab'); ?>
+				<a href="https://phet.colorado.edu" rel="noopener noreferrer" target="_blank">PhET Interactive Simulations</a>, University of Colorado Boulder, CC-BY 4.0
+			</p>
+		</div>
+		<?php
+	}
 }
