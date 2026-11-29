@@ -59,13 +59,22 @@ add_action('wp_enqueue_scripts', static function (): void {
 });
 
 /**
- * The header is a static block part; this fills its "chemlab:account" spot with
+ * The header is a static block part; this fills its "chemlab:dashboard" menu spot (signed-in
+ * users only) and its "chemlab:account" spot with
  * Sign in for guests, or the user's name and Sign out.
  */
 add_filter('render_block_core/html', static function (string $html): string {
 	if (! str_contains($html, '<!-- chemlab:account -->')) {
 		return $html;
 	}
+
+	// The Dashboard menu item is only for signed-in users.
+	$dashboard = '';
+	if (is_user_logged_in()) {
+		$url       = class_exists(\ChemLab\Dashboard\Dashboard::class) ? \ChemLab\Dashboard\Dashboard::url() : home_url('/dashboard/');
+		$dashboard = sprintf('<li><a href="%s">%s</a></li>', esc_url($url), esc_html__('Dashboard', 'chemlab'));
+	}
+	$html = str_replace('<!-- chemlab:dashboard -->', $dashboard, $html);
 	if (is_user_logged_in()) {
 		$account = sprintf(
 			'<span class="chemlab-header__user">%s</span> <a class="chemlab-btn chemlab-btn--ghost" href="%s">%s</a>',
