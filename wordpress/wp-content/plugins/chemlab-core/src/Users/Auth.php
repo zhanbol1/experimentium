@@ -16,7 +16,7 @@ final class Auth
     private const QUERY_VAR = 'chemlab_auth';
     private const PAGES     = ['sign-in', 'sign-up'];
     // Bump when the rewrite rules change, so existing sites rebuild them once.
-    private const RULES_VERSION = 2;
+    private const RULES_VERSION = 3;
 
     // Sign-ups allowed per IP address per hour.
     private const SIGN_UP_LIMIT = 5;

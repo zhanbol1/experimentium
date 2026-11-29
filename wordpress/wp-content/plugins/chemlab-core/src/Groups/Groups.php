@@ -312,17 +312,23 @@ final class Groups
         $members = array_values(array_filter(self::members($groupId), static fn (array $m): bool => $m['status'] === 'approved'));
 
         $scores = [];
+        $latest = [];
         if ($quizIds && $members) {
             $userIds = array_column($members, 'user_id');
             $rows    = $wpdb->get_results($wpdb->prepare(
-                'SELECT user_id, quiz_id, score_percent FROM ' . self::table('quiz_attempts')
+                'SELECT user_id, quiz_id, score_percent, created_at FROM ' . self::table('quiz_attempts')
                 . ' WHERE quiz_id IN (' . implode(',', array_fill(0, count($quizIds), '%d')) . ')'
                 . ' AND user_id IN (' . implode(',', array_fill(0, count($userIds), '%d')) . ')',
                 ...$quizIds,
                 ...$userIds
             ), ARRAY_A);
+            $titles = array_column($items, 'title', 'quiz_id');
             foreach ($rows ?: [] as $row) {
-                $scores[(int) $row['user_id']][(int) $row['quiz_id']] = (int) $row['score_percent'];
+                $user = (int) $row['user_id'];
+                $scores[$user][(int) $row['quiz_id']] = (int) $row['score_percent'];
+                if (! isset($latest[$user]) || $row['created_at'] > $latest[$user]['date']) {
+                    $latest[$user] = ['title' => $titles[(int) $row['quiz_id']] ?? '', 'date' => (string) $row['created_at']];
+                }
             }
         }
 
@@ -337,7 +343,9 @@ final class Groups
                 'user_id' => $member['user_id'],
                 'name'    => $member['name'],
                 'scores'  => $byLesson,
+                'taken'   => count($taken),
                 'average' => $taken ? (int) round(array_sum($taken) / count($taken)) : null,
+                'latest'  => $latest[$member['user_id']] ?? null,
             ];
         }
 
