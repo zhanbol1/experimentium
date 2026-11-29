@@ -99,6 +99,8 @@ class PdfViewer {
     // At 100% the page fits the stage: its width, and in full screen also its height.
     const style = getComputedStyle(this.stage);
     const width = this.stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    // A viewer in a hidden lesson tab has no width yet; the ResizeObserver renders it once shown.
+    if (width <= 0) return;
     let fit = width / base.width;
     if (this.root.classList.contains('is-fullscreen')) {
       const height = this.stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);

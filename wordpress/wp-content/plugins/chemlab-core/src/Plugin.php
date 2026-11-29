@@ -4,15 +4,19 @@ declare(strict_types=1);
 
 namespace ChemLab;
 
+use ChemLab\Content\FeaturedLesson;
 use ChemLab\Content\ImportPage;
+use ChemLab\Content\Library;
 use ChemLab\Content\LessonEditor;
 use ChemLab\Content\LessonExport;
 use ChemLab\Content\PostTypes;
 use ChemLab\Content\Slugs;
+use ChemLab\Content\Views;
 use ChemLab\Dashboard\Dashboard;
 use ChemLab\Groups\Join;
 use ChemLab\Install\Schema;
 use ChemLab\Rest\GroupsController;
+use ChemLab\Rest\LessonsController;
 use ChemLab\Rest\QuizController;
 use ChemLab\Users\Auth;
 use ChemLab\Users\Capabilities;
@@ -31,6 +35,9 @@ final class Plugin
         Dashboard::register();
         QuizController::register();
         GroupsController::register();
+        LessonsController::register();
+        Views::register();
+        Library::register();
         add_action('init', static function (): void {
             load_plugin_textdomain('chemlab', false, dirname(plugin_basename(CHEMLAB_CORE_FILE)) . '/languages');
         });
@@ -40,6 +47,7 @@ final class Plugin
             ImportPage::register();
             LessonEditor::register();
             LessonExport::register();
+            FeaturedLesson::register();
         }
     }
 

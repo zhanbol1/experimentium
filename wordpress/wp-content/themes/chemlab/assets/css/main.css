@@ -394,6 +394,173 @@ img {
   gap: 0.75rem;
 }
 
+/* Hero board: element tiles with the "Experiment of the week" card (design p.1) */
+.chemlab-hero__board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: 0.75rem;
+}
+
+/* More room for the board when it holds the featured card (wide screens only; it stacks below 900px). */
+@media (min-width: 901px) {
+  .chemlab-hero__inner:has(.has-featured) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The tiles sit directly in the board's grid. */
+.chemlab-hero__tiles {
+  display: contents;
+}
+
+.chemlab-hero__board .chemlab-tile {
+  width: auto;
+}
+
+.chemlab-featured {
+  position: relative;
+  grid-column: 3 / span 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 0;
+  padding: 0.9rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--chemlab-white);
+  text-decoration: none;
+  background-color: var(--chemlab-navy-deep);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+  box-shadow: 0 18px 40px rgba(3, 10, 22, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.chemlab-featured__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+/* Darkens the picture so the text stays readable. */
+.chemlab-featured::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(7, 21, 38, 0.55) 0%, rgba(7, 21, 38, 0.1) 40%, rgba(7, 21, 38, 0.92) 100%);
+}
+
+.chemlab-featured:hover .chemlab-featured__img {
+  transform: scale(1.05);
+  opacity: 0.7;
+}
+
+.chemlab-featured:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 3px;
+}
+
+.chemlab-featured__bottom {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.chemlab-featured__grade {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.chemlab-featured__badge {
+  align-self: flex-start;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(245, 197, 24, 0.16);
+  color: var(--chemlab-yellow);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.chemlab-featured__text {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.chemlab-featured__title {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.chemlab-featured__play {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--chemlab-yellow);
+  color: var(--chemlab-navy);
+  transition: transform 0.2s ease;
+}
+
+.chemlab-featured:hover .chemlab-featured__play {
+  transform: scale(1.1);
+}
+
+.chemlab-featured__play svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-left: 2px;
+  fill: currentColor;
+}
+
+@media (max-width: 900px) {
+  .chemlab-hero__board {
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chemlab-featured {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .chemlab-hero__board .chemlab-tile__name {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chemlab-featured__img,
+  .chemlab-featured__play {
+    transition: none;
+  }
+
+  .chemlab-featured:hover .chemlab-featured__img,
+  .chemlab-featured:hover .chemlab-featured__play {
+    transform: none;
+  }
+}
+
 .chemlab-section {
   padding: 3rem 0 1rem;
 }
@@ -473,117 +640,667 @@ img {
   color: var(--chemlab-muted);
 }
 
-/* ——— Library ——— */
+/* ——— Library (design p.3) ——— */
 .chemlab-library {
-  padding: 2rem 0 3rem;
+  padding: 2.25rem 0 3rem;
 }
 
-.chemlab-library__layout {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 1.5rem;
-  align-items: start;
-}
-
-.chemlab-filters {
-  background: var(--chemlab-white);
-  border-radius: var(--chemlab-radius);
-  box-shadow: var(--chemlab-shadow);
-  padding: 1.1rem;
-  position: sticky;
-  top: 5rem;
-}
-
-.chemlab-filters h2 {
-  margin: 0 0 0.9rem;
-  font-size: 1.05rem;
-}
-
-.chemlab-filters__group {
-  margin-bottom: 1rem;
-}
-
-.chemlab-filters__group h3 {
-  margin: 0 0 0.45rem;
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--chemlab-muted);
-}
-
-.chemlab-filters label {
+.chemlab-library__head {
   display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0.3rem 0;
-  font-size: 0.95rem;
-  color: var(--chemlab-ink);
-}
-
-.chemlab-library__toolbar {
-  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
-  align-items: center;
-  margin-bottom: 1rem;
+  gap: 1.25rem 2rem;
+  margin-bottom: 1.75rem;
 }
 
-.chemlab-library__toolbar p {
+.chemlab-library__head h1 {
   margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1.1;
+  color: var(--chemlab-navy);
+}
+
+.chemlab-library__head p {
+  margin: 0.4rem 0 0;
   color: var(--chemlab-muted);
 }
 
 .chemlab-search {
+  position: relative;
   display: flex;
-  gap: 0.5rem;
-  width: min(100%, 360px);
+  gap: 0.6rem;
+  width: min(100%, 30rem);
+}
+
+.chemlab-search__icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  width: 1.15rem;
+  height: 1.15rem;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--chemlab-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
 }
 
 .chemlab-search input {
   flex: 1;
+  min-width: 0;
+  height: 3rem;
+  padding: 0 1rem 0 2.75rem;
   border: 1px solid #d5dde8;
-  border-radius: 999px;
-  padding: 0.65rem 1rem;
-  font: inherit;
+  border-radius: 12px;
   background: var(--chemlab-white);
+  color: var(--chemlab-ink);
+  font: inherit;
+}
+
+.chemlab-search input:focus-visible,
+.chemlab-sort select:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 1px;
+  border-color: var(--chemlab-navy);
+}
+
+.chemlab-search .chemlab-btn {
+  border-radius: 12px;
+  padding-inline: 1.4rem;
+}
+
+.chemlab-library__layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Filters sidebar */
+.chemlab-filters {
+  position: sticky;
+  top: 5.25rem;
+  border: 1px solid #e3e9f1;
+  border-radius: var(--chemlab-radius);
+  background: var(--chemlab-white);
+  box-shadow: 0 4px 14px rgba(11, 31, 58, 0.05);
+}
+
+/* On wide screens the filters are always open; the toggle is only for phones. */
+.chemlab-filters__toggle {
+  display: none;
+}
+
+.chemlab-filters__body {
+  padding: 1.35rem 1.25rem 1.25rem;
+}
+
+.chemlab-filters__group {
+  margin: 0 0 1.35rem;
+  padding: 0;
+  border: 0;
+}
+
+.chemlab-filters__group legend {
+  margin-bottom: 0.45rem;
+  padding: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chemlab-muted);
+}
+
+.chemlab-check {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.38rem 0.4rem;
+  margin-inline: -0.4rem;
+  border-radius: 8px;
+  color: var(--chemlab-ink);
+  cursor: pointer;
+}
+
+.chemlab-check:hover {
+  background: var(--chemlab-surface);
+}
+
+.chemlab-check input {
+  appearance: none;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  border: 2px solid #aab6c5;
+  border-radius: 5px;
+  background: var(--chemlab-white);
+  cursor: pointer;
+}
+
+.chemlab-check input:checked {
+  border-color: var(--chemlab-green);
+  background: var(--chemlab-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 0.85rem no-repeat;
+}
+
+.chemlab-check input:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 2px;
+}
+
+.chemlab-check input:checked + span {
+  font-weight: 600;
+}
+
+.chemlab-filters__actions {
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* With JS, filters apply right away, so the Apply button is only needed without it. */
+.is-enhanced .chemlab-filters__apply {
+  display: none;
+}
+
+.chemlab-filters__reset {
+  display: block;
+  padding: 0.7rem 1rem;
+  border: 1px solid #d5dde8;
+  border-radius: 12px;
+  color: var(--chemlab-navy);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.chemlab-filters__reset:hover {
+  background: var(--chemlab-surface);
+}
+
+.chemlab-filters__reset:focus-visible,
+.chemlab-chips__chip:focus-visible,
+.chemlab-filters__toggle:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 2px;
+}
+
+/* Results toolbar: count, active filter chips, sort */
+.chemlab-library__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.chemlab-library__found {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.chemlab-library__found p {
+  margin: 0;
+  color: var(--chemlab-muted);
+}
+
+.chemlab-library__found strong {
+  color: var(--chemlab-ink);
+}
+
+.chemlab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chemlab-chips__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.6rem 0.38rem 0.85rem;
+  border-radius: 999px;
+  background: var(--chemlab-navy);
+  color: var(--chemlab-white);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.chemlab-chips__chip:hover {
+  background: var(--chemlab-yellow);
+  color: var(--chemlab-navy);
+}
+
+.chemlab-chips__chip svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.chemlab-sort {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--chemlab-muted);
+  font-size: 0.92rem;
+}
+
+.chemlab-sort select {
+  height: 2.6rem;
+  padding: 0 2.2rem 0 0.9rem;
+  border: 1px solid #d5dde8;
+  border-radius: 10px;
+  background: var(--chemlab-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23142033' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 0.7rem center / 1rem no-repeat;
+  color: var(--chemlab-ink);
+  font: inherit;
+  font-weight: 600;
+  appearance: none;
+  cursor: pointer;
+}
+
+.chemlab-library__grid {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+/* No results */
+.chemlab-library__empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  padding: 3rem 1.5rem;
+  border: 2px dashed #d5dde8;
+  border-radius: var(--chemlab-radius);
+  background: var(--chemlab-white);
+  text-align: center;
+}
+
+.chemlab-library__empty svg {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.5rem;
+  fill: none;
+  stroke: var(--chemlab-muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chemlab-library__empty h2 {
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.3rem;
+  color: var(--chemlab-navy);
+}
+
+.chemlab-library__empty p {
+  margin: 0 0 0.9rem;
+  color: var(--chemlab-muted);
+}
+
+/* Pagination */
+.chemlab-library__pages {
+  margin-top: 2rem;
+}
+
+.chemlab-library__pages .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.chemlab-library__pages .page-numbers {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.8rem;
+  border-radius: 10px;
+  background: var(--chemlab-white);
+  color: var(--chemlab-navy);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.06);
+}
+
+.chemlab-library__pages .page-numbers.current {
+  background: var(--chemlab-navy);
+  color: var(--chemlab-white);
+}
+
+.chemlab-library__pages a.page-numbers:hover {
+  background: var(--chemlab-yellow);
+}
+
+@media (max-width: 900px) {
+  .chemlab-library {
+    padding-top: 1.5rem;
+  }
+
+  .chemlab-search {
+    width: 100%;
+  }
+
+  .chemlab-filters {
+    position: static;
+  }
+
+  .chemlab-filters__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.2rem;
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    font-weight: 700;
+    color: var(--chemlab-navy);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .chemlab-filters__toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .chemlab-filters__toggle::after {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-left: auto;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+  }
+
+  .chemlab-filters[open] .chemlab-filters__toggle::after {
+    transform: rotate(-135deg);
+  }
+
+  .chemlab-filters__badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background: var(--chemlab-green);
+    color: var(--chemlab-white);
+    font-size: 0.78rem;
+  }
+
+  .chemlab-filters__body {
+    padding-top: 0.25rem;
+    border-top: 1px solid #e3e9f1;
+  }
+
+  .chemlab-filters__group {
+    margin-top: 1rem;
+  }
 }
 
 /* ——— Lesson page ——— */
 .chemlab-lesson {
-  padding: 1.5rem 0 3rem;
+  padding: 1.75rem 0 3rem;
 }
 
-.chemlab-lesson__top {
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.chemlab-lesson__meta {
+/* Breadcrumb: Home / Experiments / Grade N / lesson */
+.chemlab-breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--chemlab-muted);
 }
 
-.chemlab-chip {
-  background: #e8eef7;
+.chemlab-breadcrumb li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.chemlab-breadcrumb li + li::before {
+  content: "/";
+  margin: 0 0.6rem;
+  color: #a6b2c1;
+}
+
+.chemlab-breadcrumb a {
   color: var(--chemlab-navy);
-  border-radius: 999px;
-  padding: 0.28rem 0.7rem;
-  font-size: 0.82rem;
-  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.chemlab-breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chemlab-breadcrumb a:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 2px;
+}
+
+.chemlab-breadcrumb [aria-current] {
+  max-width: 28ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Title + previous / next lesson */
+.chemlab-lesson__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 1.1rem 0 1.75rem;
 }
 
 .chemlab-lesson h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+  line-height: 1.15;
+  color: var(--chemlab-navy);
+}
+
+.chemlab-pager {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.6rem;
+}
+
+.chemlab-pager__btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  background: var(--chemlab-navy);
+  color: var(--chemlab-white);
+  box-shadow: 0 6px 16px rgba(11, 31, 58, 0.22);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.chemlab-pager__btn:hover {
+  background: var(--chemlab-yellow);
+  color: var(--chemlab-navy);
+  transform: translateY(-2px);
+}
+
+.chemlab-pager__btn:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 3px;
+}
+
+.chemlab-pager__btn.is-disabled {
+  background: #e3e9f1;
+  color: #a6b2c1;
+  box-shadow: none;
+}
+
+.chemlab-pager__btn svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Big material tabs */
+.chemlab-lesson-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.chemlab-lesson-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.6rem;
+  padding: 0.85rem 1.6rem;
+  border: 1px solid #e3e9f1;
+  border-radius: var(--chemlab-radius);
+  background: var(--chemlab-white);
+  color: var(--chemlab-navy);
+  box-shadow: 0 4px 14px rgba(11, 31, 58, 0.07);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.chemlab-lesson-tab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(11, 31, 58, 0.12);
+}
+
+.chemlab-lesson-tab:focus-visible {
+  outline: 3px solid var(--chemlab-navy);
+  outline-offset: 3px;
+}
+
+.chemlab-lesson-tab.is-active {
+  border-color: transparent;
+  background: linear-gradient(135deg, #e9b512 0%, #f5c518 45%, #fbe08a 100%);
+  box-shadow: 0 10px 24px rgba(233, 181, 18, 0.35);
+}
+
+.chemlab-lesson-tab__icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chemlab-lesson-tab__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--chemlab-navy);
+  color: var(--chemlab-white);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+}
+
+.chemlab-lesson-panel:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+.chemlab-lesson-panel--quiz {
+  max-width: 52rem;
+}
+
+.chemlab-lesson-item + .chemlab-lesson-item {
+  margin-top: 2.25rem;
+}
+
+.chemlab-lesson-item__title {
+  margin: 0 0 0.75rem;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.2rem;
+  color: var(--chemlab-navy);
+}
+
+/* "Take the quiz" call to action under the video */
+.chemlab-lesson-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.4rem;
+  border-left: 5px solid var(--chemlab-yellow);
+  border-radius: var(--chemlab-radius);
+  background: var(--chemlab-white);
+  box-shadow: var(--chemlab-shadow);
+}
+
+.chemlab-lesson-next p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.chemlab-btn:focus-visible {
+  outline: 3px solid var(--chemlab-navy);
+  outline-offset: 3px;
+}
+
+/* Video */
+.chemlab-video {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
 }
 
 .chemlab-video__frame {
+  flex: 1 0 100%;
   background: var(--chemlab-navy-deep);
-  border-radius: 1rem;
+  border-radius: var(--chemlab-radius);
+  box-shadow: var(--chemlab-shadow);
   overflow: hidden;
   aspect-ratio: 16 / 9;
   position: relative;
@@ -620,13 +1337,14 @@ img {
 .chemlab-video__langs {
   display: inline-flex;
   gap: 0.35rem;
-  margin-top: 0.75rem;
+  margin-top: 0.85rem;
 }
 
 .chemlab-video__langs button {
   border: 0;
   border-radius: 999px;
-  padding: 0.35rem 0.75rem;
+  padding: 0.35rem 0.85rem;
+  font: inherit;
   font-weight: 700;
   cursor: pointer;
   background: #d9e3f0;
@@ -638,70 +1356,82 @@ img {
   color: var(--chemlab-white);
 }
 
+.chemlab-video__langs button:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 2px;
+}
+
 .chemlab-video__credit {
-  margin: 0.6rem 0 0;
+  margin: 0.85rem 0 0;
   color: var(--chemlab-muted);
   font-size: 0.92rem;
 }
 
-.chemlab-tabs {
-  display: flex;
-  gap: 0.4rem;
-  margin: 0 0 1rem;
-  border-bottom: 1px solid #d7e0ec;
-}
-
-.chemlab-tabs button {
-  border: 0;
-  background: transparent;
-  padding: 0.8rem 1rem;
-  font: inherit;
-  font-weight: 700;
-  color: var(--chemlab-muted);
-  cursor: pointer;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -1px;
-}
-
-.chemlab-tabs button.is-active {
-  color: var(--chemlab-navy);
-  border-bottom-color: var(--chemlab-yellow);
-}
-
-.chemlab-panel {
-  background: var(--chemlab-white);
+/* PhET simulators */
+.chemlab-sim {
   border-radius: var(--chemlab-radius);
-  box-shadow: var(--chemlab-shadow);
-  padding: 1.25rem 1.35rem;
-}
-
-.chemlab-about__block {
-  margin-bottom: 1.4rem;
-}
-
-.chemlab-about__block h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.15rem;
-}
-
-.chemlab-about__block p,
-.chemlab-about__block li {
-  color: var(--chemlab-ink);
-}
-
-.chemlab-materials__sim {
-  margin-top: 0.5rem;
-  border-radius: 12px;
   overflow: hidden;
   aspect-ratio: 16 / 10;
   background: var(--chemlab-navy-deep);
+  box-shadow: var(--chemlab-shadow);
 }
 
-.chemlab-materials__sim iframe {
+.chemlab-sim iframe {
   width: 100%;
   height: 100%;
   border: 0;
   display: block;
+}
+
+.chemlab-sim__credit {
+  margin: 0.6rem 0 0;
+  color: var(--chemlab-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 700px) {
+  .chemlab-lesson {
+    padding-top: 1.25rem;
+  }
+
+  .chemlab-lesson__head {
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .chemlab-pager__btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .chemlab-lesson-tabs__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+
+  .chemlab-lesson-tab {
+    justify-content: center;
+    min-height: 3.1rem;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.82rem;
+  }
+
+  .chemlab-lesson-next {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chemlab-lesson-tab,
+  .chemlab-pager__btn {
+    transition: none;
+  }
+
+  .chemlab-lesson-tab:hover,
+  .chemlab-pager__btn:hover {
+    transform: none;
+  }
 }
 
 /* PDF slide viewer (assets/js/pdf-viewer.js) */
@@ -849,12 +1579,6 @@ img {
   }
 }
 
-.chemlab-materials__credit {
-  display: block;
-  margin-top: 0.35rem;
-  opacity: 0.8;
-}
-
 .chemlab-quiz-placeholder,
 .chemlab-quiz__empty {
   text-align: center;
@@ -874,7 +1598,9 @@ img {
   display: grid;
   gap: 1rem;
   margin: 0 0 1.25rem;
-  padding-left: 1.5rem;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: chemlab-question;
 }
 
 .chemlab-quiz__question {
@@ -892,8 +1618,28 @@ img {
 }
 
 .chemlab-quiz__question legend {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
   margin-bottom: 0.6rem;
   font-weight: 600;
+}
+
+/* Question number badge, inside the card (the list markers sat outside it). */
+.chemlab-quiz__question legend::before {
+  counter-increment: chemlab-question;
+  content: counter(chemlab-question);
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--chemlab-navy);
+  color: var(--chemlab-white);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.85rem;
+  line-height: 1;
 }
 
 .chemlab-quiz__option {
@@ -903,6 +1649,11 @@ img {
   padding: 0.45rem 0.6rem;
   border-radius: 10px;
   cursor: pointer;
+}
+
+/* Options line up with the question text, past the number badge. */
+.chemlab-quiz__question fieldset > .chemlab-quiz__option {
+  margin-left: 1.8rem;
 }
 
 .chemlab-quiz__option:hover {
@@ -1002,22 +1753,9 @@ img {
   background: #fff6df;
 }
 
-.chemlab-side-card {
-  background: var(--chemlab-white);
-  border-radius: var(--chemlab-radius);
-  box-shadow: var(--chemlab-shadow);
-  padding: 1.1rem;
-}
-
-.chemlab-side-card h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.05rem;
-}
-
 /* ——— Responsive ——— */
 @media (max-width: 900px) {
   .chemlab-hero__inner,
-  .chemlab-lesson__top,
   .chemlab-library__layout,
   .chemlab-footer__grid,
   .chemlab-steps {
@@ -1347,6 +2085,54 @@ img {
 @media (max-width: 480px) {
   .chemlab-join-page__card {
     padding: 1.2rem;
+  }
+}
+
+/* ——— About page ——— */
+.chemlab-about-hero {
+  background:
+    radial-gradient(circle at 80% 10%, rgba(245, 197, 24, 0.16), transparent 30%),
+    linear-gradient(160deg, var(--chemlab-navy) 0%, #123258 100%);
+  color: var(--chemlab-white);
+  padding: 3.5rem 0 3rem;
+}
+
+.chemlab-about-hero__eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--chemlab-yellow);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.chemlab-about-hero h1 {
+  margin: 0 0 0.85rem;
+  color: var(--chemlab-white);
+  max-width: 18ch;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+}
+
+.chemlab-about-hero p {
+  margin: 0;
+  max-width: 40rem;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1.08rem;
+}
+
+.chemlab-about-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.chemlab-about-grid h2 {
+  font-size: 1.15rem;
+}
+
+@media (max-width: 900px) {
+  .chemlab-about-grid {
+    grid-template-columns: 1fr;
   }
 }
 

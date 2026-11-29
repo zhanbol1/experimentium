@@ -10,7 +10,7 @@ if (! defined('ABSPATH')) {
 	exit;
 }
 
-define('CHEMLAB_THEME_VERSION', '0.1.0');
+define('CHEMLAB_THEME_VERSION', '0.3.2');
 
 add_action('after_setup_theme', static function (): void {
 	add_theme_support('wp-block-styles');
@@ -22,6 +22,24 @@ add_action('after_setup_theme', static function (): void {
 		'primary' => __('Primary', 'chemlab'),
 	]);
 });
+
+/**
+ * Ensure the About Us page exists at /about/.
+ */
+add_action('init', static function (): void {
+	$existing = get_page_by_path('about');
+	if ($existing instanceof WP_Post) {
+		return;
+	}
+
+	wp_insert_post([
+		'post_type'    => 'page',
+		'post_name'    => 'about',
+		'post_title'   => __('About us', 'chemlab'),
+		'post_status'  => 'publish',
+		'post_content' => '',
+	]);
+}, 20);
 
 add_action('wp_enqueue_scripts', static function (): void {
 	wp_enqueue_style(
@@ -37,6 +55,16 @@ add_action('wp_enqueue_scripts', static function (): void {
 		['chemlab-fonts'],
 		CHEMLAB_THEME_VERSION
 	);
+
+	if (is_post_type_archive('lesson')) {
+		wp_enqueue_script(
+			'chemlab-library',
+			get_template_directory_uri() . '/assets/js/library.js',
+			[],
+			CHEMLAB_THEME_VERSION,
+			true
+		);
+	}
 
 	if (is_singular('lesson')) {
 		wp_enqueue_script(
@@ -123,28 +151,27 @@ function chemlab_lesson_preview(?int $post_id = null): string
 }
 
 /**
+ * What a lesson offers ("Video · Quiz · Simulator"), from its `material` terms. chemlab-core sets
+ * those terms from the lesson's real content on save, so the labels match the library's
+ * Materials filter.
+ *
  * @return list<string>
  */
 function chemlab_lesson_materials_labels(?int $post_id = null): array
 {
-	$post_id   = $post_id ?: get_the_ID();
-	$materials = get_post_meta($post_id, 'materials', true);
-	$labels    = ['Video', 'Quiz'];
+	$post_id = $post_id ?: get_the_ID();
+	$names   = [
+		'video'        => __('Video', 'chemlab'),
+		'quiz'         => __('Quiz', 'chemlab'),
+		'simulator'    => __('Simulator', 'chemlab'),
+		'presentation' => __('Presentation', 'chemlab'),
+		'document'     => __('Document', 'chemlab'),
+	];
+	$terms = get_the_terms($post_id, 'material');
+	$have  = is_array($terms) ? wp_list_pluck($terms, 'slug') : [];
 
-	if (is_array($materials)) {
-		foreach ($materials as $item) {
-			$type = is_array($item) ? ($item['type'] ?? '') : '';
-			if ($type === 'simulator') {
-				$labels[] = 'Simulator';
-			} elseif ($type === 'presentation') {
-				$labels[] = 'Presentation';
-			} elseif ($type === 'document') {
-				$labels[] = 'Document';
-			}
-		}
-	}
-
-	return array_values(array_unique($labels));
+	// Fixed order (Video first), only the known materials.
+	return array_values(array_intersect_key($names, array_flip($have)));
 }
 
 function chemlab_term_name(string $taxonomy, ?int $post_id = null): string
