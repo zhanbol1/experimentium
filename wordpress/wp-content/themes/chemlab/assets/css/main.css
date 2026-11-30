@@ -135,6 +135,45 @@ img {
   white-space: nowrap;
 }
 
+/* Role badge next to the user's name: Student, Teacher or Admin. */
+.chemlab-role {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.chemlab-role--student {
+  background: #d9f2e6;
+  color: #135c3b;
+}
+
+.chemlab-role--teacher {
+  background: var(--chemlab-yellow);
+  color: var(--chemlab-navy);
+}
+
+.chemlab-role--admin {
+  background: #fbd9d9;
+  color: #8c1d18;
+}
+
+/* "Signed in as …" line, only inside the phone menu. */
+.chemlab-header__who {
+  display: none;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+}
+
+.chemlab-header__who strong {
+  color: var(--chemlab-white);
+}
+
 /* Phone menu button (three bars), shown only on narrow screens with JS. */
 .chemlab-header__toggle {
   display: none;
@@ -234,8 +273,14 @@ img {
 }
 
 @media (max-width: 560px) {
-  .chemlab-header__user {
-    display: none; /* The name is on the dashboard; the bar keeps only Sign in / Sign out. */
+  /* The bar keeps only Sign in / Sign out; name and role move into the phone menu. */
+  .chemlab-header__user,
+  .chemlab-header__actions .chemlab-role {
+    display: none;
+  }
+
+  .chemlab-header__who {
+    display: block;
   }
 
   .chemlab-header__actions .chemlab-btn {
@@ -278,8 +323,10 @@ img {
   overflow: hidden;
 }
 
+.chemlab-lang a,
 .chemlab-lang button {
   border: 0;
+  text-decoration: none;
   background: transparent;
   color: rgba(255, 255, 255, 0.75);
   padding: 0.35rem 0.65rem;
@@ -289,6 +336,11 @@ img {
   cursor: pointer;
 }
 
+.chemlab-lang a:hover {
+  color: var(--chemlab-white);
+}
+
+.chemlab-lang a.is-active,
 .chemlab-lang button.is-active {
   background: rgba(245, 197, 24, 0.2);
   color: var(--chemlab-yellow);
