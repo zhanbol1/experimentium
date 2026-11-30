@@ -1,0 +1,82 @@
+{
+  "slug": "benzene-and-arenes-toluene-oxidation",
+  "grade": 11,
+  "topic": "Benzene and arenes",
+  "video": {
+    "ru": "z6rEywpLmjo",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Benzene and arenes: presentation",
+      "file": "files/benzene-and-arenes-toluene-oxidation/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Benzene and toluene with KMnO4",
+      "file": "files/benzene-and-arenes-toluene-oxidation/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Molecule Polarity",
+      "url": "https://phet.colorado.edu/en/simulations/molecule-polarity"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "What is the molecular formula of benzene?",
+      "options": [
+        "C₆H₁₂",
+        "C₆H₆",
+        "C₆H₁₄",
+        "C₆H₁₀"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "What is the hybridization of carbon atoms in benzene?",
+      "options": [
+        "sp",
+        "sp3",
+        "sp2",
+        "sp3d"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "Which reaction type is most typical for benzene?",
+      "options": [
+        "Substitution",
+        "Addition",
+        "Polymerization",
+        "Decomposition"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "What forms when benzene reacts with nitric acid in the presence of concentrated sulfuric acid?",
+      "options": [
+        "Nitrogen dioxide",
+        "Aniline",
+        "Phenol",
+        "Nitrobenzene"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "Which substance is oxidized by hot KMnO₄ solution?",
+      "options": [
+        "Benzene",
+        "Toluene",
+        "Cyclohexane",
+        "Hexane"
+      ],
+      "correct": 1
+    }
+  ]
+}

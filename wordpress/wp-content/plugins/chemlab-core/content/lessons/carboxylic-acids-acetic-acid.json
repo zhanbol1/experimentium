@@ -1,0 +1,82 @@
+{
+  "slug": "carboxylic-acids-acetic-acid",
+  "grade": 12,
+  "topic": "Carboxylic acids",
+  "video": {
+    "ru": "KVw74WVh-lw",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Carboxylic acids: presentation",
+      "file": "files/carboxylic-acids-acetic-acid/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Chemical properties of acetic acid",
+      "file": "files/carboxylic-acids-acetic-acid/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "pH Scale",
+      "url": "https://phet.colorado.edu/en/simulations/ph-scale"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "Which functional group do carboxylic acids contain?",
+      "options": [
+        "–CHO",
+        "–OH",
+        "–NH₂",
+        "–COOH"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "Which gas is released when acetic acid reacts with sodium carbonate?",
+      "options": [
+        "Carbon dioxide",
+        "Hydrogen",
+        "Oxygen",
+        "Methane"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "What are the salts of acetic acid called?",
+      "options": [
+        "Formates",
+        "Carbonates",
+        "Acetates",
+        "Oxalates"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "Which carboxylic acid gives the silver mirror reaction?",
+      "options": [
+        "Acetic acid",
+        "Formic acid",
+        "Stearic acid",
+        "Benzoic acid"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "What forms when a carboxylic acid reacts with an alcohol?",
+      "options": [
+        "An ester and water",
+        "An aldehyde and water",
+        "A salt and hydrogen",
+        "An ether and hydrogen"
+      ],
+      "correct": 0
+    }
+  ]
+}
