@@ -1,0 +1,82 @@
+{
+  "slug": "carbohydrates-glucose-and-starch",
+  "grade": 12,
+  "topic": "Carbohydrates",
+  "video": {
+    "ru": "zM-rSWX_7dw",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Carbohydrates: presentation",
+      "file": "files/carbohydrates-glucose-and-starch/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Tests for glucose and starch",
+      "file": "files/carbohydrates-glucose-and-starch/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Molarity: making solutions",
+      "url": "https://phet.colorado.edu/en/simulations/molarity"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "What is the molecular formula of glucose?",
+      "options": [
+        "C₁₂H₂₂O₁₁",
+        "C₆H₁₂O₆",
+        "C₆H₁₀O₅",
+        "C₅H₁₀O₅"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "Which reagent turns starch dark blue?",
+      "options": [
+        "Iodine solution",
+        "FeCl₃ solution",
+        "Bromine water",
+        "Phenolphthalein"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "Which substances form when sucrose is hydrolysed?",
+      "options": [
+        "Only glucose",
+        "Starch and water",
+        "Glucose and fructose",
+        "Ethanol and CO₂"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "What is formed when glucose is heated with Cu(OH)₂?",
+      "options": [
+        "A bright blue solution only",
+        "A white precipitate",
+        "A silver mirror",
+        "A red precipitate of Cu₂O"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "Which carbohydrate does NOT give the silver mirror reaction?",
+      "options": [
+        "Sucrose",
+        "Glucose",
+        "Maltose",
+        "Lactose"
+      ],
+      "correct": 0
+    }
+  ]
+}

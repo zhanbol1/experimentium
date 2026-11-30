@@ -1,0 +1,82 @@
+{
+  "slug": "alkenes-bromine-water-test",
+  "grade": 11,
+  "topic": "Alkenes",
+  "video": {
+    "ru": "vvV88sVkg1M",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Alkenes: presentation",
+      "file": "files/alkenes-bromine-water-test/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Ethene decolourises bromine water and KMnO4",
+      "file": "files/alkenes-bromine-water-test/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Build a Molecule",
+      "url": "https://phet.colorado.edu/en/simulations/build-a-molecule"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "What is the general formula of alkenes?",
+      "options": [
+        "CnH2n+2",
+        "CnH2n-2",
+        "CnH2n",
+        "CnH2n-6"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "What is the hybridization of the carbon atoms in a C=C double bond?",
+      "options": [
+        "sp2",
+        "sp",
+        "sp3",
+        "sp3d2"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "Which product forms when ethene reacts with bromine?",
+      "options": [
+        "Bromoethane",
+        "1,2-dibromoethane",
+        "1,1-dibromoethane",
+        "Bromomethane"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "Which reaction type is most typical for alkenes?",
+      "options": [
+        "Substitution",
+        "Decomposition",
+        "Exchange",
+        "Addition"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "What is the main product of HBr addition to propene?",
+      "options": [
+        "1-bromopropane",
+        "2-bromopropane",
+        "1,2-dibromopropane",
+        "Bromoethane"
+      ],
+      "correct": 1
+    }
+  ]
+}
