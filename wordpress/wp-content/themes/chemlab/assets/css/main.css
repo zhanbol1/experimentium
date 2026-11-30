@@ -2510,6 +2510,117 @@ img {
   box-shadow: var(--chemlab-shadow);
 }
 
+/* Student dashboard (chemlab-core Dashboard/StudentView, design p.7) */
+.chemlab-dash--student {
+  grid-template-columns: minmax(0, 1fr) 20rem;
+}
+
+.chemlab-dash__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chemlab-dash__stats li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--chemlab-radius);
+  background: var(--chemlab-white);
+  box-shadow: var(--chemlab-shadow);
+}
+
+.chemlab-dash__stats strong {
+  color: var(--chemlab-navy);
+  font-size: 1.8rem;
+  line-height: 1.1;
+}
+
+.chemlab-dash__stats span {
+  color: var(--chemlab-muted);
+  font-size: 0.88rem;
+}
+
+a.chemlab-dash__btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.chemlab-dash__table a {
+  color: inherit;
+}
+
+.chemlab-dash__table a:focus-visible,
+.chemlab-dash__mygroups a:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 2px;
+}
+
+.chemlab-dash__mygroups {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chemlab-dash__mygroups > li + li {
+  padding-top: 1rem;
+  border-top: 1px solid #edf1f5;
+}
+
+.chemlab-dash__mygroup-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.chemlab-dash__pill {
+  flex: none;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chemlab-dash__pill.is-approved {
+  background: #e3f5ec;
+  color: var(--chemlab-green-dark);
+}
+
+.chemlab-dash__pill.is-pending {
+  background: #fff4d6;
+  color: #7a5200;
+}
+
+.chemlab-dash__pill.is-declined {
+  background: #fdecea;
+  color: #8c1d18;
+}
+
+.chemlab-dash__list--compact {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.chemlab-dash__list--compact li {
+  justify-content: space-between;
+  padding: 0.45rem 0;
+}
+
+.chemlab-dash__list--compact a {
+  color: inherit;
+}
+
+.chemlab-dash__done {
+  font-weight: 700;
+  color: var(--chemlab-green-dark);
+}
+
 @media (max-width: 860px) {
   .chemlab-dash {
     grid-template-columns: minmax(0, 1fr);
@@ -2531,5 +2642,17 @@ img {
 
   .chemlab-dash__add {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chemlab-dash__stats {
+    gap: 0.5rem;
+  }
+
+  .chemlab-dash__stats li {
+    padding: 0.75rem;
+  }
+
+  .chemlab-dash__stats strong {
+    font-size: 1.4rem;
   }
 }
