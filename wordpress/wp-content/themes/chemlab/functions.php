@@ -10,7 +10,7 @@ if (! defined('ABSPATH')) {
 	exit;
 }
 
-define('CHEMLAB_THEME_VERSION', '0.3.2');
+define('CHEMLAB_THEME_VERSION', '0.3.3');
 
 add_action('after_setup_theme', static function (): void {
 	add_theme_support('wp-block-styles');
@@ -54,6 +54,14 @@ add_action('wp_enqueue_scripts', static function (): void {
 		get_template_directory_uri() . '/assets/css/main.css',
 		['chemlab-fonts'],
 		CHEMLAB_THEME_VERSION
+	);
+
+	wp_enqueue_script(
+		'chemlab-header',
+		get_template_directory_uri() . '/assets/js/header.js',
+		[],
+		CHEMLAB_THEME_VERSION,
+		true
 	);
 
 	if (is_post_type_archive('lesson')) {

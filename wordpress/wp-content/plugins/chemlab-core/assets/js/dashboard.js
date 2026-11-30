@@ -1,5 +1,15 @@
-// Teacher dashboard: the buttons call the groups REST API, then the page reloads to show the result.
+// Teacher and student dashboards: the buttons call the groups REST API, then the page reloads
+// to show the result.
 const root = document.querySelector('[data-chemlab-dashboard]');
+
+// The invite code from a pasted link (…/join/7KQ2-XM/ or ?chemlab_join=7KQ2-XM) or a bare code.
+const inviteCode = (text) => {
+  const value = text.trim();
+  const match = value.match(/\/join\/([A-Za-z0-9-]{4,10})\/?(?:[?#].*)?$/)
+    || value.match(/[?&]chemlab_join=([A-Za-z0-9-]{4,10})/)
+    || value.match(/^([A-Za-z0-9-]{4,10})$/);
+  return match ? match[1].toUpperCase() : '';
+};
 
 if (root) {
   const t = JSON.parse(root.dataset.i18n);
@@ -81,6 +91,15 @@ if (root) {
         say(error.message);
         button.disabled = false;
       }
+    }
+    if (form.dataset.form === 'join-group') {
+      const code = inviteCode(form.elements.link.value);
+      if (!code) {
+        say(t.badLink);
+        form.elements.link.focus();
+        return;
+      }
+      run(button, () => api('POST', `/join/${encodeURIComponent(code)}`));
     }
     if (form.dataset.form === 'add-lesson') {
       run(button, () => api('POST', `/groups/${form.dataset.group}/items`, { lesson_id: Number(form.elements.lesson_id.value) }));

@@ -1,0 +1,82 @@
+{
+  "slug": "acids-and-bases-neutralization",
+  "grade": 10,
+  "topic": "Acids and bases",
+  "video": {
+    "ru": "lK6Jo9u7FyE",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Acids and bases: presentation",
+      "file": "files/acids-and-bases-neutralization/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Neutralization of sodium hydroxide with hydrochloric acid",
+      "file": "files/acids-and-bases-neutralization/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "pH Scale: Basics",
+      "url": "https://phet.colorado.edu/en/simulations/ph-scale-basics"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "What colour is phenolphthalein in a sodium hydroxide solution?",
+      "options": [
+        "Colourless",
+        "Crimson",
+        "Yellow",
+        "Blue"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "What are the products of the reaction HCl + NaOH?",
+      "options": [
+        "NaCl and H2O",
+        "NaCl and H2",
+        "NaH and HClO",
+        "Na2O and HCl"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "What is the pH of a neutral solution at 25 C?",
+      "options": [
+        "0",
+        "1",
+        "7",
+        "14"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "Which substance is an alkali (a soluble base)?",
+      "options": [
+        "Cu(OH)2",
+        "Fe(OH)3",
+        "Al(OH)3",
+        "KOH"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "What colour is methyl orange in an acidic solution?",
+      "options": [
+        "Yellow",
+        "Red",
+        "Violet",
+        "Colourless"
+      ],
+      "correct": 1
+    }
+  ]
+}

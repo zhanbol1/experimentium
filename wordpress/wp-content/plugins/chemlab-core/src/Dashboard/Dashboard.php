@@ -9,7 +9,7 @@ use ChemLab\Users\Auth;
 
 /**
  * /dashboard/ and /dashboard/groups/{id}/ (PLAN.md section 5). Teachers manage their groups
- * here (design p.8). The theme's dashboard.php lays out the page and calls Dashboard::render().
+ * here (design p.8); students see their results and groups (design p.7). The theme's dashboard.php lays out the page and calls Dashboard::render().
  */
 final class Dashboard
 {
@@ -68,6 +68,10 @@ final class Dashboard
         }
 
         $isTeacher = current_user_can('chemlab_manage_groups');
+        if (! $isTeacher && current_user_can('manage_options')) {
+            wp_safe_redirect(AdminPanel::url()); // Administrators get the admin panel (design p.9).
+            exit;
+        }
         if (! $isTeacher && current_user_can('edit_posts')) {
             wp_safe_redirect(admin_url()); // Admins and editors work in wp-admin.
             exit;
@@ -108,13 +112,6 @@ final class Dashboard
             return;
         }
 
-        // Students: their own dashboard (results, groups) is issue #15.
-        ?>
-        <div class="chemlab-dash-empty">
-            <h1><?php /* translators: %s: first name */ echo esc_html(sprintf(__('Hello, %s', 'chemlab'), wp_get_current_user()->first_name ?: wp_get_current_user()->display_name)); ?></h1>
-            <p><?php esc_html_e('Your results and groups will appear here soon. Meanwhile, keep watching experiments and taking quizzes: your first attempts are saved.', 'chemlab'); ?></p>
-            <a class="chemlab-btn chemlab-btn--green" href="<?php echo esc_url((string) get_post_type_archive_link('lesson')); ?>"><?php esc_html_e('Watch experiments', 'chemlab'); ?></a>
-        </div>
-        <?php
+        StudentView::render();
     }
 }

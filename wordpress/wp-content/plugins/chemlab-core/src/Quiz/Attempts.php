@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ChemLab\Quiz;
 
+use ChemLab\Groups\Groups;
+
 /**
  * Saved quiz results (table chemlab_quiz_attempts). Only a user's first attempt at a quiz
  * is stored; later attempts are graded and shown but never change the saved score.
@@ -35,6 +37,55 @@ final class Attempts
             'total'         => (int) $row['total'],
             'created_at'    => (string) $row['created_at'],
         ] : null;
+    }
+
+    /**
+     * A user's saved results, newest first, for the student dashboard and GET /me/results.
+     * "groups" names the user's approved groups that include the lesson; an empty list means
+     * the quiz was taken from the shared library. Lessons that were deleted or unpublished
+     * are left out.
+     *
+     * @return array<int, array{quiz_id: int, lesson_id: int, title: string, url: string, groups: string[], score_percent: int, correct: int, total: int, created_at: string}>
+     */
+    public static function forUser(int $userId): array
+    {
+        global $wpdb;
+        $rows = $wpdb->get_results($wpdb->prepare(
+            'SELECT quiz_id, score_percent, correct, total, created_at FROM ' . self::table() . ' WHERE user_id = %d ORDER BY created_at DESC, id DESC',
+            $userId
+        ), ARRAY_A);
+        if (! $rows) {
+            return [];
+        }
+
+        $groupsByLesson = [];
+        foreach (Groups::forStudent($userId) as $group) {
+            foreach ($group['lessons'] as $lesson) {
+                $groupsByLesson[$lesson['lesson_id']][] = $group['name'];
+            }
+        }
+
+        $results = [];
+        foreach ($rows as $row) {
+            $quizId   = (int) $row['quiz_id'];
+            $lessonId = (int) get_post_meta($quizId, 'lesson_id', true);
+            if (! $lessonId || get_post_status($lessonId) !== 'publish') {
+                continue;
+            }
+            $results[] = [
+                'quiz_id'       => $quizId,
+                'lesson_id'     => $lessonId,
+                'title'         => get_the_title($lessonId),
+                'url'           => (string) get_permalink($lessonId),
+                'groups'        => $groupsByLesson[$lessonId] ?? [],
+                'score_percent' => (int) $row['score_percent'],
+                'correct'       => (int) $row['correct'],
+                'total'         => (int) $row['total'],
+                'created_at'    => (string) $row['created_at'],
+            ];
+        }
+
+        return $results;
     }
 
     /**

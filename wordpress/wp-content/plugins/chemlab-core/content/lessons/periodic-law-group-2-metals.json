@@ -1,0 +1,82 @@
+{
+  "slug": "periodic-law-group-2-metals",
+  "grade": 10,
+  "topic": "Periodic law",
+  "video": {
+    "ru": "82eXhEU5424",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Periodic law: presentation",
+      "file": "files/periodic-law-group-2-metals/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Magnesium and calcium react with water",
+      "file": "files/periodic-law-group-2-metals/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Isotopes and Atomic Mass",
+      "url": "https://phet.colorado.edu/en/simulations/isotopes-and-atomic-mass"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "According to the modern periodic law, properties of elements depend periodically on …",
+      "options": [
+        "atomic mass",
+        "the charge of the nucleus",
+        "the number of neutrons",
+        "density"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "How do metallic properties change down group 2 from Mg to Ba?",
+      "options": [
+        "They decrease",
+        "They do not change",
+        "They increase",
+        "They first increase, then decrease"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "For main-group elements, the number of valence electrons is equal to …",
+      "options": [
+        "the group number",
+        "the period number",
+        "the atomic number",
+        "the number of neutrons"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "How does the atomic radius change across period 3 from Na to Cl?",
+      "options": [
+        "It increases",
+        "It decreases",
+        "It does not change",
+        "It first decreases, then increases"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "Which products form when calcium reacts with water?",
+      "options": [
+        "CaO and H2",
+        "CaH2 and O2",
+        "Ca(OH)2 and O2",
+        "Ca(OH)2 and H2"
+      ],
+      "correct": 3
+    }
+  ]
+}
