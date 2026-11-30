@@ -15,6 +15,7 @@ use ChemLab\Content\Views;
 use ChemLab\Dashboard\AdminPanel;
 use ChemLab\Dashboard\Dashboard;
 use ChemLab\Groups\Join;
+use ChemLab\I18n\Language;
 use ChemLab\Install\Schema;
 use ChemLab\Rest\GroupsController;
 use ChemLab\Rest\LessonsController;
@@ -30,6 +31,7 @@ final class Plugin
         add_action('init', [PostTypes::class, 'register']);
         Slugs::register();
         Schema::register();
+        Language::register();
         Roles::register();
         Auth::register();
         Join::register();
