@@ -1,0 +1,77 @@
+{
+  "slug": "alkynes-acetylene-from-carbide",
+  "grade": 11,
+  "topic": "Alkynes",
+  "video": {
+    "ru": "fV_yqd5cJbk",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Alkynes: presentation",
+      "file": "files/alkynes-acetylene-from-carbide/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Getting acetylene from calcium carbide",
+      "file": "files/alkynes-acetylene-from-carbide/experiment.pdf"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "What is the general formula of alkynes?",
+      "options": [
+        "CnH2n+2",
+        "CnH2n",
+        "CnH2n-6",
+        "CnH2n-2"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "How many π bonds are there in a C≡C triple bond?",
+      "options": [
+        "Two",
+        "One",
+        "Three",
+        "None"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "Which gas forms when calcium carbide reacts with water?",
+      "options": [
+        "Methane",
+        "Ethene",
+        "Acetylene",
+        "Hydrogen"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "What is the bond angle at the carbon atoms of a triple bond?",
+      "options": [
+        "109.5°",
+        "180°",
+        "120°",
+        "90°"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "What is formed when acetylene is hydrated in the presence of Hg²⁺ salts (Kucherov reaction)?",
+      "options": [
+        "Ethanol",
+        "Acetic acid",
+        "Ethane",
+        "Ethanal (acetaldehyde)"
+      ],
+      "correct": 3
+    }
+  ]
+}

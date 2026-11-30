@@ -1,0 +1,77 @@
+{
+  "slug": "phenols-tests-for-phenol",
+  "grade": 12,
+  "topic": "Phenols",
+  "video": {
+    "ru": "6xHO2rEk_bg",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Phenols: presentation",
+      "file": "files/phenols-tests-for-phenol/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Qualitative tests for phenol",
+      "file": "files/phenols-tests-for-phenol/experiment.pdf"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "Which reagent gives a violet colour with phenol?",
+      "options": [
+        "CuSO₄",
+        "KMnO₄",
+        "FeCl₃",
+        "AgNO₃"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "What forms when phenol reacts with bromine water?",
+      "options": [
+        "White precipitate of 2,4,6-tribromophenol",
+        "Bromobenzene",
+        "A violet solution",
+        "Brown gas"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "Which substance reacts with NaOH solution?",
+      "options": [
+        "Ethanol",
+        "Phenol",
+        "Benzene",
+        "Methanol"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "What is the old name of phenol?",
+      "options": [
+        "Wood spirit",
+        "Formalin",
+        "Glycerin",
+        "Carbolic acid"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "What is the molecular formula of phenol?",
+      "options": [
+        "C₆H₅OH",
+        "C₆H₅CH₃",
+        "C₆H₅COOH",
+        "C₆H₅NH₂"
+      ],
+      "correct": 0
+    }
+  ]
+}

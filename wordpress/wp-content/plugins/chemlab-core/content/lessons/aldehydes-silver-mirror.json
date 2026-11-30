@@ -1,0 +1,77 @@
+{
+  "slug": "aldehydes-silver-mirror",
+  "grade": 12,
+  "topic": "Aldehydes",
+  "video": {
+    "ru": "N7x0mwIOeAY",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Aldehydes: presentation",
+      "file": "files/aldehydes-silver-mirror/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Silver mirror and copper(II) hydroxide tests",
+      "file": "files/aldehydes-silver-mirror/experiment.pdf"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "Which functional group do aldehydes contain?",
+      "options": [
+        "–OH",
+        "–CHO",
+        "–COOH",
+        "–COO–"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "Which reagent is used for the silver mirror reaction?",
+      "options": [
+        "AgCl",
+        "AgNO₃ in water",
+        "Ammonia solution of silver oxide",
+        "Silver metal"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "What colour precipitate forms when an aldehyde is heated with Cu(OH)₂?",
+      "options": [
+        "Red (Cu₂O)",
+        "Blue",
+        "White",
+        "Black"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "What is the name of a 40% aqueous solution of formaldehyde?",
+      "options": [
+        "Saline",
+        "Formic acid",
+        "Ethanol",
+        "Formalin"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "What is formed when an aldehyde is reduced with hydrogen?",
+      "options": [
+        "A carboxylic acid",
+        "A primary alcohol",
+        "A ketone",
+        "An ester"
+      ],
+      "correct": 1
+    }
+  ]
+}

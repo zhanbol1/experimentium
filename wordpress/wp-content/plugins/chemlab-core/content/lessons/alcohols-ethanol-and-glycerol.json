@@ -1,0 +1,77 @@
+{
+  "slug": "alcohols-ethanol-and-glycerol",
+  "grade": 12,
+  "topic": "Alcohols",
+  "video": {
+    "ru": "e70uIweETqc",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Alcohols: presentation",
+      "file": "files/alcohols-ethanol-and-glycerol/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Properties of ethanol and glycerol",
+      "file": "files/alcohols-ethanol-and-glycerol/experiment.pdf"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "Which functional group do alcohols contain?",
+      "options": [
+        "–CHO",
+        "–COOH",
+        "–OH",
+        "–NH₂"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "Which gas is released when ethanol reacts with sodium?",
+      "options": [
+        "Hydrogen",
+        "Oxygen",
+        "Carbon dioxide",
+        "Ethene"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "What forms when ethanol is oxidized by hot copper(II) oxide?",
+      "options": [
+        "Acetic acid",
+        "Ethene",
+        "Diethyl ether",
+        "Ethanal"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "Which reagent is used to detect polyhydric alcohols such as glycerol?",
+      "options": [
+        "Bromine water",
+        "Freshly prepared Cu(OH)₂",
+        "FeCl₃ solution",
+        "Limewater"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "Which alcohol is a strong poison that can cause blindness?",
+      "options": [
+        "Methanol",
+        "Ethanol",
+        "Glycerol",
+        "Ethylene glycol"
+      ],
+      "correct": 0
+    }
+  ]
+}
