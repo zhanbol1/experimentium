@@ -20,6 +20,11 @@
       "type": "document",
       "title": "Experiment: What does a burning candle produce?",
       "file": "files/alkanes-candle-combustion/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Molecule Shapes: tetrahedral carbon",
+      "url": "https://phet.colorado.edu/en/simulations/molecule-shapes"
     }
   ],
   "quiz": [

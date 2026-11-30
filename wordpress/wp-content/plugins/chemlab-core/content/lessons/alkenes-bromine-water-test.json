@@ -20,6 +20,11 @@
       "type": "document",
       "title": "Experiment: Ethene decolourises bromine water and KMnO4",
       "file": "files/alkenes-bromine-water-test/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Build a Molecule",
+      "url": "https://phet.colorado.edu/en/simulations/build-a-molecule"
     }
   ],
   "quiz": [

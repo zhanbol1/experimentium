@@ -20,6 +20,11 @@
       "type": "document",
       "title": "Experiment: Tests for glucose and starch",
       "file": "files/carbohydrates-glucose-and-starch/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Molarity: making solutions",
+      "url": "https://phet.colorado.edu/en/simulations/molarity"
     }
   ],
   "quiz": [

@@ -20,6 +20,11 @@
       "type": "document",
       "title": "Experiment: Properties of ethanol and glycerol",
       "file": "files/alcohols-ethanol-and-glycerol/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "States of Matter: attraction between molecules",
+      "url": "https://phet.colorado.edu/en/simulations/states-of-matter"
     }
   ],
   "quiz": [

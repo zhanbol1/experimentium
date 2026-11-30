@@ -20,6 +20,11 @@
       "type": "document",
       "title": "Experiment: Silver mirror and copper(II) hydroxide tests",
       "file": "files/aldehydes-silver-mirror/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Reactants, Products and Leftovers",
+      "url": "https://phet.colorado.edu/en/simulations/reactants-products-and-leftovers"
     }
   ],
   "quiz": [

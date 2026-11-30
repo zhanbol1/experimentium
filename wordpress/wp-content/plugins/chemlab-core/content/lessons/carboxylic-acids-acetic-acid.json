@@ -20,6 +20,11 @@
       "type": "document",
       "title": "Experiment: Chemical properties of acetic acid",
       "file": "files/carboxylic-acids-acetic-acid/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "pH Scale",
+      "url": "https://phet.colorado.edu/en/simulations/ph-scale"
     }
   ],
   "quiz": [

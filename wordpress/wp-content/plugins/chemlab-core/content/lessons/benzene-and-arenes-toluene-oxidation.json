@@ -20,6 +20,11 @@
       "type": "document",
       "title": "Experiment: Benzene and toluene with KMnO4",
       "file": "files/benzene-and-arenes-toluene-oxidation/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Molecule Polarity",
+      "url": "https://phet.colorado.edu/en/simulations/molecule-polarity"
     }
   ],
   "quiz": [

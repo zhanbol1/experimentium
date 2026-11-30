@@ -20,6 +20,11 @@
       "type": "document",
       "title": "Experiment: Making soap from fat",
       "file": "files/esters-and-fats-making-soap/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Balancing Chemical Equations",
+      "url": "https://phet.colorado.edu/en/simulations/balancing-chemical-equations"
     }
   ],
   "quiz": [
