@@ -2621,6 +2621,111 @@ a.chemlab-dash__btn {
   color: var(--chemlab-green-dark);
 }
 
+/* Admin panel (chemlab-core Dashboard/AdminPanel, design p.9) */
+.chemlab-admin {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.chemlab-admin__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.chemlab-admin__head h1 {
+  margin: 0;
+}
+
+.chemlab-admin__eyebrow {
+  margin: 0;
+  color: var(--chemlab-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chemlab-admin__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chemlab-admin__stats small {
+  color: var(--chemlab-muted);
+  font-size: 0.82rem;
+}
+
+.chemlab-admin__table-head {
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.chemlab-admin__table-head h2 {
+  margin: 0;
+}
+
+.chemlab-admin__count {
+  margin-left: 0.4rem;
+  color: var(--chemlab-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.chemlab-admin__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chemlab-admin__filters input,
+.chemlab-admin__filters select {
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d6dde6;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.chemlab-admin__filters input {
+  flex: 1 1 14rem;
+}
+
+.chemlab-admin__filters input:focus-visible,
+.chemlab-admin__filters select:focus-visible,
+.chemlab-admin__table a:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 2px;
+}
+
+.chemlab-admin__lesson {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.chemlab-admin__lesson img,
+.chemlab-admin__noimg {
+  flex: none;
+  width: 64px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #edf1f5;
+}
+
+.chemlab-admin__table .chemlab-dash__btn {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+.chemlab-admin__table .chemlab-dash__pill {
+  margin-left: 0.4rem;
+}
+
 @media (max-width: 860px) {
   .chemlab-dash {
     grid-template-columns: minmax(0, 1fr);
@@ -2654,5 +2759,15 @@ a.chemlab-dash__btn {
 
   .chemlab-dash__stats strong {
     font-size: 1.4rem;
+  }
+
+  .chemlab-admin__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chemlab-admin__actions,
+  .chemlab-admin__actions .chemlab-dash__btn {
+    flex: 1 1 auto;
+    text-align: center;
   }
 }

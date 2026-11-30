@@ -68,6 +68,10 @@ final class Dashboard
         }
 
         $isTeacher = current_user_can('chemlab_manage_groups');
+        if (! $isTeacher && current_user_can('manage_options')) {
+            wp_safe_redirect(AdminPanel::url()); // Administrators get the admin panel (design p.9).
+            exit;
+        }
         if (! $isTeacher && current_user_can('edit_posts')) {
             wp_safe_redirect(admin_url()); // Admins and editors work in wp-admin.
             exit;
