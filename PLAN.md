@@ -16,7 +16,7 @@ ChemLab is a chemistry learning site for grades 10–12 that helps students prep
 | 1 | Organization (footer name, email, domain) | Mock for now: **ChemistryLab**, `chemistrylab.local`, `info@chemistrylab.local` |
 | 2 | Sign-up | **Open**: anyone can sign up as a student or a teacher, no approval |
 | 3 | What teachers can create | **Only groups.** They add existing lessons to groups but cannot create or edit lessons or quizzes |
-| 4 | Videos | **Existing chemistry videos from YouTube by other authors** (not ours), shown in the standard embedded YouTube player with its controls and logo. Each lesson credits the video's channel |
+| 4 | Videos | **Existing chemistry videos from YouTube by other authors** (not ours), shown in the standard embedded YouTube player with its controls and logo. Each lesson credits the video's channel; the credit is looked up from YouTube automatically when the lesson is saved |
 | 5 | Languages | Real content: **RU and KY**. For the class demo, **EN** is required too. EN can be removed after the demo |
 | 6 | Demo content | **10 lessons**, each with an experiment video and **its own 5-question quiz** (10 quizzes, 50 questions) |
 | 7 | "Popular experiments" | By **view count**: the most-viewed lessons come first |
@@ -36,7 +36,7 @@ ChemLab is a chemistry learning site for grades 10–12 that helps students prep
 |---|---|---|
 | Header, footer, page layouts, colors, element tiles | Custom block theme (`theme.json`, templates, CSS) | Easy |
 | Experiment library with filters (grade, material, topic, search) | Custom post type `lesson` + taxonomies + `WP_Query` | Easy |
-| Lesson page (video, goal, reagents, procedure, observations, safety, materials) | Custom fields on `lesson` + single template | Easy–Medium |
+| Lesson page (video, extra materials, quiz) | Custom fields on `lesson` + single template | Easy–Medium |
 | YouTube video with RU / KY switch | Standard YouTube embed (`youtube-nocookie.com`); one video ID per language, swapped with JS. The switch is hidden if only one language has a video | Easy |
 | Popular experiments | `views` counter on each lesson, sorted by it | Easy |
 | Quiz (5 questions, 4 options, "Check answer", score) | Quiz data in post meta + REST endpoint that grades answers on the server | Medium |
@@ -47,7 +47,7 @@ ChemLab is a chemistry learning site for grades 10–12 that helps students prep
 | Teacher dashboard (requests, students' results, group lessons) | Front-end page + REST actions (accept, decline, add/remove lesson) | **Hard** (most UI) |
 | Admin panel (counters, lesson list, upload) | wp-admin for creating lessons/quizzes + one custom page for stats | Easy–Medium |
 | EN / RU / KY switcher | UI strings: WordPress i18n (`.po/.mo`). Content: Polylang plugin | Medium |
-| Simulators (e.g. "Calorimeter") | Each one is its own small JS app | **Hard** → cut, shown as a material link only |
+| Simulators (e.g. "Calorimeter") | Our own simulators would each be a small JS app | **Hard** → cut. Instead, existing PhET HTML5 simulations are embedded as a lesson material |
 
 ### Risks
 1. **Time.** 17 days for the whole design. The riskiest parts (groups, dashboards) are scheduled for week 2, leaving buffer before the demo.
@@ -105,16 +105,10 @@ wordpress/wp-content/
 
 | Field | Type | Example |
 |---|---|---|
-| title, slug | core | "Dissolving NH₄NO₃ and NaOH: is heat absorbed or released?" |
-| `element_symbol`, `element_number` | meta | `N`, `7` (used for the tile on cards) |
+| title, slug | core | The title is the lesson's topic (there is no separate title field). The slug comes from the topic on the first publish, in latin letters plus a random part: `heat-effect-k7q2` |
 | `youtube_id_ru`, `youtube_id_ky` | meta | `dQw4w9WgXcQ` (ID from the YouTube link); KY optional |
-| `video_credit` | meta ({channel, url}) | "Chemistry Channel", link to the original video |
-| `goal` | meta (text) | |
-| `reagents` | meta (list) | NH₄NO₃, NaOH, water, beakers, thermometer |
-| `procedure` | meta (ordered list) | steps 1–3 |
-| `observations` | meta (list of {title, equation, note, color}) | "Temperature drops" / endothermic |
-| `safety` | meta (text) | |
-| `materials` | meta (list of {type: presentation/document/simulator, title, file or url}) | |
+| `video_credit` | meta ({channel, url}) | "Chemistry Channel", link to the channel; filled automatically from YouTube oEmbed |
+| `materials` | meta (list of {type: presentation/document/simulator, title, url, attachment_id}) | Presentation/document: a PDF uploaded to the media library, shown in the lesson page as slides (PDF.js viewer: previous/next, zoom, full screen, download). PowerPoint and Word files are saved as PDF first. Simulator: a PhET HTML5 simulation, embedded in the lesson page |
 | `quiz_id` | meta | the lesson's quiz |
 | `views` | meta (int) | incremented once per visitor session on the lesson page; drives "Popular experiments" |
 
@@ -126,7 +120,7 @@ wordpress/wp-content/
 
 **Post type `quiz`**. Created by the administrator only, **one per lesson**.
 
-- `questions` meta: a JSON array of **5** items `[{text, options: [A, B, C, D], correct: 1}]`
+- `questions` meta: a JSON array of **1–30** items `[{text, options: [A, B, C, D], correct: 1}]` (demo lessons use 5). Unfinished questions in a draft lesson have `correct: -1`; a published lesson only has complete ones
 - **Correct answers are never sent to the browser.** Grading happens on the server.
 
 ### Custom tables (created by the plugin on activation)
@@ -160,11 +154,7 @@ Each lesson is one JSON file in `plugins/chemlab-core/content/lessons/`, e.g. `h
   "slug": "heat-effect-nh4no3-naoh",
   "grade": 11,
   "topic": "Heat effect",
-  "element": { "symbol": "N", "number": 7 },
   "video": { "ru": "YOUTUBE_ID", "ky": null, "credit": { "channel": "…", "url": "…" } },
-  "en": { "title": "…", "goal": "…", "reagents": [], "procedure": [], "observations": [], "safety": "…" },
-  "ru": { "title": "…" },
-  "ky": { "title": "…" },
   "quiz": [
     { "en": "Question text", "options": ["A", "B", "C", "D"], "correct": 1 }
   ]
@@ -194,7 +184,7 @@ Permission checks use **capabilities + ownership**. Example: a teacher may accep
 |---|---|---|
 | `/` | Home (p.1–2): hero, element tiles, experiment of the week, search bar, popular experiments (by views), "How to learn here", teacher promo | Public |
 | `/experiments/` | Library (p.3): filters sidebar, results count, sort (newest / popular), cards | Public |
-| `/experiments/{slug}/` | Lesson (p.4): YouTube video + credit, tabs *About / Quiz*, materials, safety, related | Public |
+| `/experiments/{slug}/` | Lesson (p.4): YouTube video + credit, tabs *About* (extra materials) */ Quiz*, related | Public |
 | `/sign-in/`, `/sign-up/` | Auth (p.6): role choice, name, email, password, grade | Public |
 | `/join/{code}/` | Invite link → sign in → join request (p.6 banner) | Public |
 | `/dashboard/` | Student (p.7) **or** teacher (p.8) view, depending on role | Logged in |
@@ -226,8 +216,8 @@ Every endpoint has a `permission_callback`, sanitizes its input, and uses the WP
 ## 6. Design notes (from the PDF)
 
 - **Palette:** dark navy header and video backgrounds; yellow primary accent (logo, Sign in, play buttons); green for main actions (Watch experiments, Search, Accept); pastel tiles in blue, peach, yellow and pink, grouped by element type.
-- **Element tiles** (atomic number, symbol, name) are the main visual motif. They are used on the hero, cards, lesson lists and the admin table. Build one reusable pattern/component.
-- **Cards:** grade badge, element tile on a dark grid background, topic, title, material list ("Video · Quiz · Simulator").
+- **Element tiles** (atomic number, symbol, name) are a decorative motif on the home page hero. Lessons don't have an element.
+- **Cards:** grade badge over a preview picture (the YouTube thumbnail of the lesson's video, or else the first page of its first PDF), the lesson's name (its topic), material list ("Video · Quiz · Simulator").
 - **Fonts:** bold geometric display font for headings, clean sans-serif for body text. Pick a free Google Font pair that's close and self-host it.
 - **Placeholders:** `[domain]` → `chemistrylab.local`, `[Organization]` → ChemistryLab, `[EMAIL]` → `info@chemistrylab.local`.
 - **Video:** the dark video area on p.4 is replaced by the standard YouTube embed, with YouTube's own controls and logo. Below it: RU / KY buttons (only when both exist) and "Video: {channel} on YouTube" credit.
@@ -269,8 +259,21 @@ Each person owns **one feature from database to page**: plugin code, REST endpoi
 **Shared files** (`theme.json`, `parts/header.html`, `chemlab-core.php`): change them only in small, separate commits, and tell the team in chat first.
 
 ### Git workflow
-- One branch per task, e.g. `feature/quiz-grading`, `content/lesson-05`
-- Small pull requests into `main`; someone else on the team gives a quick review before merging
+
+| Branch | Purpose |
+|---|---|
+| `dev` | **Stable, ready version.** What we demo. Only receives `test` once it's checked |
+| `test` | **Integration branch** (default branch). All task branches are merged here first |
+| `feature/…`, `content/…`, `fix/…`, `docs/…` | One branch per task, e.g. `feature/quiz-grading`, `content/lesson-05` |
+
+```
+feature/… ──PR──▶ test ──PR (when stable)──▶ dev
+```
+
+- Start every task branch from the latest `test`: `git checkout test && git pull && git checkout -b feature/…`
+- Open small pull requests **into `test`**; someone else on the team reviews and approves before merging
+- When `test` works (import runs, main pages open, the demo script passes), open a pull request **`test` → `dev`**, also reviewed by someone else
+- Nobody pushes directly to `dev` or `test`; urgent fixes also go through a `fix/…` branch → `test` → `dev`
 - `git pull` every morning; after pulling, click "Import" so your local database matches
 
 ---
@@ -298,7 +301,7 @@ Each person checks off their own items in this file as they finish them.
 **Demo script:** guest browses the library → opens a lesson and watches the video → signs up as a student via a teacher's invite link → teacher accepts → student takes the quiz → teacher sees the result → switch the language EN → RU → KY.
 
 ### Cut from the demo version
-- Interactive simulators (shown only as a material link)
+- Our own interactive simulators (existing PhET simulations are embedded instead)
 - Standalone quizzes not tied to a lesson, and group-only quizzes
 - Phone sign-up
 - Explanations after quiz answers, quiz deadlines, CSV export

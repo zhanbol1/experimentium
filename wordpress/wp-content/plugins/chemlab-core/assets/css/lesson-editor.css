@@ -1,0 +1,115 @@
+/* Lesson form in wp-admin (LessonEditor). */
+.chemlab-form fieldset {
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  margin: 0 0 16px;
+  padding: 8px 12px 12px;
+}
+
+.chemlab-form legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+.chemlab-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.chemlab-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chemlab-form__grow {
+  flex: 1 1 220px;
+}
+
+.chemlab-form__block {
+  margin-bottom: 16px;
+}
+
+.chemlab-form__block textarea {
+  width: 100%;
+}
+
+.chemlab-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f1;
+}
+
+.chemlab-row input[type="text"],
+.chemlab-row input[type="url"] {
+  flex: 1 1 160px;
+}
+
+.chemlab-row .chemlab-row__wide {
+  flex: 2 1 260px;
+}
+
+.chemlab-row__remove {
+  color: #b32d2e;
+}
+
+.chemlab-rows [data-chemlab-add] {
+  margin-top: 8px;
+}
+
+.chemlab-form__full {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* A material row shows the file picker for documents and presentations,
+   and the PhET link for simulators. */
+.chemlab-row__file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chemlab-row__filename {
+  color: #50575e;
+  overflow-wrap: anywhere;
+}
+
+[data-chemlab-material="simulator"] .chemlab-row__file,
+[data-chemlab-material="presentation"] .chemlab-row__sim,
+[data-chemlab-material="document"] .chemlab-row__sim {
+  display: none;
+}
+
+.chemlab-quiz [data-chemlab-add-question] {
+  margin-right: 8px;
+}
+
+.chemlab-quiz__count {
+  color: #50575e;
+}
+
+.chemlab-question .widefat {
+  margin-bottom: 8px;
+}
+
+.chemlab-question__option {
+  flex-direction: row !important;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.chemlab-question__option input[type="text"] {
+  flex: 1;
+}
+
+.chemlab-question__letter {
+  width: 1.5em;
+  font-weight: 600;
+  text-align: center;
+}

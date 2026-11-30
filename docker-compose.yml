@@ -19,7 +19,13 @@ services:
       WORDPRESS_DB_PASSWORD: wp
       WORDPRESS_DB_NAME: wordpress
     volumes:
-      - ./wordpress:/var/www/html
+      # WordPress core lives in a Docker volume: reading thousands of files
+      # from a Windows folder makes every page take seconds.
+      # Only our own plugin and theme are shared with the repo.
+      - wp_data:/var/www/html
+      - ./wordpress/wp-content/plugins/chemlab-core:/var/www/html/wp-content/plugins/chemlab-core
+      - ./wordpress/wp-content/themes/chemlab:/var/www/html/wp-content/themes/chemlab
+      - ./docker/php-uploads.ini:/usr/local/etc/php/conf.d/chemlab-uploads.ini:ro
     depends_on:
       - db
 
@@ -36,3 +42,4 @@ services:
 
 volumes:
   db_data:
+  wp_data:

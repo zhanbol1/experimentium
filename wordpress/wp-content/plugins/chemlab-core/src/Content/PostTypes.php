@@ -23,21 +23,28 @@ final class PostTypes
             'has_archive'  => 'experiments',
             'rewrite'      => ['slug' => 'experiments', 'with_front' => false],
             'menu_icon'    => 'dashicons-beaker',
-            'supports'     => ['title', 'editor', 'thumbnail', 'custom-fields'],
-            'show_in_rest' => true,
+            // Everything is entered in the LessonEditor form, including the topic, which is also
+            // the lesson's name. So the screen has no title or body box (false = no default boxes).
+            'supports'     => false,
+            'show_in_rest' => false,
+            // Own capabilities, granted only to administrators (Capabilities::grant).
+            'capability_type' => ['lesson', 'lessons'],
+            'map_meta_cap'    => true,
         ]);
 
         // Quizzes hold the correct answers, so they are never public or exposed via REST.
+        // They are edited inside their lesson, so they have no screen of their own.
         register_post_type('quiz', [
             'labels' => [
                 'name'          => __('Quizzes', 'chemlab'),
                 'singular_name' => __('Quiz', 'chemlab'),
             ],
-            'public'       => false,
-            'show_ui'      => true,
-            'show_in_menu' => 'edit.php?post_type=lesson',
-            'show_in_rest' => false,
-            'supports'     => ['title'],
+            'public'          => false,
+            'show_ui'         => false,
+            'show_in_rest'    => false,
+            'supports'        => ['title'],
+            'capability_type' => ['quiz', 'quizzes'],
+            'map_meta_cap'    => true,
         ]);
 
         $taxonomies = [
@@ -53,6 +60,8 @@ final class PostTypes
                 'hierarchical'      => false,
                 'show_admin_column' => true,
                 'show_in_rest'      => true,
+                // Grade and topic are set in the lesson form; material is set automatically.
+                'meta_box_cb'       => false,
                 'rewrite'           => ['slug' => $name],
             ]);
         }

@@ -1,0 +1,17 @@
+/*
+Theme Name: ChemLab
+Theme URI: https://chemistrylab.local
+Author: ChemistryLab
+Author URI: https://chemistrylab.local
+Description: Block theme for the ChemLab chemistry learning platform (grades 10–12). Display only — data and logic live in the chemlab-core plugin.
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 8.1
+Version: 0.1.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: chemlab
+Tags: education, full-site-editing, block-patterns
+*/
+
+/* Main styles are loaded from assets/css/main.css via functions.php. */

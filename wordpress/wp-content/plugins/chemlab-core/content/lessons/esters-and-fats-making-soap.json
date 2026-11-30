@@ -1,0 +1,82 @@
+{
+  "slug": "esters-and-fats-making-soap",
+  "grade": 12,
+  "topic": "Esters and fats",
+  "video": {
+    "ru": "nDNrg6Z0pB0",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Esters and fats: presentation",
+      "file": "files/esters-and-fats-making-soap/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Making soap from fat",
+      "file": "files/esters-and-fats-making-soap/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Balancing Chemical Equations",
+      "url": "https://phet.colorado.edu/en/simulations/balancing-chemical-equations"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "Which catalyst is used for esterification?",
+      "options": [
+        "Concentrated H₂SO₄",
+        "Nickel",
+        "Platinum",
+        "MnO₂"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "Which ester forms from acetic acid and ethanol?",
+      "options": [
+        "Methyl acetate",
+        "Ethyl formate",
+        "Ethyl acetate",
+        "Methyl formate"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "What is the alkaline hydrolysis of fats called?",
+      "options": [
+        "Hydrogenation",
+        "Saponification",
+        "Polymerization",
+        "Fermentation"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "Which alcohol is part of all fats?",
+      "options": [
+        "Ethanol",
+        "Methanol",
+        "Ethylene glycol",
+        "Glycerol"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "How are liquid vegetable oils turned into solid fats (margarine)?",
+      "options": [
+        "Hydrogenation",
+        "Hydrolysis",
+        "Oxidation",
+        "Dehydration"
+      ],
+      "correct": 0
+    }
+  ]
+}

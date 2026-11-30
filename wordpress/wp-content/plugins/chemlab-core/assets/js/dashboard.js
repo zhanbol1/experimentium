@@ -1,0 +1,89 @@
+// Teacher dashboard: the buttons call the groups REST API, then the page reloads to show the result.
+const root = document.querySelector('[data-chemlab-dashboard]');
+
+if (root) {
+  const t = JSON.parse(root.dataset.i18n);
+  const status = root.querySelector('.chemlab-dash__status');
+
+  const say = (message, tone = 'error') => {
+    status.textContent = message;
+    status.className = `chemlab-dash__status is-${tone}`;
+    status.hidden = false;
+  };
+
+  const api = async (method, path, body) => {
+    const response = await fetch(root.dataset.api + path, {
+      method,
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': root.dataset.nonce },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || t.error);
+    return data;
+  };
+
+  // Runs a change, then reloads; on failure shows the server's message and re-enables the control.
+  const run = async (control, work) => {
+    control.disabled = true;
+    try {
+      await work();
+      window.location.reload();
+    } catch (error) {
+      say(error.message);
+      control.disabled = false;
+    }
+  };
+
+  root.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    const { action, group, user, item } = button.dataset;
+
+    if (action === 'copy-link') {
+      const field = root.querySelector('[data-invite-url]');
+      navigator.clipboard?.writeText(field.value).then(() => say(t.copied, 'ok'), () => {
+        field.select(); // Clipboard blocked: select the text so it can be copied by hand.
+      });
+      return;
+    }
+    if (action === 'accept' || action === 'decline') {
+      run(button, () => api('POST', `/groups/${group}/members/${user}`, { action }));
+    }
+    if (action === 'remove-member' && window.confirm(t.confirmRemove)) {
+      run(button, () => api('DELETE', `/groups/${group}/members/${user}`));
+    }
+    if (action === 'remove-item' && window.confirm(t.confirmItem)) {
+      run(button, () => api('DELETE', `/groups/${group}/items/${item}`));
+    }
+    if (action === 'regenerate' && window.confirm(t.confirmNew)) {
+      run(button, () => api('POST', `/groups/${group}/invite/regenerate`));
+    }
+  });
+
+  root.addEventListener('change', (event) => {
+    const toggle = event.target.closest('input[data-action="toggle-invite"]');
+    if (toggle) run(toggle, () => api('PATCH', `/groups/${toggle.dataset.group}`, { invite_active: toggle.checked }));
+  });
+
+  root.addEventListener('submit', async (event) => {
+    const form = event.target.closest('form[data-form]');
+    if (!form) return;
+    event.preventDefault();
+    const button = form.querySelector('button[type="submit"]');
+
+    if (form.dataset.form === 'create-group') {
+      button.disabled = true;
+      try {
+        const group = await api('POST', '/groups', { name: form.elements.name.value.trim() });
+        window.location.href = root.dataset.groupUrl.replace('999999', group.id); // Open the new group.
+      } catch (error) {
+        say(error.message);
+        button.disabled = false;
+      }
+    }
+    if (form.dataset.form === 'add-lesson') {
+      run(button, () => api('POST', `/groups/${form.dataset.group}/items`, { lesson_id: Number(form.elements.lesson_id.value) }));
+    }
+  });
+}
