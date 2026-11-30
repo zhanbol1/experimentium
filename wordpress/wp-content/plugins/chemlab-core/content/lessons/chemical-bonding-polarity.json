@@ -1,0 +1,82 @@
+{
+  "slug": "chemical-bonding-polarity",
+  "grade": 10,
+  "topic": "Chemical bonding",
+  "video": {
+    "ru": "PQVxycMraAk",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Chemical bonding: presentation",
+      "file": "files/chemical-bonding-polarity/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Conductivity of ionic and covalent substances",
+      "file": "files/chemical-bonding-polarity/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Atomic Interactions",
+      "url": "https://phet.colorado.edu/en/simulations/atomic-interactions"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "What type of bond is found in sodium chloride NaCl?",
+      "options": [
+        "Non-polar covalent",
+        "Ionic",
+        "Metallic",
+        "Hydrogen"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "What type of bond is found in a chlorine molecule Cl2?",
+      "options": [
+        "Non-polar covalent",
+        "Polar covalent",
+        "Ionic",
+        "Metallic"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "Which substance has a polar covalent bond?",
+      "options": [
+        "O2",
+        "KBr",
+        "HCl",
+        "Na"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "Which element is the most electronegative?",
+      "options": [
+        "Oxygen",
+        "Chlorine",
+        "Nitrogen",
+        "Fluorine"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "Which liquid conducts electric current?",
+      "options": [
+        "Sugar solution",
+        "Sodium chloride solution",
+        "Distilled water",
+        "Ethanol"
+      ],
+      "correct": 1
+    }
+  ]
+}

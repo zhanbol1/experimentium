@@ -1,0 +1,82 @@
+{
+  "slug": "atomic-structure-flame-test",
+  "grade": 10,
+  "topic": "Atomic structure",
+  "video": {
+    "ru": "4TlaSEUIjuA",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Atomic structure: presentation",
+      "file": "files/atomic-structure-flame-test/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Flame test of metal salts",
+      "file": "files/atomic-structure-flame-test/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Build an Atom",
+      "url": "https://phet.colorado.edu/en/simulations/build-an-atom"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "Which particles are found in the nucleus of an atom?",
+      "options": [
+        "Protons and neutrons",
+        "Protons and electrons",
+        "Electrons and neutrons",
+        "Only electrons"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "How many neutrons are in an atom of sodium-23 (Z = 11)?",
+      "options": [
+        "11",
+        "12",
+        "23",
+        "34"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "What is the maximum number of electrons on the second energy level?",
+      "options": [
+        "2",
+        "18",
+        "8",
+        "32"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "Isotopes of the same element differ in the number of …",
+      "options": [
+        "protons",
+        "electrons",
+        "energy levels",
+        "neutrons"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "What is the electron configuration of chlorine (Z = 17)?",
+      "options": [
+        "1s2 2s2 2p6 3s2 3p6",
+        "1s2 2s2 2p6 3s2 3p5",
+        "1s2 2s2 2p6 3s2 3p4",
+        "1s2 2s2 2p5 3s2 3p6"
+      ],
+      "correct": 1
+    }
+  ]
+}

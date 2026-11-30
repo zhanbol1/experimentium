@@ -1,0 +1,82 @@
+{
+  "slug": "solutions-and-hydrolysis-salt-ph",
+  "grade": 11,
+  "topic": "Solutions and hydrolysis",
+  "video": {
+    "ru": "wrkwC7m9nS8",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Solutions and hydrolysis: presentation",
+      "file": "files/solutions-and-hydrolysis-salt-ph/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: The pH of salt solutions",
+      "file": "files/solutions-and-hydrolysis-salt-ph/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Concentration",
+      "url": "https://phet.colorado.edu/en/simulations/concentration"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "What is the medium of a sodium carbonate Na2CO3 solution?",
+      "options": [
+        "Acidic",
+        "Neutral",
+        "Alkaline",
+        "It cannot be determined"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "Which salt does NOT undergo hydrolysis?",
+      "options": [
+        "NaCl",
+        "Na2CO3",
+        "AlCl3",
+        "CuSO4"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "What is the pH of an aluminium chloride AlCl3 solution?",
+      "options": [
+        "pH > 7",
+        "pH < 7",
+        "pH = 7",
+        "pH = 14"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "Hydrolysis of a salt is its reaction with …",
+      "options": [
+        "oxygen",
+        "hydrogen",
+        "acids",
+        "water"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "20 g of salt is dissolved in 180 g of water. What is the mass fraction of the salt?",
+      "options": [
+        "20%",
+        "11.1%",
+        "10%",
+        "9%"
+      ],
+      "correct": 2
+    }
+  ]
+}
