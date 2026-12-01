@@ -10,7 +10,7 @@ if (! defined('ABSPATH')) {
 	exit;
 }
 
-define('CHEMLAB_THEME_VERSION', '0.3.2');
+define('CHEMLAB_THEME_VERSION', '0.3.5');
 
 add_action('after_setup_theme', static function (): void {
 	add_theme_support('wp-block-styles');
@@ -56,6 +56,14 @@ add_action('wp_enqueue_scripts', static function (): void {
 		CHEMLAB_THEME_VERSION
 	);
 
+	wp_enqueue_script(
+		'chemlab-header',
+		get_template_directory_uri() . '/assets/js/header.js',
+		[],
+		CHEMLAB_THEME_VERSION,
+		true
+	);
+
 	if (is_post_type_archive('lesson')) {
 		wp_enqueue_script(
 			'chemlab-library',
@@ -92,9 +100,30 @@ add_action('wp_enqueue_scripts', static function (): void {
  * Sign in for guests, or the user's name and Sign out.
  */
 add_filter('render_block_core/html', static function (string $html): string {
+	if (str_contains($html, 'chemlab-footer')) {
+		return chemlab_translate_static($html, [
+			'>Chemistry experiments for grades 10–12. Watch, practise, and prepare for the ORT exam.<' => __('Chemistry experiments for grades 10–12. Watch, practise, and prepare for the ORT exam.', 'chemlab'),
+			'>Explore<'             => __('Explore', 'chemlab'),
+			'>Experiments library<' => __('Experiments library', 'chemlab'),
+			'>About us<'            => __('About us', 'chemlab'),
+			'>Create an account<'   => __('Create an account', 'chemlab'),
+			'>Dashboard<'           => __('Dashboard', 'chemlab'),
+			'>Contact<'             => __('Contact', 'chemlab'),
+			'>© ChemistryLab · Demo build for class<' => __('© ChemistryLab · Demo build for class', 'chemlab'),
+		]);
+	}
 	if (! str_contains($html, '<!-- chemlab:account -->')) {
 		return $html;
 	}
+
+	$html = chemlab_translate_static($html, [
+		'>Home<'                => __('Home', 'chemlab'),
+		'>Experiments<'         => __('Experiments', 'chemlab'),
+		'>About us<'            => __('About us', 'chemlab'),
+		'aria-label="Menu"'     => 'aria-label="' . esc_attr__('Menu', 'chemlab') . '"',
+		'aria-label="Primary"'  => 'aria-label="' . esc_attr__('Main menu', 'chemlab') . '"',
+	]);
+	$html = str_replace('<!-- chemlab:lang -->', chemlab_language_switch(), $html);
 
 	// The Dashboard menu item is only for signed-in users.
 	$dashboard = '';
@@ -103,20 +132,102 @@ add_filter('render_block_core/html', static function (string $html): string {
 		$dashboard = sprintf('<li><a href="%s">%s</a></li>', esc_url($url), esc_html__('Dashboard', 'chemlab'));
 	}
 	$html = str_replace('<!-- chemlab:dashboard -->', $dashboard, $html);
+	$who  = '';
 	if (is_user_logged_in()) {
+		$name    = esc_html(wp_get_current_user()->display_name);
+		$role    = chemlab_current_role();
+		$badge   = $role ? sprintf('<span class="chemlab-role chemlab-role--%s">%s</span>', esc_attr($role['key']), esc_html($role['label'])) : '';
 		$account = sprintf(
-			'<span class="chemlab-header__user">%s</span> <a class="chemlab-btn chemlab-btn--ghost" href="%s">%s</a>',
-			esc_html(wp_get_current_user()->display_name),
+			'<span class="chemlab-header__user">%s</span> %s <a class="chemlab-btn chemlab-btn--ghost" href="%s">%s</a>',
+			$name,
+			$badge,
 			esc_url(wp_logout_url(home_url('/'))),
 			esc_html__('Sign out', 'chemlab')
+		);
+		// Phones have no room for the name in the bar, so the open menu shows it.
+		$who = sprintf(
+			'<p class="chemlab-header__who"><span>%s</span> <strong>%s</strong> %s</p>',
+			esc_html__('Signed in as', 'chemlab'),
+			$name,
+			$badge
 		);
 	} else {
 		$sign_in = class_exists(\ChemLab\Users\Auth::class) ? \ChemLab\Users\Auth::url('sign-in') : wp_login_url();
 		$account = sprintf('<a class="chemlab-btn chemlab-btn--yellow" href="%s">%s</a>', esc_url($sign_in), esc_html__('Sign in', 'chemlab'));
 	}
+	$html = str_replace('<!-- chemlab:who -->', $who, $html);
 
 	return str_replace('<!-- chemlab:account -->', $account, $html);
 });
+
+/**
+ * Swaps the English texts of a static block part (header, footer) for their translations.
+ * Keys include the surrounding markup ('>Home<') so only whole texts are replaced.
+ *
+ * @param array<string, string> $texts English markup => translated markup.
+ */
+function chemlab_translate_static(string $html, array $texts): string
+{
+	foreach ($texts as $english => $translated) {
+		if (str_starts_with($english, '>')) {
+			$translated = '>' . esc_html($translated) . '<';
+		}
+		$html = str_replace($english, $translated, $html);
+	}
+
+	return $html;
+}
+
+/**
+ * EN / RU / KY links. chemlab-core remembers the choice (ChemLab\I18n\Language).
+ */
+function chemlab_language_switch(): string
+{
+	if (! class_exists(\ChemLab\I18n\Language::class)) {
+		return '';
+	}
+	$names   = [
+		'en' => 'English',
+		'ru' => 'Русский',
+		'ky' => 'Кыргызча',
+	];
+	$current = \ChemLab\I18n\Language::current();
+	$links   = '';
+	foreach ($names as $code => $name) {
+		$links .= sprintf(
+			'<a href="%s" lang="%s" hreflang="%s" title="%s"%s>%s</a>',
+			esc_url(\ChemLab\I18n\Language::url($code)),
+			esc_attr($code),
+			esc_attr($code),
+			esc_attr($name),
+			$code === $current ? ' class="is-active" aria-current="true"' : '',
+			esc_html(strtoupper($code))
+		);
+	}
+
+	return sprintf('<div class="chemlab-lang" role="group" aria-label="%s">%s</div>', esc_attr__('Language', 'chemlab'), $links);
+}
+
+/**
+ * The signed-in user's ChemLab role for the header badge, or null for other roles.
+ *
+ * @return array{key: string, label: string}|null
+ */
+function chemlab_current_role(): ?array
+{
+	$user = wp_get_current_user();
+	if (user_can($user, 'manage_options')) {
+		return ['key' => 'admin', 'label' => __('Admin', 'chemlab')];
+	}
+	if (in_array('teacher', (array) $user->roles, true)) {
+		return ['key' => 'teacher', 'label' => __('Teacher', 'chemlab')];
+	}
+	if (in_array('student', (array) $user->roles, true)) {
+		return ['key' => 'student', 'label' => __('Student', 'chemlab')];
+	}
+
+	return null;
+}
 
 add_action('init', static function (): void {
 	register_block_pattern_category('chemlab', [

@@ -6,21 +6,26 @@
 			<span>ChemistryLab</span>
 		</a>
 
-		<nav aria-label="Primary">
-			<ul class="chemlab-nav">
-				<li><a href="/">Home</a></li>
-				<li><a href="/experiments/">Experiments</a></li>
-				<li><a href="/about/">About us</a></li>
-				<!-- chemlab:dashboard -->
-			</ul>
-		</nav>
+		<button type="button" class="chemlab-header__toggle" aria-expanded="false" aria-controls="chemlab-menu" aria-label="Menu">
+			<span aria-hidden="true"></span>
+		</button>
+
+		<div class="chemlab-header__menu" id="chemlab-menu">
+			<nav aria-label="Primary">
+				<ul class="chemlab-nav">
+					<li><a href="/">Home</a></li>
+					<li><a href="/experiments/">Experiments</a></li>
+					<li><a href="/about/">About us</a></li>
+					<!-- chemlab:dashboard -->
+				</ul>
+			</nav>
+
+			<!-- chemlab:lang -->
+
+			<!-- chemlab:who -->
+		</div>
 
 		<div class="chemlab-header__actions">
-			<div class="chemlab-lang" role="group" aria-label="Language">
-				<button type="button" class="is-active">EN</button>
-				<button type="button">RU</button>
-				<button type="button">KY</button>
-			</div>
 			<!-- chemlab:account -->
 		</div>
 	</div>

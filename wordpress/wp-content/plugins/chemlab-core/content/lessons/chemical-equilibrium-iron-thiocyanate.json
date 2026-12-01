@@ -1,0 +1,82 @@
+{
+  "slug": "chemical-equilibrium-iron-thiocyanate",
+  "grade": 10,
+  "topic": "Chemical equilibrium",
+  "video": {
+    "ru": "OPA6KXlgedM",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Chemical equilibrium: presentation",
+      "file": "files/chemical-equilibrium-iron-thiocyanate/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Shifting the iron(III) thiocyanate equilibrium",
+      "file": "files/chemical-equilibrium-iron-thiocyanate/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Gas Properties",
+      "url": "https://phet.colorado.edu/en/simulations/gas-properties"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "What is true at chemical equilibrium?",
+      "options": [
+        "The forward reaction stops",
+        "The rates of the forward and reverse reactions are equal",
+        "The concentrations of all substances are equal",
+        "Both reactions stop completely"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "FeCl3 + 3KSCN <=> Fe(SCN)3 + 3KCl. Where does the equilibrium shift if KSCN is added?",
+      "options": [
+        "To the right",
+        "To the left",
+        "It does not shift",
+        "The reaction stops"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "N2 + 3H2 <=> 2NH3. Where does the equilibrium shift if the pressure is increased?",
+      "options": [
+        "Toward N2 and H2",
+        "It does not shift",
+        "Toward NH3",
+        "It depends only on the catalyst"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "How does a catalyst affect a reversible reaction?",
+      "options": [
+        "It shifts equilibrium to the right",
+        "It shifts equilibrium to the left",
+        "It stops the reverse reaction",
+        "It does not shift equilibrium; it is reached faster"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "For an exothermic reaction, where does the equilibrium shift when the temperature is raised?",
+      "options": [
+        "Toward the products",
+        "Toward the reactants",
+        "It does not shift",
+        "It depends only on the pressure"
+      ],
+      "correct": 1
+    }
+  ]
+}

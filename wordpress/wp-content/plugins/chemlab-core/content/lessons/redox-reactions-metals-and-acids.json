@@ -1,0 +1,82 @@
+{
+  "slug": "redox-reactions-metals-and-acids",
+  "grade": 11,
+  "topic": "Redox reactions",
+  "video": {
+    "ru": "qn7XmYh2MlM",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Redox reactions: presentation",
+      "file": "files/redox-reactions-metals-and-acids/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Metals as reducing agents",
+      "file": "files/redox-reactions-metals-and-acids/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Balancing Chemical Equations",
+      "url": "https://phet.colorado.edu/en/simulations/balancing-chemical-equations"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "Oxidation is …",
+      "options": [
+        "the gain of electrons",
+        "the loss of electrons",
+        "the gain of protons",
+        "the loss of neutrons"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "In the reaction Mg + 2HCl -> MgCl2 + H2, which substance is the reducing agent?",
+      "options": [
+        "Mg",
+        "HCl",
+        "MgCl2",
+        "H2"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "What is the oxidation state of manganese in KMnO4?",
+      "options": [
+        "+2",
+        "+4",
+        "+6",
+        "+7"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "An iron nail is put into copper(II) sulfate solution. What forms on the nail?",
+      "options": [
+        "Iron oxide",
+        "Sulfur",
+        "Copper",
+        "Zinc"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "What is the oxidation state of sulfur in H2SO4?",
+      "options": [
+        "+4",
+        "+6",
+        "-2",
+        "0"
+      ],
+      "correct": 1
+    }
+  ]
+}

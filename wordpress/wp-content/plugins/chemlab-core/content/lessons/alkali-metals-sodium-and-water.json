@@ -1,0 +1,82 @@
+{
+  "slug": "alkali-metals-sodium-and-water",
+  "grade": 11,
+  "topic": "Alkali metals",
+  "video": {
+    "ru": "qEDc4YVx8bE",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Alkali metals: presentation",
+      "file": "files/alkali-metals-sodium-and-water/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Sodium reacts with water (teacher demonstration)",
+      "file": "files/alkali-metals-sodium-and-water/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Models of the Hydrogen Atom",
+      "url": "https://phet.colorado.edu/en/simulations/models-of-the-hydrogen-atom"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "How many electrons are on the outer energy level of alkali metal atoms?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "7"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "What are the products of the reaction of sodium with water?",
+      "options": [
+        "Na2O and H2",
+        "NaOH and H2",
+        "NaOH and O2",
+        "NaH and O2"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "What colour do potassium compounds give to a flame?",
+      "options": [
+        "Yellow",
+        "Crimson",
+        "Violet",
+        "Green"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "Why are sodium and potassium stored under kerosene?",
+      "options": [
+        "To keep them cool",
+        "To make them softer",
+        "Because they are poisonous",
+        "Because they react with air and moisture"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "How does the reactivity of alkali metals change from Li to Cs?",
+      "options": [
+        "It decreases",
+        "It increases",
+        "It does not change",
+        "It first increases, then decreases"
+      ],
+      "correct": 1
+    }
+  ]
+}

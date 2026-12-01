@@ -12,8 +12,10 @@ use ChemLab\Content\LessonExport;
 use ChemLab\Content\PostTypes;
 use ChemLab\Content\Slugs;
 use ChemLab\Content\Views;
+use ChemLab\Dashboard\AdminPanel;
 use ChemLab\Dashboard\Dashboard;
 use ChemLab\Groups\Join;
+use ChemLab\I18n\Language;
 use ChemLab\Install\Schema;
 use ChemLab\Rest\GroupsController;
 use ChemLab\Rest\LessonsController;
@@ -29,10 +31,12 @@ final class Plugin
         add_action('init', [PostTypes::class, 'register']);
         Slugs::register();
         Schema::register();
+        Language::register();
         Roles::register();
         Auth::register();
         Join::register();
         Dashboard::register();
+        AdminPanel::register();
         QuizController::register();
         GroupsController::register();
         LessonsController::register();
@@ -60,6 +64,7 @@ final class Plugin
         Capabilities::grant();
         Join::addRewriteRule();
         Dashboard::addRewriteRules();
+        AdminPanel::addRewriteRule();
         Auth::addRewriteRules();
         flush_rewrite_rules();
     }

@@ -1,0 +1,1423 @@
+msgid ""
+msgstr "Project-Id-Version: ChemLab\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: chemlab\nLanguage: ru_RU\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: plugins/chemlab-core/src/Content/FeaturedLesson.php
+msgid "%1$s (%2$d view)"
+msgid_plural "%1$s (%2$d views)"
+msgstr[0] "%1$s (%2$d просмотр)"
+msgstr[1] "%1$s (%2$d просмотра)"
+msgstr[2] "%1$s (%2$d просмотров)"
+
+#: plugins/chemlab-core/src/Content/FeaturedLesson.php themes/chemlab/inc/template-tags.php
+msgid "Experiment of the week"
+msgstr "Эксперимент недели"
+
+#: plugins/chemlab-core/src/Content/FeaturedLesson.php
+msgid "You are not allowed to change the experiment of the week."
+msgstr "У вас нет прав менять эксперимент недели."
+
+#: plugins/chemlab-core/src/Content/FeaturedLesson.php
+msgid "This lesson is shown in the big card at the top of the home page."
+msgstr "Этот урок показывается в большой карточке вверху главной страницы."
+
+#: plugins/chemlab-core/src/Content/FeaturedLesson.php
+msgid "Saved."
+msgstr "Сохранено."
+
+#: plugins/chemlab-core/src/Content/FeaturedLesson.php
+msgid "There are no published lessons yet."
+msgstr "Опубликованных уроков пока нет."
+
+#: plugins/chemlab-core/src/Content/FeaturedLesson.php plugins/chemlab-core/src/Content/LessonEditor.php plugins/chemlab-core/src/Content/PostTypes.php plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Lesson"
+msgstr "Урок"
+
+#: plugins/chemlab-core/src/Content/FeaturedLesson.php
+msgid "Automatic: the most-viewed lesson (now: %s)"
+msgstr "Автоматически: самый просматриваемый урок (сейчас: %s)"
+
+#: plugins/chemlab-core/src/Content/FeaturedLesson.php
+msgid "Save"
+msgstr "Сохранить"
+
+#: plugins/chemlab-core/src/Content/ImportPage.php
+msgid "ChemLab import"
+msgstr "Импорт ChemLab"
+
+#: plugins/chemlab-core/src/Content/ImportPage.php
+msgid "You are not allowed to import content."
+msgstr "У вас нет прав импортировать контент."
+
+#: plugins/chemlab-core/src/Content/ImportPage.php
+msgid "Creates or updates lessons and quizzes from the JSON files in chemlab-core/content/lessons/. Run it after every git pull. Running it again never creates duplicates."
+msgstr "Создаёт или обновляет уроки и тесты из JSON-файлов в chemlab-core/content/lessons/. Запускайте после каждого git pull. Повторный запуск не создаёт дубликатов."
+
+#: plugins/chemlab-core/src/Content/ImportPage.php
+msgid "Created"
+msgstr "Создано"
+
+#: plugins/chemlab-core/src/Content/ImportPage.php plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Updated"
+msgstr "Обновлено"
+
+#: plugins/chemlab-core/src/Content/ImportPage.php
+msgid "Errors"
+msgstr "Ошибки"
+
+#: plugins/chemlab-core/src/Content/ImportPage.php
+msgid "No lesson files found."
+msgstr "Файлы уроков не найдены."
+
+#: plugins/chemlab-core/src/Content/ImportPage.php
+msgid "Import"
+msgstr "Импортировать"
+
+#: plugins/chemlab-core/src/Content/LessonData.php
+msgid "\"%s\" is not a YouTube link or video ID."
+msgstr "«%s» — не ссылка YouTube и не ID видео."
+
+#: plugins/chemlab-core/src/Content/LessonData.php
+msgid "The owner of video %s does not allow embedding it on other sites. Choose another video."
+msgstr "Владелец видео %s запретил встраивать его на другие сайты. Выберите другое видео."
+
+#: plugins/chemlab-core/src/Content/LessonData.php
+msgid "Video %s was not found on YouTube (deleted, private or a typo)."
+msgstr "Видео %s не найдено на YouTube (удалено, скрыто или опечатка)."
+
+#: plugins/chemlab-core/src/Content/LessonData.php
+msgid "\"%s\" is not a PhET HTML5 simulation link. Open the simulation on phet.colorado.edu and copy the page address."
+msgstr "«%s» — не ссылка на HTML5-симуляцию PhET. Откройте симуляцию на phet.colorado.edu и скопируйте адрес страницы."
+
+#: plugins/chemlab-core/src/Content/LessonData.php
+msgid "Material type \"%s\" must be presentation, document or simulator."
+msgstr "Тип материала «%s» должен быть presentation, document или simulator."
+
+#: plugins/chemlab-core/src/Content/LessonData.php
+msgid "Choose a file for \"%s\"."
+msgstr "Выберите файл для «%s»."
+
+#: plugins/chemlab-core/src/Content/LessonData.php
+msgid "%s is not a PDF. Open it in PowerPoint or Word, choose File → Save as → PDF, and attach the PDF."
+msgstr "%s — не PDF. Откройте его в PowerPoint или Word, выберите Файл → Сохранить как → PDF и прикрепите PDF."
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Quiz (up to %d questions)"
+msgstr "Тест (до %d вопросов)"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Choose a PDF"
+msgstr "Выберите PDF"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Use this PDF"
+msgstr "Использовать этот PDF"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "A quiz can have at most %d questions."
+msgstr "В тесте может быть не больше %d вопросов."
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Question %d"
+msgstr "Вопрос %d"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Catalogue"
+msgstr "Каталог"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php plugins/chemlab-core/src/Content/PostTypes.php plugins/chemlab-core/src/Dashboard/AdminPanel.php plugins/chemlab-core/src/Users/AuthView.php themes/chemlab/archive-lesson.php
+msgid "Grade"
+msgstr "Класс"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php plugins/chemlab-core/src/Users/AuthView.php
+msgid "Choose…"
+msgstr "Выберите…"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Topic (also the lesson's name)"
+msgstr "Тема (это и название урока)"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "e.g. Heat effect"
+msgstr "например, Тепловой эффект"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Video (YouTube link or video ID; at least one language)"
+msgstr "Видео (ссылка YouTube или ID видео; хотя бы на одном языке)"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Russian"
+msgstr "Русский"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Kyrgyz"
+msgstr "Кыргызский"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Credit shown under the video: %s on YouTube (filled in automatically)."
+msgstr "Подпись под видео: %s на YouTube (заполняется автоматически)."
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "The channel is credited under the video automatically after you save."
+msgstr "После сохранения канал будет автоматически указан под видео."
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Extra materials (optional)"
+msgstr "Дополнительные материалы (необязательно)"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Presentation / Document: choose a PDF from your computer; it is shown inside the lesson page as slides. For PowerPoint or Word, use File → Save as → PDF first. Simulator: open a PhET HTML5 simulation on phet.colorado.edu and paste the page address; it is shown inside the lesson page too."
+msgstr "Презентация / Документ: выберите PDF на компьютере; он показывается на странице урока в виде слайдов. Для PowerPoint или Word сначала выберите Файл → Сохранить как → PDF. Симулятор: откройте HTML5-симуляцию PhET на phet.colorado.edu и вставьте адрес страницы; она тоже показывается на странице урока."
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "* Required to publish. You can save a draft at any time."
+msgstr "* Обязательно для публикации. Черновик можно сохранить в любой момент."
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Each question needs its text, 4 answer options and the correct option (the round button). Correct answers are never sent to the browser."
+msgstr "У каждого вопроса должен быть текст, 4 варианта ответа и отмеченный правильный вариант (круглая кнопка). Правильные ответы никогда не отправляются в браузер."
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Add question"
+msgstr "Добавить вопрос"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Question text"
+msgstr "Текст вопроса"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Option %s is correct"
+msgstr "Вариант %s правильный"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Option %s"
+msgstr "Вариант %s"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Remove question"
+msgstr "Удалить вопрос"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Add row"
+msgstr "Добавить строку"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Material type"
+msgstr "Тип материала"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Title shown to students"
+msgstr "Название для учеников"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Choose PDF…"
+msgstr "Выбрать PDF…"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "PhET simulation link"
+msgstr "Ссылка на симуляцию PhET"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Remove"
+msgstr "Удалить"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Lesson not found"
+msgstr "Урок не найден"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "The lesson was saved as a draft, not published. Fix the following and publish again:"
+msgstr "Урок сохранён как черновик и не опубликован. Исправьте следующее и опубликуйте снова:"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Some values were not saved:"
+msgstr "Некоторые значения не сохранены:"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "%1$s video: %2$s"
+msgstr "Видео (%1$s): %2$s"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Only the first %d quiz questions were saved."
+msgstr "Сохранены только первые %d вопросов теста."
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php plugins/chemlab-core/src/Content/PostTypes.php themes/chemlab/archive-lesson.php
+msgid "Topic"
+msgstr "Тема"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "A working video in Russian or Kyrgyz"
+msgstr "Рабочее видео на русском или кыргызском"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "At least one quiz question"
+msgstr "Хотя бы один вопрос теста"
+
+#: plugins/chemlab-core/src/Content/LessonEditor.php
+msgid "Quiz questions %s need text, 4 options and the correct answer"
+msgstr "Вопросам теста %s нужны текст, 4 варианта и правильный ответ"
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "Share with the team"
+msgstr "Поделиться с командой"
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "Publish the lesson first. Then you can export it to a JSON file and commit it, so the team can import it."
+msgstr "Сначала опубликуйте урок. Затем его можно экспортировать в JSON-файл и закоммитить, чтобы команда могла его импортировать."
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "Writes this lesson to a JSON file in the repository. Commit it and open a pull request, so teammates get it with Tools → ChemLab import."
+msgstr "Записывает урок в JSON-файл в репозитории. Закоммитьте его и откройте pull request, чтобы команда получила урок через Инструменты → Импорт ChemLab."
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "The file exists and will be updated; its RU/KY translations are kept."
+msgstr "Файл уже есть и будет обновлён; переводы RU/KY сохранятся."
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "The address still has non-latin letters. Click Update once and it is converted to latin automatically."
+msgstr "В адресе ещё есть нелатинские буквы. Нажмите «Обновить» один раз, и он автоматически переведётся в латиницу."
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "Complete the lesson before exporting:"
+msgstr "Перед экспортом заполните урок:"
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "Export to JSON"
+msgstr "Экспорт в JSON"
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "Don't change the slug after teammates imported the lesson: their sites would get it twice. Save changes before exporting."
+msgstr "Не меняйте slug после того, как команда импортировала урок: на их сайтах он появится дважды. Сохраните изменения перед экспортом."
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "You are not allowed to export this lesson."
+msgstr "У вас нет прав экспортировать этот урок."
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "Only published lessons can be exported."
+msgstr "Экспортировать можно только опубликованные уроки."
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "Complete the lesson before exporting: "
+msgstr "Перед экспортом заполните урок: "
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "The lesson address (slug) must use only latin letters, digits and hyphens, because it becomes the file name. Click Update on the lesson once: Russian and Kyrgyz letters are converted to latin automatically."
+msgstr "Адрес урока (slug) должен состоять только из латинских букв, цифр и дефисов, потому что он становится именем файла. Нажмите «Обновить» у урока один раз: русские и кыргызские буквы переведутся в латиницу автоматически."
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "Could not write the file. Check that Docker can write to the plugin folder."
+msgstr "Не удалось записать файл. Проверьте, что Docker может писать в папку плагина."
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "Exported to %s. Commit it on a content/… branch and open a pull request into test:"
+msgstr "Экспортировано в %s. Закоммитьте в ветку content/… и откройте pull request в test:"
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "An attached file is missing from the media library. Choose it again and update the lesson."
+msgstr "Прикреплённого файла нет в медиатеке. Выберите его снова и обновите урок."
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "%1$s is larger than %2$d MB. Make it smaller (e.g. export to PDF or compress the images) so the repository stays fast."
+msgstr "%1$s больше %2$d МБ. Уменьшите его (например, экспортируйте в PDF или сожмите изображения), чтобы репозиторий оставался быстрым."
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "Could not copy an attached file into the repository."
+msgstr "Не удалось скопировать прикреплённый файл в репозиторий."
+
+#: plugins/chemlab-core/src/Content/LessonExport.php
+msgid "Copied file: %s"
+msgstr "Скопирован файл: %s"
+
+#: plugins/chemlab-core/src/Content/LessonStore.php
+msgid "Quiz: %s"
+msgstr "Тест: %s"
+
+#: plugins/chemlab-core/src/Content/PostTypes.php plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Lessons"
+msgstr "Уроки"
+
+#: plugins/chemlab-core/src/Content/PostTypes.php
+msgid "Add new lesson"
+msgstr "Добавить урок"
+
+#: plugins/chemlab-core/src/Content/PostTypes.php
+msgid "Edit lesson"
+msgstr "Редактировать урок"
+
+#: plugins/chemlab-core/src/Content/PostTypes.php plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Quizzes"
+msgstr "Тесты"
+
+#: plugins/chemlab-core/src/Content/PostTypes.php plugins/chemlab-core/src/Dashboard/AdminPanel.php plugins/chemlab-core/src/Dashboard/StudentView.php themes/chemlab/archive-lesson.php themes/chemlab/functions.php themes/chemlab/inc/template-tags.php
+msgid "Quiz"
+msgstr "Тест"
+
+#: plugins/chemlab-core/src/Content/PostTypes.php
+msgid "Grades"
+msgstr "Классы"
+
+#: plugins/chemlab-core/src/Content/PostTypes.php
+msgid "Topics"
+msgstr "Темы"
+
+#: plugins/chemlab-core/src/Content/PostTypes.php plugins/chemlab-core/src/Dashboard/AdminPanel.php themes/chemlab/archive-lesson.php
+msgid "Materials"
+msgstr "Материалы"
+
+#: plugins/chemlab-core/src/Content/PostTypes.php
+msgid "Material"
+msgstr "Материал"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "%d with a video"
+msgid_plural "%d with a video"
+msgstr[0] "%d с видео"
+msgstr[1] "%d с видео"
+msgstr[2] "%d с видео"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "%d student"
+msgid_plural "%d students"
+msgstr[0] "%d ученик"
+msgstr[1] "%d ученика"
+msgstr[2] "%d учеников"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "%d teacher"
+msgid_plural "%d teachers"
+msgstr[0] "%d учитель"
+msgstr[1] "%d учителя"
+msgstr[2] "%d учителей"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "%d lesson"
+msgid_plural "%d lessons"
+msgstr[0] "%d урок"
+msgstr[1] "%d урока"
+msgstr[2] "%d уроков"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "%d lessons"
+msgstr "Уроков: %d"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "%d lesson"
+msgstr "Уроков: %d"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Administrator"
+msgstr "Администратор"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Admin panel"
+msgstr "Панель администратора"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Open wp-admin"
+msgstr "Открыть wp-admin"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Upload lesson"
+msgstr "Загрузить урок"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Site numbers"
+msgstr "Статистика сайта"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Published lessons"
+msgstr "Опубликованные уроки"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Users"
+msgstr "Пользователи"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Groups"
+msgstr "Группы"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Created by teachers"
+msgstr "Созданы учителями"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Search lessons"
+msgstr "Поиск уроков"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Search lessons…"
+msgstr "Поиск уроков…"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "All grades"
+msgstr "Все классы"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php plugins/chemlab-core/src/Dashboard/TeacherView.php themes/chemlab/archive-lesson.php themes/chemlab/inc/template-tags.php
+msgid "Grade %s"
+msgstr "%s класс"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "No lessons yet. Click \"Upload lesson\" to add the first one."
+msgstr "Уроков пока нет. Нажмите «Загрузить урок», чтобы добавить первый."
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Actions"
+msgstr "Действия"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "No lessons match the search."
+msgstr "Нет уроков, подходящих под поиск."
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "To delete a lesson, open it in wp-admin and move it to the trash."
+msgstr "Чтобы удалить урок, откройте его в wp-admin и переместите в корзину."
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "(no title)"
+msgstr "(без названия)"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Edit %s"
+msgstr "Редактировать: %s"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Edit"
+msgstr "Изменить"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php themes/chemlab/archive-lesson.php themes/chemlab/functions.php themes/chemlab/inc/template-tags.php
+msgid "Video"
+msgstr "Видео"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php themes/chemlab/archive-lesson.php themes/chemlab/functions.php
+msgid "Simulator"
+msgstr "Симулятор"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php themes/chemlab/archive-lesson.php themes/chemlab/functions.php
+msgid "Presentation"
+msgstr "Презентация"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php themes/chemlab/archive-lesson.php themes/chemlab/functions.php
+msgid "Document"
+msgstr "Документ"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Draft"
+msgstr "Черновик"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Pending review"
+msgstr "На проверке"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Scheduled"
+msgstr "Запланирован"
+
+#: plugins/chemlab-core/src/Dashboard/AdminPanel.php
+msgid "Private"
+msgstr "Личный"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "That doesn't look like an invite link. Paste the whole link your teacher sent, e.g. …/join/7KQ2-XM/"
+msgstr "Это не похоже на ссылку-приглашение. Вставьте всю ссылку от учителя, например …/join/7KQ2-XM/"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Something went wrong. Please try again."
+msgstr "Что-то пошло не так. Попробуйте ещё раз."
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Hello, %s"
+msgstr "Привет, %s"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Student · Grade %d"
+msgstr "Ученик · %d класс"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "My progress"
+msgstr "Мой прогресс"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Quizzes completed"
+msgstr "Пройдено тестов"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Average score"
+msgstr "Средний балл"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "My groups"
+msgstr "Мои группы"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "My results"
+msgstr "Мои результаты"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "No saved results yet. Watch an experiment and take its quiz: your first attempt is saved here."
+msgstr "Сохранённых результатов пока нет. Посмотрите эксперимент и пройдите тест: ваша первая попытка сохранится здесь."
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php themes/chemlab/front-page.php
+msgid "Watch experiments"
+msgstr "Смотреть эксперименты"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Where"
+msgstr "Где"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Date"
+msgstr "Дата"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Score"
+msgstr "Балл"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Shared lesson"
+msgstr "Общий урок"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Only your first attempt at each quiz is saved. Retakes are checked but don't change these scores."
+msgstr "Сохраняется только первая попытка каждого теста. Повторные попытки проверяются, но не меняют эти баллы."
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "You are not in any group yet. Ask your teacher for an invite link."
+msgstr "Вы пока не состоите ни в одной группе. Попросите у учителя ссылку-приглашение."
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php plugins/chemlab-core/src/Groups/Join.php
+msgid "Teacher: %s"
+msgstr "Учитель: %s"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Have an invite link?"
+msgstr "Есть ссылка-приглашение?"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Paste the link from your teacher. The teacher approves your request."
+msgstr "Вставьте ссылку от учителя. Учитель одобрит вашу заявку."
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Send request"
+msgstr "Отправить заявку"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "No lessons in this group yet."
+msgstr "В этой группе пока нет уроков."
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Quiz not taken"
+msgstr "Тест не пройден"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Approved"
+msgstr "Принят"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Request sent"
+msgstr "Заявка отправлена"
+
+#: plugins/chemlab-core/src/Dashboard/StudentView.php
+msgid "Declined"
+msgstr "Отклонена"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "%d request"
+msgid_plural "%d requests"
+msgstr[0] "%d заявка"
+msgstr[1] "%d заявки"
+msgstr[2] "%d заявок"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Link copied."
+msgstr "Ссылка скопирована."
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Remove this student from the group?"
+msgstr "Удалить этого ученика из группы?"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Remove this lesson from the group? Students' saved results stay."
+msgstr "Убрать этот урок из группы? Сохранённые результаты учеников останутся."
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Make a new invite link? The current link will stop working."
+msgstr "Создать новую ссылку-приглашение? Текущая ссылка перестанет работать."
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "New group"
+msgstr "Новая группа"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "e.g. 11-B Chemistry"
+msgstr "например, 11-Б Химия"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Create group"
+msgstr "Создать группу"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Welcome, %s"
+msgstr "Добро пожаловать, %s"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Create your first group on the left. You'll get an invite link to send to your students; they ask to join, and you accept them here."
+msgstr "Создайте первую группу слева. Вы получите ссылку-приглашение для учеников; они подают заявку, а вы принимаете их здесь."
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Invite link"
+msgstr "Ссылка-приглашение"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Link active"
+msgstr "Ссылка активна"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Copy"
+msgstr "Копировать"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "New link"
+msgstr "Новая ссылка"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Send this link to your students. They sign in and ask to join; you accept them below."
+msgstr "Отправьте эту ссылку ученикам. Они входят и подают заявку; вы принимаете их ниже."
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "The link is turned off: nobody can ask to join until you turn it on."
+msgstr "Ссылка выключена: никто не может подать заявку, пока вы её не включите."
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Join requests"
+msgstr "Заявки на вступление"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "No requests waiting."
+msgstr "Нет ожидающих заявок."
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Accept"
+msgstr "Принять"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Decline"
+msgstr "Отклонить"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Students and results"
+msgstr "Ученики и результаты"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "No students yet. Accepted students appear here with their quiz results."
+msgstr "Учеников пока нет. Принятые ученики появятся здесь вместе с результатами тестов."
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php plugins/chemlab-core/src/Users/Roles.php themes/chemlab/functions.php
+msgid "Student"
+msgstr "Ученик"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Latest quiz"
+msgstr "Последний тест"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "No quizzes yet"
+msgstr "Тестов пока нет"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Remove %s from the group"
+msgstr "Удалить %s из группы"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Remove from group"
+msgstr "Убрать из группы"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Group lessons and quizzes"
+msgstr "Уроки и тесты группы"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "No lessons yet. Add lessons from the library below; their quizzes come with them."
+msgstr "Уроков пока нет. Добавьте уроки из библиотеки ниже; их тесты добавятся вместе с ними."
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Add a lesson from the library"
+msgstr "Добавить урок из библиотеки"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Choose a lesson…"
+msgstr "Выберите урок…"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Add lesson"
+msgstr "Добавить урок"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Grade %1$d · asked %2$s ago"
+msgstr "%1$d класс · заявка %2$s назад"
+
+#: plugins/chemlab-core/src/Dashboard/TeacherView.php
+msgid "Asked %s ago"
+msgstr "Заявка %s назад"
+
+#: plugins/chemlab-core/src/Groups/Groups.php
+msgid "There is no request from this student."
+msgstr "От этого ученика нет заявки."
+
+#: plugins/chemlab-core/src/Groups/Groups.php
+msgid "Only published lessons can be added to a group."
+msgstr "В группу можно добавлять только опубликованные уроки."
+
+#: plugins/chemlab-core/src/Groups/Groups.php
+msgid "This lesson is already in the group."
+msgstr "Этот урок уже есть в группе."
+
+#: plugins/chemlab-core/src/Groups/Join.php
+msgid "This invite link doesn't work"
+msgstr "Эта ссылка-приглашение не работает"
+
+#: plugins/chemlab-core/src/Groups/Join.php
+msgid "It may be mistyped, or the teacher turned it off. Ask your teacher for a new link."
+msgstr "Возможно, в ней опечатка, или учитель её выключил. Попросите у учителя новую ссылку."
+
+#: plugins/chemlab-core/src/Groups/Join.php
+msgid "Invitation to a group"
+msgstr "Приглашение в группу"
+
+#: plugins/chemlab-core/src/Groups/Join.php
+msgid "Sign in or create a student account. Then send your request; the teacher approves it."
+msgstr "Войдите или создайте аккаунт ученика. Затем отправьте заявку; учитель её одобрит."
+
+#: plugins/chemlab-core/src/Groups/Join.php plugins/chemlab-core/src/Users/AuthView.php themes/chemlab/front-page.php
+msgid "Sign up"
+msgstr "Регистрация"
+
+#: plugins/chemlab-core/src/Groups/Join.php plugins/chemlab-core/src/Quiz/QuizView.php plugins/chemlab-core/src/Users/AuthView.php themes/chemlab/front-page.php themes/chemlab/functions.php
+msgid "Sign in"
+msgstr "Войти"
+
+#: plugins/chemlab-core/src/Groups/Join.php
+msgid "Only student accounts can join groups."
+msgstr "Вступать в группы могут только аккаунты учеников."
+
+#: plugins/chemlab-core/src/Groups/Join.php
+msgid "You are in this group."
+msgstr "Вы состоите в этой группе."
+
+#: plugins/chemlab-core/src/Groups/Join.php
+msgid "Group lessons"
+msgstr "Уроки группы"
+
+#: plugins/chemlab-core/src/Groups/Join.php
+msgid "Your request was sent. The teacher will approve it soon."
+msgstr "Ваша заявка отправлена. Учитель скоро её одобрит."
+
+#: plugins/chemlab-core/src/Groups/Join.php
+msgid "Your request is waiting for the teacher's approval."
+msgstr "Ваша заявка ждёт одобрения учителя."
+
+#: plugins/chemlab-core/src/Groups/Join.php
+msgid "The teacher declined your earlier request. You can ask again."
+msgstr "Учитель отклонил вашу прошлую заявку. Можно подать её снова."
+
+#: plugins/chemlab-core/src/Groups/Join.php
+msgid "Send join request"
+msgstr "Отправить заявку на вступление"
+
+#: plugins/chemlab-core/src/Quiz/QuizView.php
+msgid "This lesson has no quiz yet."
+msgstr "У этого урока пока нет теста."
+
+#: plugins/chemlab-core/src/Quiz/QuizView.php
+msgid "%1$d of %2$d correct (%3$d%%)"
+msgstr "Правильно: %1$d из %2$d (%3$d%%)"
+
+#: plugins/chemlab-core/src/Quiz/QuizView.php
+msgid "Your result is saved. This first attempt is the one your teacher sees."
+msgstr "Ваш результат сохранён. Учитель видит именно эту первую попытку."
+
+#: plugins/chemlab-core/src/Quiz/QuizView.php
+msgid "Practice attempt: your saved score stays %d%%."
+msgstr "Тренировочная попытка: ваш сохранённый балл остаётся %d%%."
+
+#: plugins/chemlab-core/src/Quiz/QuizView.php
+msgid "Sign in to save your result."
+msgstr "Войдите, чтобы сохранить результат."
+
+#: plugins/chemlab-core/src/Quiz/QuizView.php
+msgid "Answer every question first."
+msgstr "Сначала ответьте на все вопросы."
+
+#: plugins/chemlab-core/src/Quiz/QuizView.php
+msgid "The answers could not be checked. Please try again."
+msgstr "Не удалось проверить ответы. Попробуйте ещё раз."
+
+#: plugins/chemlab-core/src/Quiz/QuizView.php
+msgid "Correct"
+msgstr "Правильно"
+
+#: plugins/chemlab-core/src/Quiz/QuizView.php
+msgid "Incorrect"
+msgstr "Неправильно"
+
+#: plugins/chemlab-core/src/Quiz/QuizView.php
+msgid "You can take the quiz as a guest, but your result won't be saved."
+msgstr "Можно пройти тест как гость, но результат не сохранится."
+
+#: plugins/chemlab-core/src/Quiz/QuizView.php
+msgid "You already took this quiz. Your saved score is %d%%. You can practise again; it won't change your score."
+msgstr "Вы уже проходили этот тест. Ваш сохранённый балл — %d%%. Можно потренироваться ещё раз; балл не изменится."
+
+#: plugins/chemlab-core/src/Quiz/QuizView.php
+msgid "Check answers"
+msgstr "Проверить ответы"
+
+#: plugins/chemlab-core/src/Quiz/QuizView.php
+msgid "Try again"
+msgstr "Попробовать снова"
+
+#: plugins/chemlab-core/src/Rest/GroupsController.php
+msgid "Group not found."
+msgstr "Группа не найдена."
+
+#: plugins/chemlab-core/src/Rest/GroupsController.php plugins/chemlab-core/src/Rest/QuizController.php
+msgid "Please sign in first."
+msgstr "Сначала войдите."
+
+#: plugins/chemlab-core/src/Rest/GroupsController.php
+msgid "You are not allowed to do this."
+msgstr "У вас нет прав на это действие."
+
+#: plugins/chemlab-core/src/Rest/GroupsController.php
+msgid "This student is not in the group."
+msgstr "Этого ученика нет в группе."
+
+#: plugins/chemlab-core/src/Rest/GroupsController.php
+msgid "This lesson is not in the group."
+msgstr "Этого урока нет в группе."
+
+#: plugins/chemlab-core/src/Rest/GroupsController.php
+msgid "This invite link is not valid or has been turned off."
+msgstr "Эта ссылка-приглашение недействительна или выключена."
+
+#: plugins/chemlab-core/src/Rest/LessonsController.php
+msgid "Lesson not found."
+msgstr "Урок не найден."
+
+#: plugins/chemlab-core/src/Rest/QuizController.php
+msgid "Quiz not found."
+msgstr "Тест не найден."
+
+#: plugins/chemlab-core/src/Users/Auth.php
+msgid "The form expired. Please try again."
+msgstr "Срок действия формы истёк. Попробуйте ещё раз."
+
+#: plugins/chemlab-core/src/Users/Auth.php
+msgid "The email or password is incorrect."
+msgstr "Неверный email или пароль."
+
+#: plugins/chemlab-core/src/Users/Auth.php
+msgid "Choose whether you are a student or a teacher."
+msgstr "Выберите, вы ученик или учитель."
+
+#: plugins/chemlab-core/src/Users/Auth.php
+msgid "Enter your first and last name."
+msgstr "Введите имя и фамилию."
+
+#: plugins/chemlab-core/src/Users/Auth.php
+msgid "Enter a valid email address."
+msgstr "Введите правильный email."
+
+#: plugins/chemlab-core/src/Users/Auth.php
+msgid "An account with this email already exists. Sign in instead."
+msgstr "Аккаунт с этим email уже существует. Войдите в него."
+
+#: plugins/chemlab-core/src/Users/Auth.php
+msgid "The password must have at least 8 characters."
+msgstr "Пароль должен содержать не меньше 8 символов."
+
+#: plugins/chemlab-core/src/Users/Auth.php
+msgid "Choose your grade."
+msgstr "Выберите класс."
+
+#: plugins/chemlab-core/src/Users/Auth.php
+msgid "Too many accounts were created from this network. Please try again later."
+msgstr "Из этой сети создано слишком много аккаунтов. Попробуйте позже."
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "Account"
+msgstr "Аккаунт"
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "Without an account you can still watch lessons and take quizzes; your results just won't be saved."
+msgstr "Без аккаунта тоже можно смотреть уроки и проходить тесты, просто результаты не сохранятся."
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "You're invited to the group \"%s\". Sign in or sign up as a student, then send your request to the teacher."
+msgstr "Вас пригласили в группу «%s». Войдите или зарегистрируйтесь как ученик, затем отправьте заявку учителю."
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "Email"
+msgstr "Email"
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "Password"
+msgstr "Пароль"
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "Remember me"
+msgstr "Запомнить меня"
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "Who are you?"
+msgstr "Кто вы?"
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "I'm a student"
+msgstr "Я ученик"
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "Watch experiments and take quizzes"
+msgstr "Смотрю эксперименты и прохожу тесты"
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "I'm a teacher"
+msgstr "Я учитель"
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "Run groups and follow results"
+msgstr "Веду группы и слежу за результатами"
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "First name"
+msgstr "Имя"
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "Last name"
+msgstr "Фамилия"
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "At least 8 characters"
+msgstr "Не меньше 8 символов"
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "Grade %d"
+msgstr "%d класс"
+
+#: plugins/chemlab-core/src/Users/AuthView.php
+msgid "Create account"
+msgstr "Создать аккаунт"
+
+#: plugins/chemlab-core/src/Users/Roles.php themes/chemlab/functions.php
+msgid "Teacher"
+msgstr "Учитель"
+
+#: themes/chemlab/archive-lesson.php
+msgid "Found: %s experiment"
+msgid_plural "Found: %s experiments"
+msgstr[0] "Найдено: %s эксперимент"
+msgstr[1] "Найдено: %s эксперимента"
+msgstr[2] "Найдено: %s экспериментов"
+
+#: themes/chemlab/archive-lesson.php
+msgid "“%s”"
+msgstr "«%s»"
+
+#: themes/chemlab/archive-lesson.php themes/chemlab/functions.php
+msgid "Experiments library"
+msgstr "Библиотека экспериментов"
+
+#: themes/chemlab/archive-lesson.php
+msgid "Chemistry experiment videos and quizzes for grades 10–12."
+msgstr "Видео химических экспериментов и тесты для 10–12 классов."
+
+#: themes/chemlab/archive-lesson.php
+msgid "Search experiments"
+msgstr "Поиск экспериментов"
+
+#: themes/chemlab/archive-lesson.php
+msgid "Experiment name or topic"
+msgstr "Название эксперимента или тема"
+
+#: themes/chemlab/archive-lesson.php
+msgid "Search"
+msgstr "Найти"
+
+#: themes/chemlab/archive-lesson.php
+msgid "Filters"
+msgstr "Фильтры"
+
+#: themes/chemlab/archive-lesson.php
+msgid "Apply filters"
+msgstr "Применить фильтры"
+
+#: themes/chemlab/archive-lesson.php
+msgid "Reset filters"
+msgstr "Сбросить фильтры"
+
+#: themes/chemlab/archive-lesson.php
+msgid "Active filters"
+msgstr "Активные фильтры"
+
+#: themes/chemlab/archive-lesson.php
+msgid "(remove filter)"
+msgstr "(убрать фильтр)"
+
+#: themes/chemlab/archive-lesson.php
+msgid "Sort by"
+msgstr "Сортировка"
+
+#: themes/chemlab/archive-lesson.php
+msgid "Newest"
+msgstr "Сначала новые"
+
+#: themes/chemlab/archive-lesson.php
+msgid "Popular"
+msgstr "Популярные"
+
+#: themes/chemlab/archive-lesson.php
+msgid "No experiments match these filters"
+msgstr "Нет экспериментов с такими фильтрами"
+
+#: themes/chemlab/archive-lesson.php
+msgid "Try removing a filter or searching for a different word."
+msgstr "Попробуйте убрать фильтр или поискать другое слово."
+
+#: themes/chemlab/archive-lesson.php
+msgid "Show all experiments"
+msgstr "Показать все эксперименты"
+
+#: themes/chemlab/archive-lesson.php
+msgid "No experiments yet"
+msgstr "Экспериментов пока нет"
+
+#: themes/chemlab/archive-lesson.php
+msgid "Lessons will appear here once they are added."
+msgstr "Уроки появятся здесь, когда их добавят."
+
+#: themes/chemlab/auth.php
+msgid "Your chemistry progress — all in one dashboard"
+msgstr "Ваш прогресс по химии — в одном кабинете"
+
+#: themes/chemlab/auth.php
+msgid "Quiz results are saved"
+msgstr "Результаты тестов сохраняются"
+
+#: themes/chemlab/auth.php
+msgid "Join your teacher's groups with an invite link"
+msgstr "Вступайте в группы учителя по ссылке-приглашению"
+
+#: themes/chemlab/auth.php
+msgid "Teachers add lessons to their groups and follow results"
+msgstr "Учителя добавляют уроки в свои группы и следят за результатами"
+
+#: themes/chemlab/front-page.php
+msgid "Learn chemistry with real experiments"
+msgstr "Изучайте химию на реальных экспериментах"
+
+#: themes/chemlab/front-page.php
+msgid "Watch lab videos, take short quizzes, and join your teacher’s group. Built for grades 10–12."
+msgstr "Смотрите лабораторные видео, проходите короткие тесты и вступайте в группу учителя. Для 10–12 классов."
+
+#: themes/chemlab/front-page.php
+msgid "Popular experiments"
+msgstr "Популярные эксперименты"
+
+#: themes/chemlab/front-page.php
+msgid "Start with the lessons students open most."
+msgstr "Начните с уроков, которые ученики открывают чаще всего."
+
+#: themes/chemlab/front-page.php
+msgid "Open library"
+msgstr "Открыть библиотеку"
+
+#: themes/chemlab/front-page.php
+msgid "No lessons yet. Activate ChemLab Core and run Tools → ChemLab import."
+msgstr "Уроков пока нет. Активируйте ChemLab Core и запустите Инструменты → Импорт ChemLab."
+
+#: themes/chemlab/front-page.php
+msgid "How to learn here"
+msgstr "Как здесь учиться"
+
+#: themes/chemlab/front-page.php
+msgid "Three simple steps from video to result."
+msgstr "Три простых шага от видео до результата."
+
+#: themes/chemlab/front-page.php
+msgid "Watch"
+msgstr "Смотрите"
+
+#: themes/chemlab/front-page.php
+msgid "Open a lesson and watch the experiment video."
+msgstr "Откройте урок и посмотрите видео эксперимента."
+
+#: themes/chemlab/front-page.php
+msgid "Practise"
+msgstr "Тренируйтесь"
+
+#: themes/chemlab/front-page.php
+msgid "Take the 5-question quiz. Guests can try; accounts save the first score."
+msgstr "Пройдите тест из 5 вопросов. Гости тоже могут попробовать; в аккаунте сохраняется первый результат."
+
+#: themes/chemlab/front-page.php
+msgid "Join a group"
+msgstr "Вступите в группу"
+
+#: themes/chemlab/front-page.php
+msgid "Use your teacher’s invite link so your results appear in class."
+msgstr "Используйте ссылку-приглашение учителя, чтобы ваши результаты были видны в классе."
+
+#: themes/chemlab/front-page.php
+msgid "Are you a teacher?"
+msgstr "Вы учитель?"
+
+#: themes/chemlab/front-page.php
+msgid "Create a group, share an invite link, add lessons from the library, and see student results."
+msgstr "Создайте группу, поделитесь ссылкой-приглашением, добавляйте уроки из библиотеки и смотрите результаты учеников."
+
+#: themes/chemlab/functions.php
+msgid "Primary"
+msgstr "Основное меню"
+
+#: themes/chemlab/functions.php themes/chemlab/page-about.php
+msgid "About us"
+msgstr "О нас"
+
+#: themes/chemlab/functions.php
+msgid "Chemistry experiments for grades 10–12. Watch, practise, and prepare for the ORT exam."
+msgstr "Химические эксперименты для 10–12 классов. Смотрите, тренируйтесь и готовьтесь к ОРТ."
+
+#: themes/chemlab/functions.php
+msgid "Explore"
+msgstr "Разделы"
+
+#: themes/chemlab/functions.php
+msgid "Create an account"
+msgstr "Создать аккаунт"
+
+#: themes/chemlab/functions.php
+msgid "Dashboard"
+msgstr "Кабинет"
+
+#: themes/chemlab/functions.php themes/chemlab/page-about.php
+msgid "Contact"
+msgstr "Контакты"
+
+#: themes/chemlab/functions.php
+msgid "© ChemistryLab · Demo build for class"
+msgstr "© ChemistryLab · Демоверсия для урока"
+
+#: themes/chemlab/functions.php themes/chemlab/inc/template-tags.php
+msgid "Home"
+msgstr "Главная"
+
+#: themes/chemlab/functions.php themes/chemlab/inc/template-tags.php
+msgid "Experiments"
+msgstr "Эксперименты"
+
+#: themes/chemlab/functions.php
+msgid "Menu"
+msgstr "Меню"
+
+#: themes/chemlab/functions.php
+msgid "Main menu"
+msgstr "Главное меню"
+
+#: themes/chemlab/functions.php
+msgid "Sign out"
+msgstr "Выйти"
+
+#: themes/chemlab/functions.php
+msgid "Signed in as"
+msgstr "Вы вошли как"
+
+#: themes/chemlab/functions.php
+msgid "Language"
+msgstr "Язык"
+
+#: themes/chemlab/functions.php
+msgid "Admin"
+msgstr "Админ"
+
+#: themes/chemlab/functions.php
+msgid "ChemLab"
+msgstr "ChemLab"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Video coming soon"
+msgstr "Видео скоро появится"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Video language"
+msgstr "Язык видео"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Video:"
+msgstr "Видео:"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "on YouTube"
+msgstr "на YouTube"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "The file could not be shown. Use the download button instead."
+msgstr "Не удалось показать файл. Скачайте его кнопкой загрузки."
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Full screen"
+msgstr "Во весь экран"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Download"
+msgstr "Скачать"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Previous slide"
+msgstr "Предыдущий слайд"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Next slide"
+msgstr "Следующий слайд"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Zoom out"
+msgstr "Уменьшить"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Zoom in"
+msgstr "Увеличить"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Loading…"
+msgstr "Загрузка…"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Breadcrumb"
+msgstr "Навигационная цепочка"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Previous lesson: %s"
+msgstr "Предыдущий урок: %s"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Next lesson: %s"
+msgstr "Следующий урок: %s"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "More lessons in this grade"
+msgstr "Другие уроки этого класса"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Presentations"
+msgstr "Презентации"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Simulators"
+msgstr "Симуляторы"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Lesson materials"
+msgstr "Материалы урока"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Watched the experiment? Check what you learned."
+msgstr "Посмотрели эксперимент? Проверьте, что вы узнали."
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Take the quiz"
+msgstr "Пройти тест"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Simulation:"
+msgstr "Симуляция:"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Hydrogen"
+msgstr "Водород"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Carbon"
+msgstr "Углерод"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Nitrogen"
+msgstr "Азот"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Oxygen"
+msgstr "Кислород"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Sodium"
+msgstr "Натрий"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Chlorine"
+msgstr "Хлор"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Iron"
+msgstr "Железо"
+
+#: themes/chemlab/inc/template-tags.php
+msgid "Silver"
+msgstr "Серебро"
+
+#: themes/chemlab/index.php
+msgid "Nothing found."
+msgstr "Ничего не найдено."
+
+#: themes/chemlab/page-about.php
+msgid "ChemistryLab helps students learn chemistry through real experiments"
+msgstr "ChemistryLab помогает ученикам изучать химию на реальных экспериментах"
+
+#: themes/chemlab/page-about.php
+msgid "We are building a learning platform for grades 9–11: watch experiment videos, practise with short quizzes, and join your teacher’s class group."
+msgstr "Мы создаём учебную платформу для 9–11 классов: смотрите видео экспериментов, тренируйтесь на коротких тестах и вступайте в группу своего учителя."
+
+#: themes/chemlab/page-about.php
+msgid "What this website is"
+msgstr "Что это за сайт"
+
+#: themes/chemlab/page-about.php
+msgid "ChemistryLab is a chemistry learning site for school students preparing for exams like ORT. Lessons combine video, presentations, optional simulators, and exercises in one place."
+msgstr "ChemistryLab — сайт для изучения химии для школьников, которые готовятся к экзаменам, например к ОРТ. В уроках собраны видео, презентации, симуляторы и задания."
+
+#: themes/chemlab/page-about.php
+msgid "Who it is for"
+msgstr "Для кого он"
+
+#: themes/chemlab/page-about.php
+msgid "Students explore the experiment library and take quizzes. Teachers create groups, share invite links, assign lessons, and follow student results. Administrators publish the shared lesson content."
+msgstr "Ученики изучают библиотеку экспериментов и проходят тесты. Учителя создают группы, делятся ссылками-приглашениями, добавляют уроки и следят за результатами учеников. Администраторы публикуют общие уроки."
+
+#: themes/chemlab/page-about.php
+msgid "How learning works"
+msgstr "Как проходит обучение"
+
+#: themes/chemlab/page-about.php
+msgid "Open a lesson, study the materials, then complete the exercise. Guests can practise freely. Logged-in students can save their first quiz attempt and join a teacher’s group."
+msgstr "Откройте урок, изучите материалы и выполните задание. Гости могут тренироваться свободно. Вошедшие ученики сохраняют первую попытку теста и могут вступить в группу учителя."
+
+#: themes/chemlab/page-about.php
+msgid "Ready to explore?"
+msgstr "Готовы начать?"
+
+#: themes/chemlab/page-about.php
+msgid "Browse the experiments library and try a quiz on any lesson."
+msgstr "Откройте библиотеку экспериментов и попробуйте тест по любому уроку."
+
+#: themes/chemlab/page-about.php
+msgid "Open experiments"
+msgstr "Открыть эксперименты"
+
+#: themes/chemlab/page-about.php
+msgid "Organization:"
+msgstr "Организация:"
+
+#: themes/chemlab/page-about.php
+msgid "Website:"
+msgstr "Сайт:"
+
+#: themes/chemlab/page-about.php
+msgid "Email:"
+msgstr "Email:"

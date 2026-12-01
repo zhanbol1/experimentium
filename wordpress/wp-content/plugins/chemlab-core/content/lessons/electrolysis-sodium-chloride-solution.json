@@ -1,0 +1,82 @@
+{
+  "slug": "electrolysis-sodium-chloride-solution",
+  "grade": 11,
+  "topic": "Electrolysis",
+  "video": {
+    "ru": "4RuU1nmnF1g",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Electrolysis: presentation",
+      "file": "files/electrolysis-sodium-chloride-solution/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Electrolysis of sodium chloride solution",
+      "file": "files/electrolysis-sodium-chloride-solution/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Gases Intro",
+      "url": "https://phet.colorado.edu/en/simulations/gases-intro"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "Which gas forms at the cathode during electrolysis of an aqueous NaCl solution?",
+      "options": [
+        "Na",
+        "H2",
+        "Cl2",
+        "O2"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "Which product forms at the anode during electrolysis of a concentrated NaCl solution?",
+      "options": [
+        "Cl2",
+        "H2",
+        "Na",
+        "NaOH"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "Which substance remains in the solution after electrolysis of aqueous NaCl?",
+      "options": [
+        "HCl",
+        "NaClO3",
+        "NaOH",
+        "Na2O"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "What are the products of electrolysis of molten NaCl?",
+      "options": [
+        "H2 and Cl2",
+        "NaOH and H2",
+        "Na and O2",
+        "Na and Cl2"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "Which process takes place at the cathode?",
+      "options": [
+        "Oxidation",
+        "Reduction",
+        "Neutralization",
+        "Hydrolysis"
+      ],
+      "correct": 1
+    }
+  ]
+}

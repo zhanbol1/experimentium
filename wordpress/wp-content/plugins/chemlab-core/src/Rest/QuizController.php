@@ -11,7 +11,7 @@ use WP_REST_Request;
 use WP_REST_Response;
 
 /**
- * POST /wp-json/chemlab/v1/quizzes/{id}/check
+ * POST /wp-json/chemlab/v1/quizzes/{id}/check and GET /wp-json/chemlab/v1/me/results
  *
  * Grades the answers on the server. Anyone may check a published lesson's quiz (guests too);
  * for a logged-in user (cookie + X-WP-Nonce) the first attempt is saved. The response says
@@ -35,6 +35,14 @@ final class QuizController
                         'maxItems' => 30,
                     ],
                 ],
+            ]);
+
+            // The signed-in user's saved (first) attempts, newest first.
+            register_rest_route('chemlab/v1', '/me/results', [
+                'methods'             => 'GET',
+                'callback'            => static fn (): WP_REST_Response => new WP_REST_Response(Attempts::forUser(get_current_user_id())),
+                'permission_callback' => static fn () => is_user_logged_in()
+                    ?: new WP_Error('chemlab_forbidden', __('Please sign in first.', 'chemlab'), ['status' => 401]),
             ]);
         });
     }

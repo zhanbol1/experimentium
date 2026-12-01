@@ -86,7 +86,9 @@ final class AuthView
 
     private static function signUpFields(array $old): void
     {
-        $role  = (string) ($old['role'] ?? 'student');
+        // A link like /sign-up/?role=teacher (home page teacher card) preselects the role.
+        $asked = isset($_GET['role']) ? sanitize_key(wp_unslash($_GET['role'])) : '';
+        $role  = (string) ($old['role'] ?? ($asked === 'teacher' ? 'teacher' : 'student'));
         $grade = (int) ($old['grade'] ?? 0);
         ?>
         <fieldset class="chemlab-auth__roles">

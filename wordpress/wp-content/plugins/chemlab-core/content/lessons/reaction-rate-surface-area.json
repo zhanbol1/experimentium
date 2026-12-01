@@ -1,0 +1,82 @@
+{
+  "slug": "reaction-rate-surface-area",
+  "grade": 10,
+  "topic": "Reaction rate",
+  "video": {
+    "ru": "b6I4vLoMwvo",
+    "ky": null,
+    "credit": {
+      "channel": "Experimentium",
+      "url": "https://www.youtube.com/@experimentium_OER"
+    }
+  },
+  "materials": [
+    {
+      "type": "presentation",
+      "title": "Reaction rate: presentation",
+      "file": "files/reaction-rate-surface-area/presentation.pdf"
+    },
+    {
+      "type": "document",
+      "title": "Experiment: Surface area and the rate of reaction",
+      "file": "files/reaction-rate-surface-area/experiment.pdf"
+    },
+    {
+      "type": "simulator",
+      "title": "Diffusion",
+      "url": "https://phet.colorado.edu/en/simulations/diffusion"
+    }
+  ],
+  "quiz": [
+    {
+      "en": "Why does powdered CaCO3 react with acid faster than marble chips?",
+      "options": [
+        "It has a larger surface area",
+        "It has a larger mass",
+        "It is a different substance",
+        "It has a lower temperature"
+      ],
+      "correct": 0
+    },
+    {
+      "en": "By the van 't Hoff rule, a 10 C temperature rise increases the rate about …",
+      "options": [
+        "1-2 times",
+        "2-4 times",
+        "10-20 times",
+        "100 times"
+      ],
+      "correct": 1
+    },
+    {
+      "en": "A catalyst …",
+      "options": [
+        "is used up in the reaction",
+        "always slows the reaction down",
+        "speeds up the reaction and remains unchanged",
+        "changes the products of the reaction"
+      ],
+      "correct": 2
+    },
+    {
+      "en": "Which gas is released when calcium carbonate reacts with hydrochloric acid?",
+      "options": [
+        "H2",
+        "O2",
+        "Cl2",
+        "CO2"
+      ],
+      "correct": 3
+    },
+    {
+      "en": "What increases the rate of the reaction of zinc with hydrochloric acid?",
+      "options": [
+        "Diluting the acid",
+        "Cooling the mixture",
+        "Using more concentrated acid",
+        "Using bigger zinc pieces"
+      ],
+      "correct": 2
+    }
+  ]
+}

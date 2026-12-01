@@ -29,9 +29,11 @@ $featured = class_exists(\ChemLab\Content\FeaturedLesson::class) ? \ChemLab\Cont
 					<a class="chemlab-btn chemlab-btn--green" href="<?php echo esc_url(get_post_type_archive_link('lesson') ?: home_url('/experiments/')); ?>">
 						<?php esc_html_e('Watch experiments', 'chemlab'); ?>
 					</a>
-					<a class="chemlab-btn chemlab-btn--ghost" href="<?php echo esc_url(wp_login_url()); ?>">
-						<?php esc_html_e('Sign in', 'chemlab'); ?>
-					</a>
+					<?php if (! is_user_logged_in()) : ?>
+						<a class="chemlab-btn chemlab-btn--ghost" href="<?php echo esc_url(class_exists(\ChemLab\Users\Auth::class) ? \ChemLab\Users\Auth::url('sign-in') : wp_login_url()); ?>">
+							<?php esc_html_e('Sign in', 'chemlab'); ?>
+						</a>
+					<?php endif; ?>
 				</div>
 			</div>
 			<div class="chemlab-hero__board<?php echo $featured ? ' has-featured' : ''; ?>">
@@ -99,15 +101,18 @@ $featured = class_exists(\ChemLab\Content\FeaturedLesson::class) ? \ChemLab\Cont
 				</article>
 			</div>
 
-			<div class="chemlab-promo">
-				<div>
-					<h2><?php esc_html_e('Are you a teacher?', 'chemlab'); ?></h2>
-					<p><?php esc_html_e('Create a group, share an invite link, add lessons from the library, and see student results.', 'chemlab'); ?></p>
+			<?php if (! is_user_logged_in()) : // Signed-in users already have an account. ?>
+				<?php $sign_up = class_exists(\ChemLab\Users\Auth::class) ? \ChemLab\Users\Auth::url('sign-up') : wp_registration_url(); ?>
+				<div class="chemlab-promo">
+					<div>
+						<h2><?php esc_html_e('Are you a teacher?', 'chemlab'); ?></h2>
+						<p><?php esc_html_e('Create a group, share an invite link, add lessons from the library, and see student results.', 'chemlab'); ?></p>
+					</div>
+					<a class="chemlab-btn chemlab-btn--green" href="<?php echo esc_url(add_query_arg('role', 'teacher', $sign_up)); ?>">
+						<?php esc_html_e('Sign up', 'chemlab'); ?>
+					</a>
 				</div>
-				<a class="chemlab-btn chemlab-btn--green" href="<?php echo esc_url(wp_registration_url()); ?>">
-					<?php esc_html_e('Sign up as teacher', 'chemlab'); ?>
-				</a>
-			</div>
+			<?php endif; ?>
 		</div>
 	</section>
 </main>
