@@ -20,7 +20,7 @@ ChemLab is a chemistry learning site for grades 10–12 that helps students prep
 | 5 | Languages | Real content: **RU and KY**. For the class demo, **EN** is required too. EN can be removed after the demo |
 | 6 | Demo content | **10 lessons**, each with an experiment video and **its own 5-question quiz** (10 quizzes, 50 questions) |
 | 7 | "Popular experiments" | By **view count**: the most-viewed lessons come first |
-| 8 | Which quiz attempt counts | **Only the first attempt** |
+| 8 | Which quiz attempt counts | **Only the first attempt**, unless the teacher allows a retake: then the next attempt replaces it |
 | 9 | Deadline | **5 December 2026** |
 | 10 | Team | **3 people.** Everyone writes mock content, backend (plugin) code and theme pages. Work is split **by feature**, not by layer (section 8) |
 
@@ -137,11 +137,17 @@ chemlab_group_items
 
 chemlab_quiz_attempts
   id, user_id, quiz_id, group_id (nullable), score_percent, correct, total,
-  answers (JSON), created_at
-  UNIQUE (user_id, quiz_id)      ← only the first attempt is stored
+  answers (JSON), created_at, retake_allowed
+  UNIQUE (user_id, quiz_id)      ← one saved attempt per user and quiz
+
+chemlab_quiz_comments
+  id, quiz_id, student_id, teacher_id, comment, updated_at
+  UNIQUE (teacher_id, student_id, quiz_id)   ← a teacher's private comment; only that student sees it
 ```
 
 **First attempt only:** the first time a logged-in user finishes a quiz, the result is saved. If they take it again, the answers are still checked and shown, but nothing is saved and their score doesn't change. The quiz shows a note that this attempt is practice only.
+
+**Retake:** the group's teacher can allow one retake for a student's quiz (`retake_allowed`). The student's next attempt then replaces the saved result, and the permission is used up. The teacher can also take the permission back before it's used.
 
 These are tables, not post meta, because we need fast queries such as "average score per student in group X", "pending requests for teacher Y", and "results by date".
 
@@ -207,6 +213,8 @@ DELETE /groups/{id}/members/{uid}     teacher: remove student
 GET    /groups/{id}/results           teacher: students + quizzes + averages
 POST   /groups/{id}/items             teacher: add an existing lesson to the group
 DELETE /groups/{id}/items/{itemId}    teacher: remove from group
+POST   /groups/{id}/members/{uid}/quizzes/{quiz}/comment   teacher: private comment ("" deletes it)
+POST   /groups/{id}/members/{uid}/quizzes/{quiz}/retake    teacher: allow or take back one retake
 ```
 
 Every endpoint has a `permission_callback`, sanitizes its input, and uses the WP REST nonce (cookie auth).

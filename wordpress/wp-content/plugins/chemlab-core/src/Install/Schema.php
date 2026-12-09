@@ -11,7 +11,7 @@ namespace ChemLab\Install;
 final class Schema
 {
     // Bump when a table changes; dbDelta then updates existing tables.
-    private const VERSION = 2;
+    private const VERSION = 3;
     private const OPTION  = 'chemlab_db_version';
 
     public static function register(): void
@@ -30,7 +30,8 @@ final class Schema
 
         $charset = $wpdb->get_charset_collate();
 
-        // Only the first attempt per user and quiz is stored (UNIQUE user_quiz).
+        // One saved attempt per user and quiz (UNIQUE user_quiz): the first one, unless the
+        // teacher allowed a retake (retake_allowed = 1); then the next attempt replaces it.
         dbDelta("CREATE TABLE {$wpdb->prefix}chemlab_quiz_attempts (
             id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             user_id bigint(20) unsigned NOT NULL,
@@ -41,6 +42,7 @@ final class Schema
             total smallint(5) unsigned NOT NULL,
             answers longtext NOT NULL,
             created_at datetime NOT NULL,
+            retake_allowed tinyint(1) unsigned NOT NULL DEFAULT 0,
             PRIMARY KEY  (id),
             UNIQUE KEY user_quiz (user_id,quiz_id),
             KEY quiz_id (quiz_id)
@@ -80,6 +82,19 @@ final class Schema
             added_at datetime NOT NULL,
             PRIMARY KEY  (id),
             UNIQUE KEY group_lesson (group_id,lesson_id)
+        ) $charset;");
+
+        // A teacher's private comment to one student about one quiz; only that student sees it.
+        dbDelta("CREATE TABLE {$wpdb->prefix}chemlab_quiz_comments (
+            id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+            quiz_id bigint(20) unsigned NOT NULL,
+            student_id bigint(20) unsigned NOT NULL,
+            teacher_id bigint(20) unsigned NOT NULL,
+            comment text NOT NULL,
+            updated_at datetime NOT NULL,
+            PRIMARY KEY  (id),
+            UNIQUE KEY teacher_student_quiz (teacher_id,student_id,quiz_id),
+            KEY student_id (student_id)
         ) $charset;");
 
         update_option(self::OPTION, self::VERSION);

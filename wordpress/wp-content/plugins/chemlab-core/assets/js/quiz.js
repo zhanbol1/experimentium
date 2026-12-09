@@ -50,6 +50,7 @@ document.querySelectorAll('[data-chemlab-quiz]').forEach((form) => {
 
       const lines = [format(t.score, data.correct, data.total, data.score_percent)];
       if (!data.logged_in) lines.push(t.guest);
+      else if (data.retaken) lines.push(t.retaken);
       else if (data.saved) lines.push(t.saved);
       else if (data.first_score !== null) lines.push(format(t.practice, data.first_score));
       show(lines, data.correct === data.total ? 'success' : 'info');

@@ -2971,3 +2971,221 @@ a.chemlab-dash__btn {
     text-align: center;
   }
 }
+
+/* Teacher dashboard: a student's quiz list, opened from the "Quizzes" count */
+.chemlab-dash__expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #c9d3df;
+  border-radius: 999px;
+  background: var(--chemlab-white);
+  color: var(--chemlab-navy);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chemlab-dash__expand:hover {
+  background: var(--chemlab-surface);
+}
+
+.chemlab-dash__expand:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 2px;
+}
+
+.chemlab-dash__expand svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.15s ease;
+}
+
+.chemlab-dash__expand[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.chemlab-dash__table .chemlab-dash__detail td {
+  padding: 0 0.5rem 0.9rem 3.1rem;
+  border-top: 0;
+  white-space: normal;
+}
+
+.chemlab-dash__quizzes {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--chemlab-surface);
+  list-style: none;
+}
+
+/* Title · Comment · Allow retake · score · correct · date; the comment and its form span the row. */
+.chemlab-dash__quizzes li {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) auto auto auto auto auto;
+  gap: 0.4rem 0.8rem;
+  align-items: center;
+  padding: 0.35rem 0;
+}
+
+.chemlab-dash__quizzes li + li {
+  border-top: 1px solid #e3e9f0;
+}
+
+.chemlab-dash__quizzes .chemlab-dash__comment,
+.chemlab-dash__comment-form {
+  grid-column: 1 / -1;
+}
+
+.chemlab-dash__quizzes li > .chemlab-dash__muted {
+  white-space: nowrap;
+}
+
+.chemlab-dash__quizzes a {
+  color: var(--chemlab-navy);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chemlab-dash__expand svg {
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .chemlab-dash__table .chemlab-dash__detail td {
+    padding-left: 0.5rem;
+  }
+
+  .chemlab-dash__quizzes li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+/* Comment and retake buttons in a student's quiz list (teacher) */
+.chemlab-dash__chip {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid #c9d3df;
+  border-radius: 999px;
+  background: var(--chemlab-white);
+  color: var(--chemlab-navy);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chemlab-dash__chip:hover {
+  background: var(--chemlab-surface);
+}
+
+.chemlab-dash__chip.is-on {
+  border-color: var(--chemlab-green);
+  background: #e3f5ec;
+  color: var(--chemlab-green-dark);
+}
+
+.chemlab-dash__chip:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.chemlab-dash__chip:focus-visible,
+.chemlab-dash__filter select:focus-visible,
+.chemlab-dash__comment-form textarea:focus-visible {
+  outline: 3px solid var(--chemlab-yellow);
+  outline-offset: 2px;
+}
+
+/* A teacher's comment: under the quiz on both dashboards */
+.chemlab-dash__comment {
+  margin: 0.3rem 0 0;
+  padding: 0.4rem 0.7rem;
+  border-left: 3px solid var(--chemlab-yellow);
+  border-radius: 0 8px 8px 0;
+  background: #fffaeb;
+  color: var(--chemlab-ink);
+  font-size: 0.88rem;
+  font-weight: 400;
+  white-space: normal;
+}
+
+.chemlab-dash__comment-form {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.chemlab-dash__comment-form[hidden] {
+  display: none;
+}
+
+.chemlab-dash__comment-form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.chemlab-dash__comment-form textarea {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #d6dde6;
+  border-radius: 10px;
+  font: inherit;
+  resize: vertical;
+}
+
+.chemlab-dash__comment-form span {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Student: "My results" filter, group progress and the retake badge */
+.chemlab-dash__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--chemlab-muted);
+}
+
+.chemlab-dash__filter select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #d6dde6;
+  border-radius: 10px;
+  background: var(--chemlab-white);
+  font: inherit;
+  color: var(--chemlab-ink);
+}
+
+.chemlab-dash__progress {
+  margin: 0.4rem 0 0;
+  font-weight: 600;
+  color: var(--chemlab-green-dark);
+}
+
+.chemlab-dash__pill.is-retake {
+  display: inline-block;
+  margin-left: 0.4rem;
+  background: #e3f5ec;
+  color: var(--chemlab-green-dark);
+  text-decoration: none;
+}
+
+.chemlab-quiz__note.is-retake {
+  background: #e3f5ec;
+}
+
+@media (max-width: 600px) {
+  .chemlab-dash__card-head {
+    flex-wrap: wrap;
+  }
+}
