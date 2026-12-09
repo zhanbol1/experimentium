@@ -134,7 +134,9 @@ add_filter('render_block_core/html', static function (string $html): string {
 	$html = str_replace('<!-- chemlab:dashboard -->', $dashboard, $html);
 	$who  = '';
 	if (is_user_logged_in()) {
-		$name    = esc_html(wp_get_current_user()->display_name);
+		// Only the first name fits next to the role badge; the full name is on the dashboard.
+		$user    = wp_get_current_user();
+		$name    = esc_html($user->first_name !== '' ? $user->first_name : $user->display_name);
 		$role    = chemlab_current_role();
 		$badge   = $role ? sprintf('<span class="chemlab-role chemlab-role--%s">%s</span>', esc_attr($role['key']), esc_html($role['label'])) : '';
 		$account = sprintf(

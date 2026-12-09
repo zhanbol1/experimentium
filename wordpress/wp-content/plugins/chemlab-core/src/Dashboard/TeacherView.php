@@ -79,7 +79,7 @@ final class TeacherView
     {
         ?>
         <section class="chemlab-dash__card chemlab-dash__welcome">
-            <h1><?php /* translators: %s: first name */ echo esc_html(sprintf(__('Welcome, %s', 'chemlab'), wp_get_current_user()->first_name ?: wp_get_current_user()->display_name)); ?></h1>
+            <h1><?php /* translators: %s: first name and surname */ echo esc_html(sprintf(__('Welcome, %s', 'chemlab'), StudentView::fullName(wp_get_current_user()))); ?></h1>
             <p><?php esc_html_e('Create your first group on the left. You\'ll get an invite link to send to your students; they ask to join, and you accept them here.', 'chemlab'); ?></p>
         </section>
         <?php

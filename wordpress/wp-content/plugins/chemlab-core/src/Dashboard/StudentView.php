@@ -36,7 +36,7 @@ final class StudentView
 
             <div class="chemlab-dash__main">
                 <header class="chemlab-dash__head">
-                    <h1><?php /* translators: %s: first name */ echo esc_html(sprintf(__('Hello, %s', 'chemlab'), $user->first_name ?: $user->display_name)); ?></h1>
+                    <h1><?php /* translators: %s: first name and surname */ echo esc_html(sprintf(__('Hello, %s', 'chemlab'), self::fullName($user))); ?></h1>
                     <?php if ($grade) : ?>
                         <p><?php /* translators: %d: grade (10, 11 or 12) */ echo esc_html(sprintf(__('Student · Grade %d', 'chemlab'), $grade)); ?></p>
                     <?php endif; ?>
@@ -219,6 +219,16 @@ final class StudentView
             <?php /* translators: 1: completed quizzes, 2: quizzes in the group */ echo esc_html(sprintf(__('%1$d / %2$d completed', 'chemlab'), $done, count($quizzes))); ?>
         </p>
         <?php
+    }
+
+    /**
+     * "First Last" from the sign-up fields; the display name when they're empty.
+     */
+    public static function fullName(\WP_User $user): string
+    {
+        $name = trim($user->first_name . ' ' . $user->last_name);
+
+        return $name !== '' ? $name : $user->display_name;
     }
 
     private static function statusLabel(string $status): string
