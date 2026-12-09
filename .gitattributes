@@ -1,2 +1,4 @@
 .githooks/* text eol=lf
 *.pdf binary
+# Third-party files are kept byte for byte as downloaded (their checksums are in the README next to them).
+wordpress/wp-content/themes/chemlab/assets/vendor/** -text

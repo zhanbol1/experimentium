@@ -10,7 +10,7 @@ if (! defined('ABSPATH')) {
 	exit;
 }
 
-define('CHEMLAB_THEME_VERSION', '0.3.5');
+define('CHEMLAB_THEME_VERSION', '0.3.6');
 
 add_action('after_setup_theme', static function (): void {
 	add_theme_support('wp-block-styles');
