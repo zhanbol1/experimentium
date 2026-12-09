@@ -302,7 +302,8 @@ final class Groups
 
     /**
      * Each approved student's saved (first-attempt) score for every quiz in the group,
-     * and their average over the quizzes they took.
+     * their average over the quizzes they took, and the list of those quizzes (newest first).
+     * Only the group's lessons count: a teacher doesn't see what a student did elsewhere.
      */
     public static function results(int $groupId): array
     {
@@ -311,24 +312,32 @@ final class Groups
         $quizIds = array_column($items, 'quiz_id');
         $members = array_values(array_filter(self::members($groupId), static fn (array $m): bool => $m['status'] === 'approved'));
 
-        $scores = [];
-        $latest = [];
+        $scores  = [];
+        $quizzes = [];
         if ($quizIds && $members) {
             $userIds = array_column($members, 'user_id');
             $rows    = $wpdb->get_results($wpdb->prepare(
-                'SELECT user_id, quiz_id, score_percent, created_at FROM ' . self::table('quiz_attempts')
+                'SELECT user_id, quiz_id, score_percent, correct, total, created_at FROM ' . self::table('quiz_attempts')
                 . ' WHERE quiz_id IN (' . implode(',', array_fill(0, count($quizIds), '%d')) . ')'
-                . ' AND user_id IN (' . implode(',', array_fill(0, count($userIds), '%d')) . ')',
+                . ' AND user_id IN (' . implode(',', array_fill(0, count($userIds), '%d')) . ')'
+                . ' ORDER BY created_at DESC, id DESC',
                 ...$quizIds,
                 ...$userIds
             ), ARRAY_A);
-            $titles = array_column($items, 'title', 'quiz_id');
+            $byQuiz = array_column($items, null, 'quiz_id');
             foreach ($rows ?: [] as $row) {
                 $user = (int) $row['user_id'];
+                $item = $byQuiz[(int) $row['quiz_id']];
                 $scores[$user][(int) $row['quiz_id']] = (int) $row['score_percent'];
-                if (! isset($latest[$user]) || $row['created_at'] > $latest[$user]['date']) {
-                    $latest[$user] = ['title' => $titles[(int) $row['quiz_id']] ?? '', 'date' => (string) $row['created_at']];
-                }
+                $quizzes[$user][] = [
+                    'lesson_id'     => $item['lesson_id'],
+                    'title'         => $item['title'],
+                    'url'           => $item['url'],
+                    'score_percent' => (int) $row['score_percent'],
+                    'correct'       => (int) $row['correct'],
+                    'total'         => (int) $row['total'],
+                    'date'          => (string) $row['created_at'],
+                ];
             }
         }
 
@@ -345,7 +354,7 @@ final class Groups
                 'scores'  => $byLesson,
                 'taken'   => count($taken),
                 'average' => $taken ? (int) round(array_sum($taken) / count($taken)) : null,
-                'latest'  => $latest[$member['user_id']] ?? null,
+                'quizzes' => $quizzes[$member['user_id']] ?? [],
             ];
         }
 

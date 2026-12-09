@@ -154,18 +154,30 @@ final class TeacherView
                                 <th scope="col"><?php esc_html_e('Student', 'chemlab'); ?></th>
                                 <th scope="col"><?php esc_html_e('Quizzes', 'chemlab'); ?></th>
                                 <th scope="col"><?php esc_html_e('Average score', 'chemlab'); ?></th>
-                                <th scope="col"><?php esc_html_e('Latest quiz', 'chemlab'); ?></th>
                                 <th scope="col"><span class="screen-reader-text"><?php esc_html_e('Actions', 'chemlab'); ?></span></th>
                             </tr>
                         </thead>
                         <tbody>
-                            <?php foreach ($results['students'] as $s) : ?>
+                            <?php foreach ($results['students'] as $s) :
+                                $detailId = 'chemlab-quizzes-' . (int) $s['user_id'];
+                                $count    = $s['taken'] . ' / ' . count($results['lessons']);
+                                ?>
                                 <tr>
                                     <th scope="row">
                                         <span class="chemlab-dash__avatar" aria-hidden="true"><?php echo esc_html(self::initials($s['name'])); ?></span>
                                         <?php echo esc_html($s['name']); ?>
                                     </th>
-                                    <td><?php echo esc_html($s['taken'] . ' / ' . count($results['lessons'])); ?></td>
+                                    <td>
+                                        <?php if ($s['quizzes']) : ?>
+                                            <button type="button" class="chemlab-dash__expand" data-action="toggle-quizzes" aria-expanded="false" aria-controls="<?php echo esc_attr($detailId); ?>"
+                                                aria-label="<?php /* translators: 1: student name, 2: e.g. "2 / 3" */ echo esc_attr(sprintf(__('%1$s\'s quizzes: %2$s. Show the list', 'chemlab'), $s['name'], $count)); ?>">
+                                                <?php echo esc_html($count); ?>
+                                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                                            </button>
+                                        <?php else : ?>
+                                            <?php echo esc_html($count); ?>
+                                        <?php endif; ?>
+                                    </td>
                                     <td>
                                         <?php if ($s['average'] === null) : ?>
                                             <span class="chemlab-dash__muted">—</span>
@@ -177,19 +189,17 @@ final class TeacherView
                                         <?php endif; ?>
                                     </td>
                                     <td>
-                                        <?php if ($s['latest']) : ?>
-                                            <?php echo esc_html($s['latest']['title'] . ' · ' . mysql2date(get_option('date_format'), get_date_from_gmt($s['latest']['date']))); ?>
-                                        <?php else : ?>
-                                            <span class="chemlab-dash__muted"><?php esc_html_e('No quizzes yet', 'chemlab'); ?></span>
-                                        <?php endif; ?>
-                                    </td>
-                                    <td>
                                         <button type="button" class="chemlab-dash__icon" data-action="remove-member" data-group="<?php echo (int) $group['id']; ?>" data-user="<?php echo (int) $s['user_id']; ?>"
                                             aria-label="<?php /* translators: %s: student name */ echo esc_attr(sprintf(__('Remove %s from the group', 'chemlab'), $s['name'])); ?>" title="<?php esc_attr_e('Remove from group', 'chemlab'); ?>">
                                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
                                         </button>
                                     </td>
                                 </tr>
+                                <?php if ($s['quizzes']) : ?>
+                                    <tr class="chemlab-dash__detail" id="<?php echo esc_attr($detailId); ?>" hidden>
+                                        <td colspan="4"><?php self::quizList($s['quizzes']); ?></td>
+                                    </tr>
+                                <?php endif; ?>
                             <?php endforeach; ?>
                         </tbody>
                     </table>
@@ -229,6 +239,34 @@ final class TeacherView
                 </form>
             <?php endif; ?>
         </section>
+        <?php
+    }
+
+    /**
+     * The quizzes one student took in this group, newest first: lesson, score and date.
+     *
+     * @param array<int, array{title: string, url: string, score_percent: int, correct: int, total: int, date: string}> $quizzes
+     */
+    private static function quizList(array $quizzes): void
+    {
+        ?>
+        <ul class="chemlab-dash__quizzes">
+            <?php foreach ($quizzes as $q) : ?>
+                <li>
+                    <a href="<?php echo esc_url($q['url']); ?>"><?php echo esc_html($q['title']); ?></a>
+                    <span class="chemlab-dash__score">
+                        <span class="chemlab-dash__bar <?php echo esc_attr(self::tone($q['score_percent'])); ?>" style="--score: <?php echo (int) $q['score_percent']; ?>%"></span>
+                        <?php echo (int) $q['score_percent']; ?>%
+                    </span>
+                    <span class="chemlab-dash__muted">
+                        <?php /* translators: 1: correct answers, 2: questions */ echo esc_html(sprintf(__('%1$d of %2$d correct', 'chemlab'), $q['correct'], $q['total'])); ?>
+                    </span>
+                    <time class="chemlab-dash__muted" datetime="<?php echo esc_attr(gmdate('c', (int) strtotime($q['date'] . ' UTC'))); ?>">
+                        <?php echo esc_html(mysql2date(get_option('date_format'), get_date_from_gmt($q['date']))); ?>
+                    </time>
+                </li>
+            <?php endforeach; ?>
+        </ul>
         <?php
     }
 

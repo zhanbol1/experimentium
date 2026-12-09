@@ -50,6 +50,14 @@ if (root) {
     if (!button) return;
     const { action, group, user, item } = button.dataset;
 
+    // A student's quiz list under their row: only shown or hidden, nothing is sent.
+    if (action === 'toggle-quizzes') {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+      return;
+    }
+
     if (action === 'copy-link') {
       const field = root.querySelector('[data-invite-url]');
       navigator.clipboard?.writeText(field.value).then(() => say(t.copied, 'ok'), () => {
