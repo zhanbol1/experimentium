@@ -29,7 +29,7 @@ The theme only displays things. If switching the theme would lose data or behavi
 - **Create tables with `dbDelta`** on plugin activation (`src/Install/`). Always use `$wpdb->prefix` and `$wpdb->prepare()`.
 - **Every REST route** under `/wp-json/chemlab/v1/` has a real `permission_callback` (capability **and** ownership check, e.g. `teacher_id === get_current_user_id()`), sanitizes every input and uses the WP REST nonce (cookie auth).
 - **Escape all output** (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`) and sanitize all input (`sanitize_text_field`, `absint`, …).
-- **Grade quizzes on the server.** Store only the first attempt per user per quiz (`UNIQUE (user_id, quiz_id)`); later attempts are graded and shown but not saved.
+- **Grade quizzes on the server.** Store only the first attempt per user per quiz (`UNIQUE (user_id, quiz_id)`); later attempts are graded and shown but not saved, except one retake the teacher allowed (`retake_allowed`), which replaces the saved result.
 - **Wrap every user-facing string** in `__()` / `esc_html__()` with text domain `chemlab`. UI must work in EN, RU and KY.
 - **Add demo content as JSON files** in `content/lessons/` (one file per lesson, format in PLAN.md §4). The importer must stay idempotent: update by `slug`, never duplicate.
 - **Use plain JavaScript modules** that call the REST API with `fetch` + nonce. Keep accessibility in mind: keyboard operation, labels, visible focus, contrast.
