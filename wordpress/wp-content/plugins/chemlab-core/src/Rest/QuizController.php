@@ -14,7 +14,8 @@ use WP_REST_Response;
  * POST /wp-json/chemlab/v1/quizzes/{id}/check and GET /wp-json/chemlab/v1/me/results
  *
  * Grades the answers on the server. Anyone may check a published lesson's quiz (guests too);
- * for a logged-in user (cookie + X-WP-Nonce) the first attempt is saved. The response says
+ * for a logged-in user (cookie + X-WP-Nonce) the first attempt is saved, or the next one after
+ * the teacher allowed a retake (it replaces the saved result). The response says
  * only which answers were right, never which option is correct.
  */
 final class QuizController
@@ -65,10 +66,12 @@ final class QuizController
         $grade   = Quiz::grade($quizId, $answers);
         $userId  = get_current_user_id();
 
-        $response = $grade + ['logged_in' => $userId > 0, 'saved' => false, 'first_score' => null];
+        $response = $grade + ['logged_in' => $userId > 0, 'saved' => false, 'retaken' => false, 'first_score' => null];
 
         if ($userId) {
-            $response['saved'] = Attempts::saveFirst($userId, $quizId, $grade, array_slice($answers, 0, $grade['total']));
+            $saved                = Attempts::save($userId, $quizId, $grade, array_slice($answers, 0, $grade['total']));
+            $response['saved']    = $saved !== '';
+            $response['retaken']  = $saved === 'retake';
             if (! $response['saved']) {
                 $first                   = Attempts::find($userId, $quizId);
                 $response['first_score'] = $first['score_percent'] ?? null;

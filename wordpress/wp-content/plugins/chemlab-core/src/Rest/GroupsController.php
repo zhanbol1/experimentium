@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace ChemLab\Rest;
 
+use ChemLab\Groups\Comments;
 use ChemLab\Groups\Groups;
+use ChemLab\Quiz\Attempts;
 use RuntimeException;
 use WP_Error;
 use WP_REST_Request;
@@ -28,7 +30,7 @@ final class GroupsController
     public static function routes(): void
     {
         $group = ['id' => ['type' => 'integer', 'required' => true, 'sanitize_callback' => 'absint']];
-        $name  = ['type' => 'string', 'minLength' => 1, 'maxLength' => 100, 'sanitize_callback' => 'sanitize_text_field'];
+        $name  = ['type' => 'string', 'minLength' => 1, 'maxLength' => 100, 'validate_callback' => 'rest_validate_request_arg', 'sanitize_callback' => 'sanitize_text_field'];
 
         register_rest_route(self::NS, '/groups', [
             [
@@ -82,6 +84,30 @@ final class GroupsController
                 'permission_callback' => [self::class, 'ownsGroup'],
                 'args'                => $group + ['uid' => ['type' => 'integer', 'required' => true, 'sanitize_callback' => 'absint']],
             ],
+        ]);
+
+        // A teacher's private comment to one student about one quiz of the group; '' deletes it.
+        $studentQuiz = $group + [
+            'uid'  => ['type' => 'integer', 'required' => true, 'sanitize_callback' => 'absint'],
+            'quiz' => ['type' => 'integer', 'required' => true, 'sanitize_callback' => 'absint'],
+        ];
+        register_rest_route(self::NS, '/groups/(?P<id>\d+)/members/(?P<uid>\d+)/quizzes/(?P<quiz>\d+)/comment', [
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => [self::class, 'comment'],
+            'permission_callback' => [self::class, 'canReviewQuiz'],
+            'args'                => $studentQuiz + [
+                // validate_callback must be named: with a custom sanitize_callback, WordPress
+                // otherwise skips the schema check, and maxLength isn't enforced.
+                'comment' => ['type' => 'string', 'required' => true, 'maxLength' => Comments::MAX_LENGTH, 'validate_callback' => 'rest_validate_request_arg', 'sanitize_callback' => 'sanitize_textarea_field'],
+            ],
+        ]);
+
+        // Allow (or take back) one retake: the student's next attempt replaces the saved result.
+        register_rest_route(self::NS, '/groups/(?P<id>\d+)/members/(?P<uid>\d+)/quizzes/(?P<quiz>\d+)/retake', [
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => [self::class, 'retake'],
+            'permission_callback' => [self::class, 'canReviewQuiz'],
+            'args'                => $studentQuiz + ['allow' => ['type' => 'boolean', 'required' => true]],
         ]);
 
         register_rest_route(self::NS, '/groups/(?P<id>\d+)/results', [
@@ -144,6 +170,25 @@ final class GroupsController
         return current_user_can('chemlab_join_groups') ?: self::denied(is_user_logged_in() ? 403 : 401);
     }
 
+    /**
+     * The group's teacher may review a quiz only for an approved member of the group and only
+     * for a quiz of one of the group's lessons. Anything else answers 404.
+     */
+    public static function canReviewQuiz(WP_REST_Request $request)
+    {
+        $allowed = self::ownsGroup($request);
+        if ($allowed !== true) {
+            return $allowed;
+        }
+        $groupId = (int) $request['id'];
+        $inGroup = in_array((int) $request['quiz'], array_column(Groups::items($groupId), 'quiz_id'), true);
+        if (Groups::status($groupId, (int) $request['uid']) !== 'approved' || ! $inGroup) {
+            return new WP_Error('chemlab_not_found', __('This student or quiz is not in the group.', 'chemlab'), ['status' => 404]);
+        }
+
+        return true;
+    }
+
     private static function denied(int $status): WP_Error
     {
         $message = $status === 401 ? __('Please sign in first.', 'chemlab') : __('You are not allowed to do this.', 'chemlab');
@@ -186,6 +231,24 @@ final class GroupsController
         }
 
         return new WP_REST_Response(Groups::members((int) $request['id']));
+    }
+
+    public static function comment(WP_REST_Request $request): WP_REST_Response
+    {
+        $comment = trim((string) $request['comment']);
+        Comments::set(get_current_user_id(), (int) $request['uid'], (int) $request['quiz'], $comment);
+
+        return new WP_REST_Response(['comment' => $comment]);
+    }
+
+    public static function retake(WP_REST_Request $request)
+    {
+        $allow = (bool) $request['allow'];
+        if (! Attempts::allowRetake((int) $request['uid'], (int) $request['quiz'], $allow)) {
+            return new WP_Error('chemlab_no_attempt', __('The student hasn\'t taken this quiz yet, so there is nothing to retake.', 'chemlab'), ['status' => 400]);
+        }
+
+        return new WP_REST_Response(['retake_allowed' => $allow]);
     }
 
     public static function removeMember(WP_REST_Request $request)

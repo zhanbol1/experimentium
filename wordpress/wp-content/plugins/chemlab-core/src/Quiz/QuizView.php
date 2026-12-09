@@ -19,7 +19,7 @@ final class QuizView
             return;
         }
 
-        wp_enqueue_script_module('chemlab-quiz', plugins_url('assets/js/quiz.js', CHEMLAB_CORE_FILE), [], '0.1.0');
+        wp_enqueue_script_module('chemlab-quiz', plugins_url('assets/js/quiz.js', CHEMLAB_CORE_FILE), [], '0.2.0');
 
         $userId = get_current_user_id();
         $first  = $userId ? Attempts::find($userId, $quizId) : null;
@@ -31,6 +31,7 @@ final class QuizView
                 /* translators: 1: correct answers, 2: questions, 3: percent */
                 'score'      => __('%1$d of %2$d correct (%3$d%%)', 'chemlab'),
                 'saved'      => __('Your result is saved. This first attempt is the one your teacher sees.', 'chemlab'),
+                'retaken'    => __('Your new result is saved and replaces the old one.', 'chemlab'),
                 /* translators: %d: percent */
                 'practice'   => __('Practice attempt: your saved score stays %d%%.', 'chemlab'),
                 'guest'      => __('Sign in to save your result.', 'chemlab'),
@@ -44,6 +45,10 @@ final class QuizView
                 <p class="chemlab-quiz__note">
                     <?php esc_html_e('You can take the quiz as a guest, but your result won\'t be saved.', 'chemlab'); ?>
                     <a href="<?php echo esc_url(\ChemLab\Users\Auth::url('sign-in', (string) get_permalink($lessonId))); ?>"><?php esc_html_e('Sign in', 'chemlab'); ?></a>
+                </p>
+            <?php elseif ($first && $first['retake_allowed']) : ?>
+                <p class="chemlab-quiz__note is-retake">
+                    <?php /* translators: %d: percent */ echo esc_html(sprintf(__('Your teacher allowed a retake. Your next attempt replaces your saved score of %d%%.', 'chemlab'), $first['score_percent'])); ?>
                 </p>
             <?php elseif ($first) : ?>
                 <p class="chemlab-quiz__note">

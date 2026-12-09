@@ -20,22 +20,23 @@ final class Attempts
     }
 
     /**
-     * @return array{score_percent: int, correct: int, total: int, created_at: string}|null
+     * @return array{score_percent: int, correct: int, total: int, created_at: string, retake_allowed: bool}|null
      */
     public static function find(int $userId, int $quizId): ?array
     {
         global $wpdb;
         $row = $wpdb->get_row($wpdb->prepare(
-            'SELECT score_percent, correct, total, created_at FROM ' . self::table() . ' WHERE user_id = %d AND quiz_id = %d',
+            'SELECT score_percent, correct, total, created_at, retake_allowed FROM ' . self::table() . ' WHERE user_id = %d AND quiz_id = %d',
             $userId,
             $quizId
         ), ARRAY_A);
 
         return $row ? [
-            'score_percent' => (int) $row['score_percent'],
-            'correct'       => (int) $row['correct'],
-            'total'         => (int) $row['total'],
-            'created_at'    => (string) $row['created_at'],
+            'score_percent'  => (int) $row['score_percent'],
+            'correct'        => (int) $row['correct'],
+            'total'          => (int) $row['total'],
+            'created_at'     => (string) $row['created_at'],
+            'retake_allowed' => (bool) $row['retake_allowed'],
         ] : null;
     }
 
@@ -51,7 +52,7 @@ final class Attempts
     {
         global $wpdb;
         $rows = $wpdb->get_results($wpdb->prepare(
-            'SELECT quiz_id, score_percent, correct, total, created_at FROM ' . self::table() . ' WHERE user_id = %d ORDER BY created_at DESC, id DESC',
+            'SELECT quiz_id, score_percent, correct, total, created_at, retake_allowed FROM ' . self::table() . ' WHERE user_id = %d ORDER BY created_at DESC, id DESC',
             $userId
         ), ARRAY_A);
         if (! $rows) {
@@ -81,7 +82,8 @@ final class Attempts
                 'score_percent' => (int) $row['score_percent'],
                 'correct'       => (int) $row['correct'],
                 'total'         => (int) $row['total'],
-                'created_at'    => (string) $row['created_at'],
+                'created_at'     => (string) $row['created_at'],
+                'retake_allowed' => (bool) $row['retake_allowed'],
             ];
         }
 
@@ -89,15 +91,19 @@ final class Attempts
     }
 
     /**
-     * Stores the attempt if it is the user's first for this quiz.
+     * Saves the attempt when it counts: the user's first one for this quiz, or the next one
+     * after a teacher allowed a retake (it replaces the saved result and uses up the permission).
+     * Any other attempt is practice and changes nothing.
      *
      * @param array{correct: int, total: int, score_percent: int} $grade
      * @param array<int, int> $answers
-     * @return bool True when this attempt was saved, false when an earlier one already exists.
+     * @return string 'first', 'retake', or '' when nothing was saved.
      */
-    public static function saveFirst(int $userId, int $quizId, array $grade, array $answers): bool
+    public static function save(int $userId, int $quizId, array $grade, array $answers): string
     {
         global $wpdb;
+        $now  = current_time('mysql', true);
+        $json = (string) wp_json_encode(array_values($answers));
 
         // INSERT IGNORE + UNIQUE (user_id, quiz_id): two quick submissions can't both be saved.
         $inserted = $wpdb->query($wpdb->prepare(
@@ -107,10 +113,41 @@ final class Attempts
             $grade['score_percent'],
             $grade['correct'],
             $grade['total'],
-            wp_json_encode(array_values($answers)),
-            current_time('mysql', true)
+            $json,
+            $now
+        ));
+        if ($inserted === 1) {
+            return 'first';
+        }
+
+        // One statement, conditional on the permission: two quick retakes can't both replace it.
+        $replaced = $wpdb->query($wpdb->prepare(
+            'UPDATE ' . self::table() . ' SET score_percent = %d, correct = %d, total = %d, answers = %s, created_at = %s, retake_allowed = 0 WHERE user_id = %d AND quiz_id = %d AND retake_allowed = 1',
+            $grade['score_percent'],
+            $grade['correct'],
+            $grade['total'],
+            $json,
+            $now,
+            $userId,
+            $quizId
         ));
 
-        return $inserted === 1;
+        return $replaced === 1 ? 'retake' : '';
+    }
+
+    /**
+     * Lets the student's next attempt replace the saved result (or takes that back).
+     *
+     * @return bool False when the student has no saved attempt at this quiz.
+     */
+    public static function allowRetake(int $userId, int $quizId, bool $allow): bool
+    {
+        global $wpdb;
+        if (self::find($userId, $quizId) === null) {
+            return false;
+        }
+        $wpdb->update(self::table(), ['retake_allowed' => $allow ? 1 : 0], ['user_id' => $userId, 'quiz_id' => $quizId], ['%d'], ['%d', '%d']);
+
+        return true;
     }
 }

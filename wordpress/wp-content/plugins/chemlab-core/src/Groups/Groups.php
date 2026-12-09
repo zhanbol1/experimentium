@@ -317,26 +317,33 @@ final class Groups
         if ($quizIds && $members) {
             $userIds = array_column($members, 'user_id');
             $rows    = $wpdb->get_results($wpdb->prepare(
-                'SELECT user_id, quiz_id, score_percent, correct, total, created_at FROM ' . self::table('quiz_attempts')
+                'SELECT user_id, quiz_id, score_percent, correct, total, created_at, retake_allowed FROM ' . self::table('quiz_attempts')
                 . ' WHERE quiz_id IN (' . implode(',', array_fill(0, count($quizIds), '%d')) . ')'
                 . ' AND user_id IN (' . implode(',', array_fill(0, count($userIds), '%d')) . ')'
                 . ' ORDER BY created_at DESC, id DESC',
                 ...$quizIds,
                 ...$userIds
             ), ARRAY_A);
-            $byQuiz = array_column($items, null, 'quiz_id');
+            $byQuiz    = array_column($items, null, 'quiz_id');
+            $teacherId = (int) (self::find($groupId)['teacher_id'] ?? 0);
+            $comments  = [];
             foreach ($rows ?: [] as $row) {
-                $user = (int) $row['user_id'];
-                $item = $byQuiz[(int) $row['quiz_id']];
-                $scores[$user][(int) $row['quiz_id']] = (int) $row['score_percent'];
+                $user   = (int) $row['user_id'];
+                $quizId = (int) $row['quiz_id'];
+                $item   = $byQuiz[$quizId];
+                $comments[$user] ??= Comments::byTeacher($teacherId, $user);
+                $scores[$user][$quizId] = (int) $row['score_percent'];
                 $quizzes[$user][] = [
-                    'lesson_id'     => $item['lesson_id'],
-                    'title'         => $item['title'],
-                    'url'           => $item['url'],
-                    'score_percent' => (int) $row['score_percent'],
-                    'correct'       => (int) $row['correct'],
-                    'total'         => (int) $row['total'],
-                    'date'          => (string) $row['created_at'],
+                    'quiz_id'        => $quizId,
+                    'lesson_id'      => $item['lesson_id'],
+                    'title'          => $item['title'],
+                    'url'            => $item['url'],
+                    'score_percent'  => (int) $row['score_percent'],
+                    'correct'        => (int) $row['correct'],
+                    'total'          => (int) $row['total'],
+                    'date'           => (string) $row['created_at'],
+                    'retake_allowed' => (bool) $row['retake_allowed'],
+                    'comment'        => (string) ($comments[$user][$quizId] ?? ''),
                 ];
             }
         }
