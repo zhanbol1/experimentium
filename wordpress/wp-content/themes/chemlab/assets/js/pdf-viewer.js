@@ -1,10 +1,28 @@
 // PDF slide viewer for lesson materials: one page at a time, with previous/next,
 // zoom, full screen and download. Rendering is done by PDF.js (assets/vendor/pdfjs).
-import * as pdfjsLib from '../vendor/pdfjs/pdf.min.mjs';
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdfjs/pdf.worker.min.mjs', import.meta.url).href;
+//
+// The PDF.js files end in .js, not .mjs: shared hosts (e.g. InfinityFree) don't serve .mjs as
+// JavaScript, and browsers refuse to run a module served as anything else. PDF.js is loaded
+// with a dynamic import so that if it still can't load, the viewer says so instead of
+// showing "Loading…" forever; the download button keeps working either way.
+let pdfjsLib = null;
+try {
+  pdfjsLib = await import('../vendor/pdfjs/pdf.min.js');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdfjs/pdf.worker.min.js', import.meta.url).href;
+} catch {
+  pdfjsLib = null;
+}
 
 const ZOOM_STEPS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
+
+// A slow or blocked file must not leave "Loading…" on screen forever.
+const LOAD_TIMEOUT_MS = 30000;
+
+const showError = (root) => {
+  const status = root.querySelector('.chemlab-pdf__status');
+  status.textContent = root.dataset.error;
+  status.hidden = false;
+};
 
 class PdfViewer {
   constructor(root) {
@@ -23,14 +41,21 @@ class PdfViewer {
   }
 
   async load(src) {
+    const task = pdfjsLib.getDocument({ url: src });
+    let timer;
     try {
-      this.pdf = await pdfjsLib.getDocument({ url: src }).promise;
+      this.pdf = await Promise.race([
+        task.promise,
+        new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timeout')), LOAD_TIMEOUT_MS); }),
+      ]);
       this.pagesLabel.textContent = this.pdf.numPages;
       this.status.hidden = true;
       this.render();
     } catch (error) {
-      this.status.textContent = this.root.dataset.error;
-      this.status.hidden = false;
+      task.destroy();
+      showError(this.root);
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -135,4 +160,5 @@ class PdfViewer {
   }
 }
 
-document.querySelectorAll('[data-chemlab-pdf]').forEach((root) => new PdfViewer(root));
+// Without PDF.js there is nothing to draw: say so right away (the download button still works).
+document.querySelectorAll('[data-chemlab-pdf]').forEach((root) => (pdfjsLib ? new PdfViewer(root) : showError(root)));
